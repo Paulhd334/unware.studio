@@ -1,1 +1,90 @@
+name: IndexNow - UNWARE STUDIO
 
+on:
+  repository_dispatch:
+    types: [vercel.deployment.success]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  indexnow:
+    if: github.event_name == 'workflow_dispatch' || github.event.client_payload.environment == 'production'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Recuperer le site
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.client_payload.git.sha || github.sha }}
+
+      - name: Configuration Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Envoyer les URL a IndexNow
+        run: |
+          python <<'PY'
+          import json
+          import subprocess
+          import urllib.request
+          import xml.etree.ElementTree as ET
+
+          host = "unware.studio"
+          key = "29be5cd20a374d5faecb314414ff8882"
+          base = f"https://{host}"
+          key_url = f"{base}/{key}.txt"
+
+          with urllib.request.urlopen(key_url, timeout=30) as r:
+              if r.read().decode().strip() != key:
+                  raise RuntimeError("Cle IndexNow invalide")
+
+          ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+
+          def sitemap_urls(content):
+              root = ET.fromstring(content)
+              return {
+                  loc.text for loc in root.findall("s:url/s:loc", ns)
+                  if loc.text
+              }
+
+          with open("sitemap.xml", "rb") as f:
+              current = sitemap_urls(f.read())
+
+          urls = set(current)
+
+          previous = subprocess.run(
+              ["git", "show", "HEAD^:sitemap.xml"],
+              capture_output=True
+          )
+
+          if previous.returncode == 0:
+              urls.update(sitemap_urls(previous.stdout) - current)
+
+          urls = sorted(url for url in urls
+                        if url.startswith(base + "/"))
+
+          payload = {
+              "host": host,
+              "key": key,
+              "keyLocation": key_url,
+              "urlList": urls
+          }
+
+          request = urllib.request.Request(
+              "https://api.indexnow.org/indexnow",
+              data=json.dumps(payload).encode("utf-8"),
+              headers={"Content-Type": "application/json; charset=utf-8"},
+              method="POST"
+          )
+
+          with urllib.request.urlopen(request, timeout=30) as r:
+              print(f"IndexNow : HTTP {r.status}")
+              print(f"{len(urls)} URL soumises")
+              for url in urls:
+                  print(url)
+          PY
