@@ -1,3 +1,4 @@
+
 name: IndexNow - UNWARE STUDIO
 
 on:
@@ -7,6 +8,11 @@ on:
 
 permissions:
   contents: read
+  actions: read
+
+concurrency:
+  group: indexnow-production
+  cancel-in-progress: false
 
 jobs:
   indexnow:
@@ -26,65 +32,140 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Envoyer les URL a IndexNow
+      - name: Recuperer le dernier commit soumis
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p .indexnow-state
+
+          RUN_ID=$(gh api \
+            "repos/${GITHUB_REPOSITORY}/actions/artifacts?name=indexnow-state&per_page=100" \
+            --jq '[.artifacts[] | select(.expired == false)] | sort_by(.created_at) | last | .workflow_run.id // empty')
+
+          if [ -n "$RUN_ID" ]; then
+            gh run download "$RUN_ID" \
+              --name indexnow-state \
+              --dir .indexnow-state || true
+          fi
+
+      - name: Envoyer les URL modifiees
+        env:
+          FORCE_ALL: ${{ github.event_name == 'workflow_dispatch' }}
         run: |
           python <<'PY'
           import json
+          import os
           import subprocess
           import urllib.request
           import xml.etree.ElementTree as ET
+          from pathlib import Path
+          from urllib.parse import urlparse, unquote
 
           host = "unware.studio"
           key = "29be5cd20a374d5faecb314414ff8882"
           base = f"https://{host}"
           key_url = f"{base}/{key}.txt"
 
-          with urllib.request.urlopen(key_url, timeout=30) as r:
-              if r.read().decode().strip() != key:
-                  raise RuntimeError("Cle IndexNow invalide")
-
+          state = Path(".indexnow-state/commit.txt")
           ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+
+          def git(*args):
+              return subprocess.check_output(
+                  ["git", *args]
+              ).decode().strip()
 
           def sitemap_urls(content):
               root = ET.fromstring(content)
               return {
-                  loc.text for loc in root.findall("s:url/s:loc", ns)
-                  if loc.text
+                  loc.text.strip()
+                  for loc in root.findall("s:url/s:loc", ns)
+                  if loc.text and loc.text.strip().startswith(base + "/")
               }
 
-          with open("sitemap.xml", "rb") as f:
-              current = sitemap_urls(f.read())
+          def url_path(url):
+              path = unquote(urlparse(url).path).lstrip("/")
+              return path or "index.html"
 
-          urls = set(current)
+          current = sitemap_urls(Path("sitemap.xml").read_bytes())
+          head = git("rev-parse", "HEAD")
+          previous = state.read_text().strip() if state.exists() else ""
+          force_all = os.environ.get("FORCE_ALL") == "true"
 
-          previous = subprocess.run(
-              ["git", "show", "HEAD^:sitemap.xml"],
-              capture_output=True
-          )
+          urls = set()
 
-          if previous.returncode == 0:
-              urls.update(sitemap_urls(previous.stdout) - current)
+          if previous:
+              try:
+                  old = sitemap_urls(
+                      git("show", f"{previous}:sitemap.xml")
+                  )
 
-          urls = sorted(url for url in urls
-                        if url.startswith(base + "/"))
+                  changed = set(
+                      git("diff", "--name-only", previous, head).splitlines()
+                  )
 
-          payload = {
-              "host": host,
-              "key": key,
-              "keyLocation": key_url,
-              "urlList": urls
-          }
+                  urls.update(current - old)
+                  urls.update(old - current)
 
-          request = urllib.request.Request(
-              "https://api.indexnow.org/indexnow",
-              data=json.dumps(payload).encode("utf-8"),
-              headers={"Content-Type": "application/json; charset=utf-8"},
-              method="POST"
-          )
+                  for url in current | old:
+                      if url_path(url) in changed:
+                          urls.add(url)
 
-          with urllib.request.urlopen(request, timeout=30) as r:
-              print(f"IndexNow : HTTP {r.status}")
-              print(f"{len(urls)} URL soumises")
-              for url in urls:
-                  print(url)
+                  shared_changes = any(
+                      file.lower().endswith((".css", ".js", ".mjs"))
+                      or file.lower().startswith(("images/", "assets/"))
+                      or file in ("vercel.json", "robots.txt")
+                      for file in changed
+                  )
+
+                  if shared_changes:
+                      urls.update(current)
+
+              except (subprocess.CalledProcessError, ET.ParseError):
+                  urls.update(current)
+
+          else:
+              urls.update(current)
+
+          if force_all:
+              urls.update(current)
+
+          if urls:
+              with urllib.request.urlopen(key_url, timeout=30) as r:
+                  if r.read().decode().strip() != key:
+                      raise RuntimeError("Cle IndexNow invalide")
+
+              payload = {
+                  "host": host,
+                  "key": key,
+                  "keyLocation": key_url,
+                  "urlList": sorted(urls)
+              }
+
+              request = urllib.request.Request(
+                  "https://api.indexnow.org/indexnow",
+                  data=json.dumps(payload).encode("utf-8"),
+                  headers={"Content-Type": "application/json; charset=utf-8"},
+                  method="POST"
+              )
+
+              with urllib.request.urlopen(request, timeout=30) as r:
+                  print(f"IndexNow : HTTP {r.status}")
+                  print(f"{len(urls)} URL soumises")
+
+                  for url in sorted(urls):
+                      print(url)
+
+          else:
+              print("Aucune URL modifiee. Aucun envoi necessaire.")
+
+          state.parent.mkdir(parents=True, exist_ok=True)
+          state.write_text(head)
           PY
+
+      - name: Memoriser le commit soumis
+        uses: actions/upload-artifact@v4
+        with:
+          name: indexnow-state
+          path: .indexnow-state/commit.txt
+          include-hidden-files: true
+          retention-days: 90
