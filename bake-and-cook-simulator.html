@@ -5,743 +5,546 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Bake and Cook Simulator — UNWARE STUDIO</title>
-<meta name="description" content="Bake and Cook Simulator : un jeu indépendant de simulation et de gestion de restaurant. Construisez, cuisinez, gérez. Première version gratuite prévue en janvier 2027 sur itch.io.">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="https://unware.studio/bake-and-cook-simulator.html">
+<meta name="description" content="Bake and Cook Simulator : un jeu indépendant de simulation et de gestion de restaurant. Construisez, cuisinez, gérez. Sortie prévue mi-janvier 2027 sur itch.io.">
 
-<!-- Open Graph -->
-<meta property="og:type" content="website">
-<meta property="og:title" content="Bake and Cook Simulator — UNWARE STUDIO">
-<meta property="og:description" content="Un jeu indépendant de simulation et de gestion de restaurant. Sortie prévue mi-janvier 2027 sur itch.io.">
-<meta property="og:url" content="https://unware.studio/bake-and-cook-simulator.html">
-<meta property="og:site_name" content="UNWARE STUDIO">
-<meta property="og:locale" content="fr_FR">
-<meta property="og:image" content="https://unware.studio/images/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Bake and Cook Simulator">
-
-<!-- Twitter / X -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Bake and Cook Simulator — UNWARE STUDIO">
-<meta name="twitter:description" content="Un jeu indépendant de simulation et de gestion de restaurant.">
-<meta name="twitter:image" content="https://unware.studio/images/og-image.png">
-
-<!-- Favicon -->
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" type="image/png" sizes="32x32" href="/images/favicons/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/images/favicons/favicon-16x16.png">
-<link rel="apple-touch-icon" href="/images/favicons/apple-touch-icon.png">
-<link rel="manifest" href="/site.webmanifest">
-
-<!-- Préconnexions -->
+<!-- Google Fonts : Inter pour le texte, Bebas pour les grands titres si besoin -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
 
-<!-- Google Fonts -->
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Bebas+Neue&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Bebas+Neue&display=swap"></noscript>
-
-</head>
-<body>
-
-<!-- CSS principal inline -->
 <style>
+    /* === RESET & BASE === */
     :root {
         --primary: #0a0a0a;
-        --secondary: #111111;
-        --accent: #ffffff;
-        --text: #e0e0e0;
-        --text-secondary: #888888;
-        --card-bg: rgba(255, 255, 255, 0.03);
-        --border: rgba(255, 255, 255, 0.08);
-        --transition: all 0.3s ease;
+        --bg-body: #f9f9f9; /* Gris très clair pour faire ressortir les cartes blanches */
+        --text-main: #1a1a1a;
+        --text-light: #666666;
+        --border: #e5e5e5;
+        --accent: #000000;
+        --font-main: 'Inter', sans-serif;
+        --font-title: 'Oswald', sans-serif; /* Style condensé proche de ton image */
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
     body {
-        background-color: var(--primary);
-        color: var(--text);
-        font-family: 'Inter', sans-serif;
+        background-color: var(--bg-body);
+        color: var(--text-main);
+        font-family: var(--font-main);
         line-height: 1.6;
         overflow-x: hidden;
     }
+    
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
 
-    .container { width: 90%; max-width: 1200px; margin: 0 auto; }
-
-    /* === BOUTONS CARRÉS === */
-    .btn {
-        padding: 12px 24px; border-radius: 0; text-decoration: none; font-weight: 500;
-        transition: var(--transition); border: none; cursor: pointer;
-        font-family: 'Inter', sans-serif; font-size: 14px; letter-spacing: 0.5px;
-        display: inline-flex; align-items: center; justify-content: center; line-height: 1;
-    }
-    .btn-login { background: transparent; color: var(--accent); border: 1px solid var(--border); }
-    .btn-login:hover { background: rgba(255, 255, 255, 0.05); transform: translateY(-2px); }
-    .btn-primary { background: var(--accent); color: var(--primary); font-weight: 600; }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(255, 255, 255, 0.1); }
-
-    /* === HEADER === */
+    /* === HEADER (Exactement comme ton image) === */
     header {
-        position: fixed; top: 0; width: 100%; padding: 20px 0; z-index: 1000;
-        background: rgba(10, 10, 10, 0.95); backdrop-filter: blur(20px);
-        border-bottom: 1px solid var(--border); transition: var(--transition);
+        background: #ffffff;
+        border-bottom: 1px solid var(--border);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
     }
-    .nav-container { display: flex; justify-content: space-between; align-items: center; }
-    .logo { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
-    .logo-text { display: flex; align-items: center; justify-content: center; width: 150px; height: 50px; overflow: hidden; }
-    .studio-logo { width: 100%; max-width: 100px; height: auto; object-fit: contain; transition: transform 0.3s ease; }
-    .nav-links { display: flex; list-style: none; gap: 40px; }
-    .nav-links a { color: var(--text); text-decoration: none; font-weight: 500; font-size: 14px; letter-spacing: 0.5px; transition: var(--transition); }
-    .nav-links a:hover { color: var(--accent); }
-    .nav-actions { display: flex; gap: 15px; align-items: center; }
-
-    /* === MENU MOBILE === */
-    .mobile-menu {
-        display: none; font-size: 20px; cursor: pointer; color: var(--accent);
-        z-index: 1001; transition: var(--transition); padding: 8px; border-radius: 0;
-        background: rgba(255,255,255,0.05); height: 42px; width: 42px;
-        align-items: center; justify-content: center; border: none; outline: none;
+    .nav-container {
+        width: 90%;
+        max-width: 1400px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 90px;
     }
-    .mobile-menu:hover { background: rgba(255,255,255,0.1); transform: scale(1.05); }
-    body.no-scroll { overflow: hidden; }
-    .mobile-nav {
-        position: fixed; top: 0; right: 0; width: 320px; transform: translateX(110%);
-        visibility: hidden; height: 100vh; background: var(--primary); z-index: 1000;
-        transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s 0.4s;
-        border-left: 1px solid var(--border); display: flex; flex-direction: column;
-        padding: 80px 25px 25px; overflow-y: auto; box-shadow: -5px 0 30px rgba(0,0,0,0.3);
-        box-sizing: border-box;
+    .logo {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.1;
     }
-    .mobile-nav.active { transform: translateX(0); visibility: visible; transition-delay: 0s; }
-    .overlay {
-        position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-        background: rgba(0,0,0,0.7); z-index: 999; opacity: 0; visibility: hidden;
-        transition: opacity 0.4s ease, visibility 0.4s ease; backdrop-filter: blur(5px);
-        pointer-events: none;
+    .logo-main {
+        font-family: var(--font-title);
+        font-size: 24px;
+        font-weight: 600;
+        letter-spacing: 1px;
+        color: var(--primary);
+        text-transform: uppercase;
     }
-    .overlay.active { opacity: 1; visibility: visible; pointer-events: all; }
-    .mobile-close {
-        position: absolute; top: 25px; right: 25px; font-size: 22px; cursor: pointer; color: var(--text);
-        transition: var(--transition); padding: 8px; border-radius: 0; background: rgba(255,255,255,0.05);
-        z-index: 1001; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;
-        border: none; outline: none;
-    }
-    .mobile-close:hover { color: var(--accent); background: rgba(255,255,255,0.1); transform: rotate(90deg); }
-    .mobile-nav-links { list-style: none; order: 1; margin-bottom: 20px; flex: 1; overflow-y: auto; }
-    .mobile-nav-links li { margin-bottom: 8px; }
-    .mobile-nav-links a {
-        color: var(--text); text-decoration: none; font-size: 18px; font-weight: 500;
-        display: block; padding: 14px 16px; border-radius: 0; transition: all 0.3s ease;
-        position: relative; overflow: hidden;
-    }
-    .mobile-nav-links a:before {
-        content: ''; position: absolute; left: 0; top: 0; height: 100%; width: 4px;
-        background: var(--accent); transform: scaleY(0); transition: transform 0.3s ease;
-    }
-    .mobile-nav-links a:hover { color: var(--accent); background: rgba(255,255,255,0.05); padding-left: 20px; }
-    .mobile-nav-links a:hover:before { transform: scaleY(1); }
-    .mobile-nav-actions {
-        display: flex; flex-direction: column; gap: 12px; order: 2;
-        margin-bottom: 40px; padding-top: 20px; border-top: 1px solid var(--border);
-    }
-    .mobile-nav-actions .btn { text-align: center; width: 100%; padding: 14px 20px; border-radius: 0; font-weight: 600; height: auto; }
-
-    /* === FOOTER === */
-    footer { background: var(--secondary); padding: 80px 0 40px; border-top: 1px solid var(--border); }
-    .footer-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 60px; }
-    .footer-brand { max-width: 300px; }
-    .footer-logo { display: flex; align-items: center; margin-bottom: 20px; gap: 10px; }
-    .footer-logo-text { font-family: 'Bebas Neue', sans-serif; font-weight: 700; font-size: 24px; color: var(--accent); letter-spacing: 1.5px; }
-    .footer-desc { color: var(--text-secondary); margin-bottom: 24px; font-weight: 400; line-height: 1.6; }
-    .social-links { display: flex; gap: 12px; }
-    .social-link {
-        display: flex; align-items: center; justify-content: center; width: 40px; height: 40px;
-        background: var(--card-bg); border-radius: 0; color: var(--text);
-        transition: var(--transition); border: 1px solid var(--border); text-decoration: none;
-    }
-    .social-link:hover { background: var(--accent); color: var(--primary); }
-    .footer-column h3 { font-size: 18px; margin-bottom: 20px; color: var(--accent); font-weight: 600; }
-    .footer-links { list-style: none; }
-    .footer-links li { margin-bottom: 12px; }
-    .footer-links a { color: var(--text-secondary); text-decoration: none; transition: var(--transition); font-weight: 400; font-size: 14px; }
-    .footer-links a:hover { color: var(--accent); }
-    .copyright { text-align: center; padding-top: 40px; border-top: 1px solid var(--border); color: var(--text-secondary); font-size: 14px; font-weight: 400; }
-    .studio-credit { color: var(--accent); font-weight: 600; }
-    .engine-credit { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 12px; font-size: 14px; }
-
-    @media (max-width: 1024px) { .footer-content { grid-template-columns: 1fr 1fr; gap: 30px; } }
-    @media (max-width: 768px) {
-        .nav-links, .nav-actions .btn-login, .nav-actions .btn-primary { display: none; }
-        .mobile-menu { display: flex; }
-        .studio-logo { max-width: 80px; }
-        .footer-content { grid-template-columns: 1fr; gap: 30px; }
-    }
-    @media (max-height: 600px) {
-        .mobile-nav { padding: 70px 20px 20px; }
-        .mobile-close { top: 20px; right: 20px; }
-        .mobile-nav-actions { gap: 10px; margin-bottom: 20px; }
-        .mobile-nav-links a { padding: 12px 16px; font-size: 16px; }
+    .logo-sub {
+        font-size: 12px;
+        color: var(--text-light);
+        letter-spacing: 2px;
+        text-transform: uppercase;
     }
 
-    /* ============================================================
-       BAKE AND COOK SIMULATOR — page contenu
-       Boutons carrés · pas de débordement horizontal.
-       ============================================================ */
+    .nav-links {
+        display: flex;
+        gap: 40px;
+        align-items: center;
+    }
+    .nav-links a {
+        font-size: 13px;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: var(--text-light);
+        transition: color 0.3s ease;
+        position: relative;
+        padding-bottom: 8px;
+    }
+    .nav-links a:hover, .nav-links a.active {
+        color: var(--primary);
+    }
+    .nav-links a.active::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: var(--primary);
+    }
 
-    .bc-page {
-        --bc-bg: #0a0a0a;
-        --bc-panel: #121212;
-        --bc-line: rgba(255, 255, 255, .14);
-        --bc-muted: #9a9a9a;
-        background: var(--bc-bg);
+    .nav-actions {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+    }
+    .btn {
+        padding: 10px 24px;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border-radius: 0; /* BOUTONS CARRÉS */
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .btn-outline {
+        background: transparent;
+        color: var(--primary);
+        border: 1px solid var(--border);
+    }
+    .btn-outline:hover {
+        border-color: var(--primary);
+    }
+    .btn-solid {
+        background: var(--primary);
+        color: #ffffff;
+        border: 1px solid var(--primary);
+    }
+    .btn-solid:hover {
+        background: #333333;
+    }
+
+    /* === PAGE CONTENT === */
+    .page-wrapper {
+        width: 90%;
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 60px 0 100px;
+    }
+
+    .page-title {
+        font-family: var(--font-title);
+        font-size: 42px;
+        font-weight: 500;
+        margin-bottom: 30px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid var(--border);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    /* === GRILLE DE CARTES (Style de ton image) === */
+    .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+        gap: 30px;
+    }
+
+    .card {
+        background: #ffffff;
+        border: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+    }
+
+    .card-img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .card-content {
+        padding: 30px;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+    }
+
+    .card-title {
+        font-family: var(--font-title);
+        font-size: 22px;
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: var(--primary);
+        text-transform: uppercase;
+    }
+
+    .card-meta {
+        font-size: 13px;
+        color: var(--text-light);
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .card-meta span::after {
+        content: '•';
+        margin-left: 8px;
+    }
+    .card-meta span:last-child::after {
+        content: none;
+    }
+
+    .card-tag {
+        display: inline-block;
+        background: #f0f0f0;
+        color: var(--text-light);
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        padding: 6px 12px;
+        margin-bottom: 20px;
+        align-self: flex-start;
+    }
+
+    .card-desc {
+        font-size: 14px;
+        color: var(--text-light);
+        line-height: 1.6;
+        margin-bottom: 30px;
+        flex: 1;
+    }
+
+    .card-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: auto;
+    }
+
+    .card-price {
+        font-family: var(--font-title);
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--primary);
+    }
+    
+    /* === HERO SECTION === */
+    .hero-section {
+        position: relative;
+        height: 70vh;
+        min-height: 500px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
         color: #fff;
-        overflow-x: clip;
-        box-sizing: border-box;
-        padding-top: 82px;
+        margin-bottom: 80px;
+        background: #000;
     }
-    .bc-page *, .bc-page *::before, .bc-page *::after { box-sizing: border-box; min-width: 0; }
-    .bc-page img, .bc-page svg, .bc-page video { max-width: 100%; display: block; }
-    .bc-page section { padding: 0; }
-    .bc-page .bc-wrap { width: 90%; max-width: 1240px; margin: 0 auto; }
-    .bc-page h1, .bc-page h2, .bc-page h3 { font-family: 'Bebas Neue', sans-serif; font-weight: 400; color: inherit; line-height: .95; letter-spacing: .5px; }
-    .bc-page h2 { font-size: clamp(44px, 7vw, 96px); margin-bottom: 20px; }
-    .bc-page h3 { font-size: clamp(30px, 3.6vw, 48px); }
-    .bc-page p { line-height: 1.7; }
-    .bc-page .muted { color: var(--bc-muted); font-size: 17px; max-width: 640px; }
-    .bc-page .block { padding: 130px 0 0; }
-    .bc-page .head { margin-bottom: 64px; }
-
-    /* Boutons — CARRÉS */
-    .bc-page .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
-    .bc-page .button {
-        display: inline-flex; align-items: center; justify-content: center;
-        padding: 17px 30px; border-radius: 0; font-size: 15px; font-weight: 600;
-        text-decoration: none; line-height: 1; border: 1px solid #fff;
-        transition: background .25s ease, color .25s ease, transform .25s ease;
-        max-width: 100%;
+    .hero-bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.5;
     }
-    .bc-page .button.primary { background: #fff; color: #000; }
-    .bc-page .button.primary:hover { background: transparent; color: #fff; transform: translateY(-2px); }
-    .bc-page .button.ghost { background: transparent; color: #fff; }
-    .bc-page .button.ghost:hover { background: #fff; color: #000; transform: translateY(-2px); }
-    .bc-page a:focus-visible, .bc-page summary:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
-
-    /* Statuts */
-    .bc-page .badge { display: inline-flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 600; color: #fff; }
-    .bc-page .badge::before { content: ""; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid #fff; flex-shrink: 0; }
-    .bc-page .badge[data-status="live"]::before { background: #fff; }
-
-    /* Hero */
-    .bc-page .bc-hero {
-        position: relative; min-height: 100vh; min-height: 100svh;
-        display: flex; flex-direction: column; justify-content: flex-end;
-        padding: 150px 0 0; overflow: hidden; isolation: isolate;
+    .hero-content {
+        position: relative;
+        z-index: 1;
+        max-width: 800px;
+        padding: 0 20px;
     }
-    .bc-page .bc-hero-bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
-    .bc-page .bc-hero::before {
-        content: ""; position: absolute; inset: 0; z-index: -1;
-        background:
-            linear-gradient(0deg, #0a0a0a 4%, rgba(10,10,10,.55) 45%, rgba(10,10,10,.35) 100%),
-            linear-gradient(90deg, rgba(10,10,10,.7) 0%, rgba(10,10,10,0) 70%);
+    .hero-subtitle {
+        font-size: 12px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        margin-bottom: 20px;
+        font-weight: 600;
     }
-    .bc-page .game-logo { display: block; width: 96px; height: auto; margin-bottom: 28px; }
-    .bc-page h1 { font-size: clamp(64px, 13vw, 200px); line-height: .85; margin: 22px 0 26px; letter-spacing: 1px; }
-    .bc-page .lead { font-size: clamp(18px, 2.2vw, 26px); font-weight: 600; max-width: 640px; }
-    .bc-page .hero-meta { margin-top: 56px; border-top: 1px solid var(--bc-line); background: rgba(10,10,10,.6); backdrop-filter: blur(10px); }
-    .bc-page .hero-meta ul { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .bc-page .hero-meta li { padding: 22px 24px; border-left: 1px solid var(--bc-line); font-size: 15px; font-weight: 600; }
-    .bc-page .hero-meta li:first-child { border-left: 0; padding-left: 0; }
-    .bc-page .hero-meta small { display: block; font-size: 13px; font-weight: 400; color: var(--bc-muted); margin-bottom: 4px; }
-
-    @media (prefers-reduced-motion: no-preference) {
-        .bc-page .bc-hero .bc-wrap { animation: bcRise 1s cubic-bezier(.2,.7,.2,1) both; }
-        @keyframes bcRise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+    .hero-title {
+        font-family: var(--font-title);
+        font-size: clamp(48px, 8vw, 86px);
+        line-height: 1;
+        margin-bottom: 30px;
+        text-transform: uppercase;
+    }
+    .hero-desc {
+        font-size: 18px;
+        color: #ddd;
+        margin-bottom: 40px;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .hero-content .btn-solid {
+        background: #fff;
+        color: #000;
+        border-color: #fff;
+        padding: 16px 40px;
+        font-size: 14px;
+    }
+    .hero-content .btn-solid:hover {
+        background: #e0e0e0;
+        color: #000;
     }
 
-    /* Intro étendue */
-    .bc-page .intro { padding: 120px 0 0; }
-    .bc-page .intro p + p { margin-top: 18px; }
-    .bc-page .intro .lead-2 { color: #d6d6d6; font-size: clamp(17px, 1.5vw, 20px); max-width: 760px; }
-
-    /* Étapes cinéma */
-    .bc-page .scene { position: relative; margin: 0 0 20px; border-radius: 0; overflow: hidden; background: var(--bc-panel); }
-    .bc-page .scene img { display: block; width: 100%; aspect-ratio: 21/9; object-fit: cover; }
-    .bc-page .scene::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.88) 0%, rgba(0,0,0,0) 62%); }
-    .bc-page .scene-copy { position: absolute; left: 0; bottom: 0; z-index: 1; padding: 44px; max-width: 620px; }
-    .bc-page .scene-copy .tag { display: inline-block; margin-bottom: 14px; padding: 6px 14px; border: 1px solid #fff; border-radius: 0; font-size: 13px; font-weight: 600; }
-    .bc-page .scene-copy h3 { margin-bottom: 12px; }
-    .bc-page .scene-copy p { color: #d6d6d6; font-size: 16px; }
-
-    /* Fonctionnalités */
-    .bc-page .feat-list { border-top: 1px solid var(--bc-line); }
-    .bc-page .feat {
-        display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr) auto;
-        gap: 40px; align-items: center; padding: 40px 24px;
-        border-bottom: 1px solid var(--bc-line); transition: background .3s ease;
+    /* === SECTION INFOS === */
+    .info-section {
+        margin-top: 80px;
+        border-top: 1px solid var(--border);
+        padding-top: 60px;
     }
-    .bc-page .feat:hover { background: rgba(255,255,255,.04); }
-    .bc-page .feat h3 { margin: 0; }
-    .bc-page .feat p { color: var(--bc-muted); font-size: 16px; max-width: 560px; }
-    .bc-page .legend { margin-top: 28px; font-size: 14px; color: var(--bc-muted); }
-
-    /* Bande-annonce */
-    .bc-page .trailer { position: relative; margin: 0; border-radius: 0; overflow: hidden; aspect-ratio: 16/9; background: var(--bc-panel); }
-    .bc-page .trailer img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) brightness(.35); }
-    .bc-page .trailer figcaption { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 24px; }
-    .bc-page .trailer .play { width: 84px; height: 84px; border-radius: 50%; border: 1.5px solid #fff; display: flex; align-items: center; justify-content: center; }
-    .bc-page .trailer .play::after { content: ""; margin-left: 6px; border-left: 20px solid #fff; border-block: 12px solid transparent; }
-    .bc-page .trailer strong { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: clamp(32px, 4.5vw, 60px); letter-spacing: 1px; }
-    .bc-page .trailer span { color: var(--bc-muted); font-size: 15px; }
-
-    /* Fiche officielle */
-    .bc-page .facts {
-        display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-        border: 1px solid var(--bc-line); border-radius: 0; overflow: hidden;
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 30px;
     }
-    .bc-page .facts div { padding: 30px 26px; border-left: 1px solid var(--bc-line); border-top: 1px solid var(--bc-line); }
-    .bc-page .facts div:nth-child(-n+4) { border-top: 0; }
-    .bc-page .facts div:nth-child(4n+1) { border-left: 0; }
-    .bc-page .facts dt { font-size: 13px; color: var(--bc-muted); margin-bottom: 8px; }
-    .bc-page .facts dd { font-size: 19px; font-weight: 600; margin: 0; }
-
-    /* Configuration */
-    .bc-page .config { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-    .bc-page .config-card { border: 1px solid var(--bc-line); padding: 30px; background: var(--bc-panel); }
-    .bc-page .config-card h3 { font-size: 26px; margin-bottom: 14px; }
-    .bc-page .config-card ul { list-style: none; }
-    .bc-page .config-card li { padding: 8px 0; border-bottom: 1px dashed var(--bc-line); font-size: 15px; color: #d6d6d6; }
-    .bc-page .config-card li:last-child { border-bottom: 0; }
-    .bc-page .config-card small { color: var(--bc-muted); display: block; margin-top: 12px; font-size: 13px; }
-
-    /* Journal de développement */
-    .bc-page .journal { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-    .bc-page .journal-card {
-        border: 1px solid var(--bc-line); padding: 28px; background: var(--bc-panel);
-        display: flex; flex-direction: column; gap: 12px;
+    .info-item {
+        padding: 20px;
+        background: #fff;
+        border: 1px solid var(--border);
     }
-    .bc-page .journal-card .date { font-size: 13px; color: var(--bc-muted); letter-spacing: 1px; text-transform: uppercase; }
-    .bc-page .journal-card h3 { font-size: 26px; }
-    .bc-page .journal-card p { font-size: 15px; color: #d6d6d6; }
-    .bc-page .journal-card a { margin-top: auto; color: #fff; text-decoration: underline; text-underline-offset: 3px; font-size: 14px; font-weight: 600; }
-    .bc-page .journal-note { margin-top: 24px; font-size: 14px; color: var(--bc-muted); }
-
-    /* Roadmap */
-    .bc-page .road { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; position: relative; }
-    .bc-page .road::before { content: ""; position: absolute; top: 6px; left: 0; right: 0; border-top: 1px solid var(--bc-line); }
-    .bc-page .road li { position: relative; padding: 40px 28px 0 0; }
-    .bc-page .road li::before {
-        content: ""; position: absolute; top: 0; left: 0;
-        width: 13px; height: 13px; border-radius: 50%;
-        border: 1.5px solid #fff; background: var(--bc-bg);
+    .info-label {
+        font-size: 12px;
+        color: var(--text-light);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 8px;
     }
-    .bc-page .road li.done::before, .bc-page .road li.release::before { background: #fff; }
-    .bc-page .road h3 { font-size: 34px; margin-bottom: 12px; }
-    .bc-page .road p { font-size: 15px; color: var(--bc-muted); }
+    .info-value {
+        font-family: var(--font-title);
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--primary);
+    }
 
-    /* FAQ */
-    .bc-page .faq { max-width: 900px; }
-    .bc-page details { border-top: 1px solid var(--bc-line); padding: 24px 0; }
-    .bc-page details:last-of-type { border-bottom: 1px solid var(--bc-line); }
-    .bc-page summary { cursor: pointer; font-size: 19px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 20px; }
-    .bc-page summary::-webkit-details-marker { display: none; }
-    .bc-page summary::after { content: "+"; font-size: 26px; line-height: 1; font-weight: 300; flex-shrink: 0; }
-    .bc-page details[open] summary::after { content: "–"; }
-    .bc-page details p { margin-top: 12px; font-size: 16px; color: var(--bc-muted); max-width: 680px; }
-    .bc-page details a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
-
-    /* Appel final inversé */
-    .bc-page .follow { padding: 130px 0; }
-    .bc-page .follow-box { background: #fff; color: #000; border-radius: 0; padding: clamp(40px, 7vw, 96px); text-align: center; }
-    .bc-page .follow-box h2 { font-size: clamp(48px, 9vw, 130px); margin-bottom: 18px; }
-    .bc-page .follow-box p { color: #4a4a4a; font-size: 17px; max-width: 560px; margin: 0 auto; }
-    .bc-page .follow-box .actions { justify-content: center; }
-    .bc-page .follow-box .button { border-color: #000; border-radius: 0; }
-    .bc-page .follow-box .button.primary { background: #000; color: #fff; }
-    .bc-page .follow-box .button.primary:hover { background: transparent; color: #000; }
-    .bc-page .follow-box .button.ghost { color: #000; }
-    .bc-page .follow-box .button.ghost:hover { background: #000; color: #fff; }
-    .bc-page .follow-box a:focus-visible { outline-color: #000; }
-
-    /* Responsive BC */
+    /* === RESPONSIVE === */
     @media (max-width: 1024px) {
-        .bc-page .scene img { aspect-ratio: 16/10; }
-        .bc-page .feat { grid-template-columns: 1fr; gap: 14px; padding: 32px 8px; }
-        .bc-page .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        .bc-page .facts div, .bc-page .facts div:nth-child(4n+1) { border-left: 0; border-top: 1px solid var(--bc-line); }
-        .bc-page .facts div:nth-child(-n+2) { border-top: 0; }
-        .bc-page .facts div:nth-child(even) { border-left: 1px solid var(--bc-line); }
-        .bc-page .road { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 44px; }
-        .bc-page .journal { grid-template-columns: 1fr 1fr; }
+        .nav-links { display: none; }
     }
     @media (max-width: 768px) {
-        .bc-page { padding-top: 76px; }
-        .bc-page .bc-hero { padding-top: 110px; }
-        .bc-page .hero-meta { margin-top: 40px; }
-        .bc-page .hero-meta ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        .bc-page .hero-meta li { padding: 16px; border-left: 0; border-top: 1px solid var(--bc-line); }
-        .bc-page .hero-meta li:nth-child(-n+2) { border-top: 0; }
-        .bc-page .hero-meta li:nth-child(odd) { padding-left: 0; }
-        .bc-page .block { padding-top: 84px; }
-        .bc-page .head { margin-bottom: 40px; }
-        .bc-page .scene img { aspect-ratio: 4/5; }
-        .bc-page .scene-copy { padding: 26px; }
-        .bc-page .road { grid-template-columns: 1fr; }
-        .bc-page .follow { padding: 84px 0; }
-        .bc-page .actions .button { width: 100%; }
-        .bc-page .config { grid-template-columns: 1fr; }
-        .bc-page .journal { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 480px) {
-        .bc-page .bc-wrap { width: 92%; }
-        .bc-page .hero-meta ul { grid-template-columns: 1fr; }
-        .bc-page .hero-meta li { border-left: 0; border-top: 1px solid var(--bc-line); padding-left: 0; }
-        .bc-page .hero-meta li:nth-child(2) { border-top: 1px solid var(--bc-line); }
-        .bc-page .facts { grid-template-columns: 1fr; }
-        .bc-page .facts div:nth-child(even) { border-left: 0; }
-        .bc-page .facts div:nth-child(2) { border-top: 1px solid var(--bc-line); }
+        .nav-container { flex-wrap: wrap; height: auto; padding: 15px 0; gap: 15px; justify-content: center; }
+        .nav-actions { width: 100%; justify-content: center; }
+        .page-title { font-size: 32px; }
+        .card-content { padding: 20px; }
     }
 </style>
+</head>
+<body>
 
-<!-- Header -->
+<!-- HEADER EXACT DE L'IMAGE -->
 <header>
-    <div class="container nav-container">
-        <div class="logo">
-            <div class="logo-text">
-                <img src="/images/unware-studio-logo.png" width="100" height="100" alt="Logo UNWARE STUDIO" class="studio-logo">
-            </div>
-        </div>
+    <div class="nav-container">
+        <a href="/" class="logo">
+            <span class="logo-main">UNWARE</span>
+            <span class="logo-sub">STUDIO</span>
+        </a>
+        
         <ul class="nav-links">
-            <li><a href="/#accueil">Accueil</a></li>
-            <li><a href="/nexa/galerie.html">Galeries</a></li>
-            <li><a href="/nexa/the_void_protocol.html">The void protocol</a></li>
-            <li><a href="/bake-and-cook-simulator.html">Bake and Cook Simulator</a></li>
+            <li><a href="/">ACCUEIL</a></li>
+            <li><a href="/bake-and-cook-simulator.html" class="active">BAKE & COOK</a></li>
+            <li><a href="/nexa/the_void_protocol.html">THE VOID PROTOCOL</a></li>
+            <li><a href="#">ARTICLES</a></li>
+            <li><a href="/Support/contact.html">CONTACT</a></li>
+            <li><a href="#">JEUX ▾</a></li>
         </ul>
+        
         <div class="nav-actions">
-            <div class="mobile-menu" id="mobileMenu" aria-label="Ouvrir le menu" role="button" tabindex="0">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
-                </svg>
-            </div>
+            <a href="#" class="btn btn-outline">CONNEXION</a>
+            <a href="#" class="btn btn-solid">INSCRIPTION</a>
         </div>
     </div>
 </header>
 
-<!-- Menu Mobile -->
-<div class="overlay" id="overlay"></div>
-<nav class="mobile-nav" id="mobileNav" aria-label="Menu mobile">
-    <div class="mobile-close" id="mobileClose" aria-label="Fermer le menu" role="button" tabindex="0">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
-        </svg>
-    </div>
-    <ul class="mobile-nav-links">
-        <li><a href="/#accueil" class="mobile-nav-link">Accueil</a></li>
-        <li><a href="/nexa/galerie.html" class="mobile-nav-link">Galeries</a></li>
-        <li><a href="/nexa/the_void_protocol.html" class="mobile-nav-link">The void protocol</a></li>
-        <li><a href="/bake-and-cook-simulator.html" class="mobile-nav-link">Bake and Cook Simulator</a></li>
-    </ul>
-    <div class="mobile-nav-actions">
-        <a href="https://discord.gg/PE7MS4Sazk" class="btn btn-login" target="_blank" rel="noopener noreferrer">Rejoindre le Discord</a>
-    </div>
-</nav>
+<!-- CONTENU -->
+<div class="page-wrapper">
 
-<!-- ============================================================
-     CONTENU BAKE AND COOK SIMULATOR
-     ============================================================ -->
-<main id="main" class="bc-page">
-
-  <!-- Hero -->
-  <section class="bc-hero" aria-labelledby="bc-title">
-    <img class="bc-hero-bg" src="/images/Bake_And_Cook_Simulator/Bake_And_Cook_Simulator_1.webp" alt="Capture en jeu de Bake and Cook Simulator" fetchpriority="high">
-    <div class="bc-wrap">
-      <img class="game-logo" src="/images/Bake_And_Cook_Simulator/Bake_And_Cook_Simulator.png" alt="" width="96" height="96">
-      <span class="badge" data-status="wip">En développement</span>
-      <h1 id="bc-title">Bake and Cook<br>Simulator</h1>
-      <p class="lead">Construisez. Cuisinez. Gérez. Développez.</p>
-      <div class="actions">
-        <a class="button primary" href="https://unware-studio.itch.io/bake-and-cook-simulator" target="_blank" rel="noopener noreferrer">Voir sur itch.io</a>
-        <a class="button ghost" href="https://discord.gg/PE7MS4Sazk" target="_blank" rel="noopener noreferrer">Rejoindre le Discord</a>
-      </div>
-    </div>
-    <div class="hero-meta">
-      <div class="bc-wrap">
-        <ul>
-          <li><small>Prix</small>Gratuit</li>
-          <li><small>Plateforme</small>PC, Windows</li>
-          <li><small>Mode de jeu</small>Solo</li>
-          <li><small>Sortie prévue</small>Mi-janvier 2027</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- Intro étendue -->
-  <section class="block intro" aria-labelledby="intro-title">
-    <div class="bc-wrap">
-      <h2 id="intro-title" style="max-width:900px;">Construisez. Cuisinez.<br>Gérez. Développez.</h2>
-      <p class="lead-2">Bake and Cook Simulator est un jeu indépendant de simulation et de gestion de restaurant dans lequel chaque détail compte.</p>
-      <p class="lead-2" style="margin-top:18px;">Construisez votre établissement, aménagez votre cuisine professionnelle, gérez vos ingrédients, organisez votre équipe et optimisez votre production culinaire.</p>
-      <p class="lead-2" style="margin-top:18px;">Du premier équipement à la gestion d'un établissement complet, façonnez votre propre aventure gastronomique.</p>
-      <p class="lead-2" style="margin-top:18px;color:#fff;font-weight:600;">Première version gratuite prévue en janvier 2027 sur itch.io.</p>
-      <div class="actions">
-        <a class="button primary" href="https://unware-studio.itch.io/bake-and-cook-simulator" target="_blank" rel="noopener noreferrer">Voir sur itch.io</a>
-        <a class="button ghost" href="https://discord.gg/PE7MS4Sazk" target="_blank" rel="noopener noreferrer">Rejoindre le Discord</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Gameplay : 3 étapes -->
-  <section class="block" id="gameplay" aria-labelledby="gameplay-title">
-    <div class="bc-wrap">
-      <div class="head">
-        <h2 id="gameplay-title">Du terrain vide<br>à votre premier service.</h2>
-        <p class="muted">Dessinez votre établissement, équipez la cuisine et faites-le grandir à votre rythme.</p>
-      </div>
-
-      <figure class="scene">
-        <img src="/images/Bake_And_Cook_Simulator/Bake_And_Cook_Simulator_4.webp" alt="Plan du restaurant avec murs, sols et espaces délimités" loading="lazy">
-        <figcaption class="scene-copy"><span class="tag">Étape 1</span><h3>Tracez votre plan.</h3><p>Montez les murs, posez les sols et délimitez les espaces de salle, de cuisine et de réserve.</p></figcaption>
-      </figure>
-      <figure class="scene">
-        <img src="/images/Bake_And_Cook_Simulator/Bake_And_Cook_Simulator_2.webp" alt="Cuisine équipée de fours et de réfrigérateurs" loading="lazy">
-        <figcaption class="scene-copy"><span class="tag">Étape 2</span><h3>Équipez vos postes.</h3><p>Installez les fours et les réfrigérateurs, gérez vos stocks et organisez la production.</p></figcaption>
-      </figure>
-      <figure class="scene">
-        <img src="/images/Bake_And_Cook_Simulator/Bake_And_Cook_Simulator_3.webp" alt="Restaurant agrandi avec de nouveaux espaces" loading="lazy">
-        <figcaption class="scene-copy"><span class="tag">Étape 3</span><h3>Faites de la place pour la suite.</h3><p>Équilibrez les dépenses, améliorez le matériel et repensez vos espaces à mesure que l'activité grandit.</p></figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- Fonctionnalités -->
-  <section class="block" id="fonctionnalites" aria-labelledby="feat-title">
-    <div class="bc-wrap">
-      <div class="head">
-        <h2 id="feat-title">Chaque détail<br>se gère.</h2>
-        <p class="muted">La salle ne fait pas tout : la cuisine, l'équipe, l'hygiène et la logistique font partie du jeu.</p>
-      </div>
-      <div class="feat-list">
-        <article class="feat"><h3>Une cuisine professionnelle</h3><p>Machines, postes de préparation, ingrédients, cuisson et stockage : chaque étape de la production se pense et s'organise.</p><span class="badge" data-status="live">Dans le jeu</span></article>
-        <article class="feat"><h3>Une équipe autonome</h3><p>Cuisinier, stockiste, plongeur et serveur : confiez-leur les tâches pour que le restaurant tourne sans vous.</p><span class="badge" data-status="wip">En développement</span></article>
-        <article class="feat"><h3>Une hygiène dynamique</h3><p>Poussière, flaques d'eau, lavage des mains et nettoyage automatique : la propreté se gagne et se perd.</p><span class="badge" data-status="wip">En développement</span></article>
-        <article class="feat"><h3>Gérez votre service</h3><p>Commandes, menus, prix, clients et satisfaction : réglez votre offre et suivez votre salle.</p><span class="badge" data-status="wip">En développement</span></article>
-        <article class="feat"><h3>Une logistique complète</h3><p>Livraisons de marchandises, réapprovisionnement et gestion des réserves pour ne jamais manquer d'ingrédients.</p><span class="badge" data-status="live">Dans le jeu</span></article>
-      </div>
-      <p class="legend">Point plein : dans le jeu. Point vide : en cours de développement.</p>
-    </div>
-  </section>
-
-  <!-- Bande-annonce -->
-  <section class="block" aria-labelledby="trailer-title">
-    <div class="bc-wrap">
-      <div class="head"><h2 id="trailer-title">Bande-annonce.</h2></div>
-      <figure class="trailer">
-        <img src="/images/Bake_And_Cook_Simulator/Bake_And_Cook_Simulator_1.webp" alt="" loading="lazy">
-        <figcaption><span class="play" aria-hidden="true"></span><strong>Bientôt disponible</strong><span>La bande-annonce arrive avant la sortie.</span></figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- Fiche officielle -->
-  <section class="block" id="infos" aria-labelledby="infos-title">
-    <div class="bc-wrap">
-      <div class="head"><h2 id="infos-title">Informations<br>sur le jeu.</h2></div>
-      <dl class="facts">
-        <div><dt>Genre</dt><dd>Simulation, Gestion, Tycoon</dd></div>
-        <div><dt>Développeur</dt><dd>UNWARE STUDIO</dd></div>
-        <div><dt>Moteur</dt><dd>Unity 6</dd></div>
-        <div><dt>Mode de jeu</dt><dd>Solo</dd></div>
-        <div><dt>Plateforme</dt><dd>PC – Windows</dd></div>
-        <div><dt>Sortie prévisionnelle</dt><dd>Mi-janvier 2027</dd></div>
-        <div><dt>Prix envisagé</dt><dd>Gratuit</dd></div>
-        <div><dt>Distribution</dt><dd>itch.io</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <!-- Configuration PC -->
-  <section class="block" id="config" aria-labelledby="config-title">
-    <div class="bc-wrap">
-      <div class="head">
-        <h2 id="config-title">Configuration<br>PC.</h2>
-        <p class="muted">La configuration minimale sera confirmée avant la sortie. Voici une estimation indicative basée sur le prototype actuel.</p>
-      </div>
-      <div class="config">
-        <div class="config-card">
-          <h3>Minimale</h3>
-          <ul>
-            <li>OS : Windows 10 64-bit</li>
-            <li>Processeur : Intel Core i3 / AMD Ryzen 3</li>
-            <li>Mémoire : 8 Go RAM</li>
-            <li>Carte graphique : GTX 1050 / RX 560</li>
-            <li>Stockage : 5 Go d'espace disponible</li>
-          </ul>
-          <small>Estimation indicative — susceptible d'évoluer.</small>
+    <!-- HERO -->
+    <section class="hero-section">
+        <img class="hero-bg" src="/images/Bake_And_Cook_Simulator/Bake_And_Cook_Simulator_1.webp" alt="Bake and Cook Simulator">
+        <div class="hero-content">
+            <div class="hero-subtitle">CONSTRUISEZ • CUISINEZ • GÉREZ</div>
+            <h1 class="hero-title">Bake and Cook<br>Simulator</h1>
+            <p class="hero-desc">Le jeu indépendant de simulation et de gestion de restaurant où chaque détail compte. Façonnez votre propre aventure gastronomique.</p>
+            <a href="https://unware-studio.itch.io/bake-and-cook-simulator" class="btn btn-solid" target="_blank">DÉCOUVRIR SUR ITCH.IO</a>
         </div>
-        <div class="config-card">
-          <h3>Recommandée</h3>
-          <ul>
-            <li>OS : Windows 11 64-bit</li>
-            <li>Processeur : Intel Core i5 / AMD Ryzen 5</li>
-            <li>Mémoire : 16 Go RAM</li>
-            <li>Carte graphique : GTX 1660 / RX 580</li>
-            <li>Stockage : 5 Go d'espace disponible (SSD)</li>
-          </ul>
-          <small>Estimation indicative — susceptible d'évoluer.</small>
-        </div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Journal de développement -->
-  <section class="block" id="journal" aria-labelledby="journal-title">
-    <div class="bc-wrap">
-      <div class="head">
-        <h2 id="journal-title">Journal de<br>développement.</h2>
-        <p class="muted">Le développement avance en public. Les nouveautés et les coulisses sont partagés régulièrement sur Discord.</p>
-      </div>
-      <div class="journal">
-        <article class="journal-card">
-          <span class="date">Décembre 2026</span>
-          <h3>Système de construction</h3>
-          <p>Finalisation des murs, sols et zones. Ajout des premières pièces de mobilier professionnel.</p>
-          <a href="https://discord.gg/PE7MS4Sazk" target="_blank" rel="noopener noreferrer">Lire sur Discord</a>
-        </article>
-        <article class="journal-card">
-          <span class="date">Novembre 2026</span>
-          <h3>Cuisine équipée</h3>
-          <p>Intégration des fours, réfrigérateurs et postes de préparation. Premiers tests de production.</p>
-          <a href="https://discord.gg/PE7MS4Sazk" target="_blank" rel="noopener noreferrer">Lire sur Discord</a>
-        </article>
-        <article class="journal-card">
-          <span class="date">Octobre 2026</span>
-          <h3>Logistique et livraisons</h3>
-          <p>Mise en place des livraisons de marchandises et de la gestion des réserves.</p>
-          <a href="https://discord.gg/PE7MS4Sazk" target="_blank" rel="noopener noreferrer">Lire sur Discord</a>
-        </article>
-      </div>
-      <p class="journal-note">Retrouvez l'historique complet des mises à jour sur le Discord officiel.</p>
-    </div>
-  </section>
+    <!-- TITRE DE PAGE (Comme "Escalade" sur ton image) -->
+    <h2 class="page-title">MÉCANIQUES DU JEU</h2>
 
-  <!-- Roadmap -->
-  <section class="block" id="roadmap" aria-labelledby="road-title">
-    <div class="bc-wrap">
-      <div class="head">
-        <h2 id="road-title">Où en est<br>le jeu ?</h2>
-        <p class="muted">Le développement avance en public. Les nouveautés et le journal de développement sont partagés sur Discord.</p>
-      </div>
-      <ol class="road">
-        <li class="done"><h3>Déjà là</h3><p>Construction du restaurant, cuisine équipée, stockage et livraisons de marchandises.</p></li>
-        <li><h3>En cours</h3><p>Équipe autonome, hygiène dynamique, commandes et gestion du service.</p></li>
-        <li class="release"><h3>Mi-janvier 2027</h3><p>Première version gratuite sur itch.io.</p></li>
-        <li><h3>Plus tard</h3><p>Nouveaux contenus selon vos retours. Une sortie Steam pourra être envisagée.</p></li>
-      </ol>
-    </div>
-  </section>
+    <!-- GRILLE DE CARTES -->
+    <div class="cards-grid">
 
-  <!-- FAQ -->
-  <section class="block" id="faq" aria-labelledby="faq-title">
-    <div class="bc-wrap faq">
-      <div class="head"><h2 id="faq-title">Questions<br>fréquentes.</h2></div>
-      <details><summary>Le jeu est-il gratuit ?</summary><p>Oui, la première version est prévue gratuite.</p></details>
-      <details><summary>Quand sort le jeu ?</summary><p>La sortie est prévue à la mi-janvier 2027. La date exacte sera annoncée sur Discord et sur cette page.</p></details>
-      <details><summary>Où le télécharger ?</summary><p>Sur <a href="https://unware-studio.itch.io/bake-and-cook-simulator" target="_blank" rel="noopener noreferrer">itch.io</a>, pour PC sous Windows.</p></details>
-      <details><summary>Peut-on y jouer à plusieurs ?</summary><p>Non, Bake and Cook Simulator est un jeu solo.</p></details>
-      <details><summary>Quelle configuration faut-il ?</summary><p>Une estimation est disponible plus haut. La configuration minimale définitive sera publiée avant la sortie.</p></details>
-      <details><summary>Une version Steam est-elle prévue ?</summary><p>Pas pour l'instant. La sortie commence sur itch.io, Steam pourra venir plus tard.</p></details>
-      <details><summary>Je suis journaliste ou créateur de contenu, comment vous contacter ?</summary><p>Passez par la <a href="/Support/contact.html">page de contact</a> ou par le Discord.</p></details>
-    </div>
-  </section>
-
-  <!-- Appel final -->
-  <section class="follow" aria-labelledby="follow-title">
-    <div class="bc-wrap">
-      <div class="follow-box">
-        <h2 id="follow-title">Rejoignez<br>l'aventure.</h2>
-        <p>Les images présentées sont des captures du jeu en développement. Retrouvez les nouvelles, les tests et la date de sortie sur Discord.</p>
-        <div class="actions">
-          <a class="button primary" href="https://discord.gg/PE7MS4Sazk" target="_blank" rel="noopener noreferrer">Rejoindre le Discord</a>
-          <a class="button ghost" href="https://unware-studio.itch.io/bake-and-cook-simulator" target="_blank" rel="noopener noreferrer">Page itch.io</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<!-- Footer -->
-<footer>
-    <div class="container">
-        <div class="footer-content">
-            <div class="footer-brand">
-                <div class="footer-logo"><span class="footer-logo-text">UNWARE STUDIO</span></div>
-                <p class="footer-desc">Développeur de jeux vidéo indépendant. The Void Protocol et Bake and Cook Simulator, en cours de développement.</p>
-                <div class="social-links">
-                    <a href="https://discord.gg/PE7MS4Sazk" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Discord">D</a>
-                    <a href="https://unware-studio.itch.io/" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="itch.io">I</a>
-                    <a href="https://www.youtube.com/@unware.studio" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="YouTube">Y</a>
-                    <a href="https://linktr.ee/UNWARE.STUDIO" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Linktree">L</a>
+        <!-- CARTE 1 -->
+        <article class="card">
+            <img src="/images/Bake_And_Cook_Simulator/Bake_And_Cook_Simulator_4.webp" alt="Construction du restaurant" class="card-img">
+            <div class="card-content">
+                <h3 class="card-title">Construction du restaurant</h3>
+                <div class="card-meta">
+                    <span>Bâtiment</span>
+                    <span>Design</span>
+                    <span>Planification</span>
+                </div>
+                <span class="card-tag">DANS LE JEU</span>
+                <p class="card-desc">Montez les murs, posez les sols et délimitez les espaces de salle, de cuisine et de réserve. Dessinez votre établissement sur mesure.</p>
+                <div class="card-footer">
+                    <span class="card-price">Disponible</span>
                 </div>
             </div>
-            <div class="footer-column">
-                <h3>Jeux</h3>
-                <ul class="footer-links">
-                    <li><a href="/nexa/the_void_protocol.html">The Void Protocol</a></li>
-                    <li><a href="/bake-and-cook-simulator.html">Bake and Cook Simulator</a></li>
-                    <li><a href="/nexa/galerie.html">Galerie</a></li>
-                </ul>
+        </article>
+
+        <!-- CARTE 2 -->
+        <article class="card">
+            <img src="/images/Bake_And_Cook_Simulator/Bake_And_Cook_Simulator_2.webp" alt="Cuisine équipée" class="card-img">
+            <div class="card-content">
+                <h3 class="card-title">Cuisine professionnelle</h3>
+                <div class="card-meta">
+                    <span>Équipement</span>
+                    <span>Production</span>
+                    <span>Stocks</span>
+                </div>
+                <span class="card-tag">DANS LE JEU</span>
+                <p class="card-desc">Installez les fours et les réfrigérateurs, gérez vos ingrédients, organisez vos postes de préparation et optimisez votre production culinaire.</p>
+                <div class="card-footer">
+                    <span class="card-price">Disponible</span>
+                </div>
             </div>
-            <div class="footer-column">
-                <h3>Studio</h3>
-                <ul class="footer-links">
-                    <li><a href="/#accueil">Accueil</a></li>
-                    <li><a href="/Support/contact.html">Contact</a></li>
-                    <li><a href="https://unware-studio.itch.io/" target="_blank" rel="noopener noreferrer">itch.io</a></li>
-                </ul>
+        </article>
+
+        <!-- CARTE 3 -->
+        <article class="card">
+            <img src="/images/Bake_And_Cook_Simulator/Bake_And_Cook_Simulator_3.webp" alt="Agrandissement" class="card-img">
+            <div class="card-content">
+                <h3 class="card-title">Logistique & Réserves</h3>
+                <div class="card-meta">
+                    <span>Livraisons</span>
+                    <span>Réapprovisionnement</span>
+                </div>
+                <span class="card-tag">DANS LE JEU</span>
+                <p class="card-desc">Gérez les livraisons de marchandises et le réapprovisionnement de vos réserves pour ne jamais manquer d'ingrédients lors du service.</p>
+                <div class="card-footer">
+                    <span class="card-price">Disponible</span>
+                </div>
             </div>
-            <div class="footer-column">
-                <h3>Suivre</h3>
-                <ul class="footer-links">
-                    <li><a href="https://discord.gg/PE7MS4Sazk" target="_blank" rel="noopener noreferrer">Discord</a></li>
-                    <li><a href="https://www.youtube.com/@unware.studio" target="_blank" rel="noopener noreferrer">YouTube</a></li>
-                    <li><a href="https://linktr.ee/UNWARE.STUDIO" target="_blank" rel="noopener noreferrer">Linktree</a></li>
-                </ul>
+        </article>
+
+        <!-- CARTE 4 (Exemple d'une feature WIP) -->
+        <article class="card">
+            <img src="/images/Bake_And_Cook_Simulator/Bake_And_Cook_Simulator_1.webp" alt="Équipe" class="card-img" style="filter: grayscale(1);">
+            <div class="card-content">
+                <h3 class="card-title">Équipe autonome</h3>
+                <div class="card-meta">
+                    <span>Gestion</span>
+                    <span>Employés</span>
+                </div>
+                <span class="card-tag" style="background:#eee; color:#999;">EN DÉVELOPPEMENT</span>
+                <p class="card-desc">Cuisinier, stockiste, plongeur et serveur : confiez-leur les tâches pour que votre restaurant tourne sans vous.</p>
+                <div class="card-footer">
+                    <span class="card-price" style="color:#999;">À venir</span>
+                </div>
             </div>
-        </div>
-        <div class="copyright">
-            © 2026 <span class="studio-credit">UNWARE STUDIO</span>. Tous droits réservés.
-            <div class="engine-credit">The Void Protocol — Unreal Engine 5 · Bake and Cook Simulator — Unity 6</div>
-        </div>
+        </article>
+
+        <!-- CARTE 5 (Exemple d'une feature WIP) -->
+        <article class="card">
+            <img src="/images/Bake_And_Cook_Simulator/Bake_And_Cook_Simulator_2.webp" alt="Hygiène" class="card-img" style="filter: grayscale(1);">
+            <div class="card-content">
+                <h3 class="card-title">Hygiène dynamique</h3>
+                <div class="card-meta">
+                    <span>Entretien</span>
+                    <span>Propreté</span>
+                </div>
+                <span class="card-tag" style="background:#eee; color:#999;">EN DÉVELOPPEMENT</span>
+                <p class="card-desc">Poussière, flaques d'eau, lavage des mains et nettoyage automatique : la propreté se gagne et se perd au fil du temps.</p>
+                <div class="card-footer">
+                    <span class="card-price" style="color:#999;">À venir</span>
+                </div>
+            </div>
+        </article>
+
+        <!-- CARTE 6 (Exemple d'une feature WIP) -->
+        <article class="card">
+            <img src="/images/Bake_And_Cook_Simulator/Bake_And_Cook_Simulator_3.webp" alt="Service" class="card-img" style="filter: grayscale(1);">
+            <div class="card-content">
+                <h3 class="card-title">Gestion du service</h3>
+                <div class="card-meta">
+                    <span>Clients</span>
+                    <span>Menu</span>
+                    <span>Prix</span>
+                </div>
+                <span class="card-tag" style="background:#eee; color:#999;">EN DÉVELOPPEMENT</span>
+                <p class="card-desc">Commandes, menus, prix, clients et satisfaction : réglez votre offre et suivez votre salle pour maximiser vos revenus.</p>
+                <div class="card-footer">
+                    <span class="card-price" style="color:#999;">À venir</span>
+                </div>
+            </div>
+        </article>
+
     </div>
-</footer>
 
-<!-- Scripts -->
-<script>
-(function () {
-    'use strict';
-    const mobileMenu = document.getElementById('mobileMenu');
-    const mobileNav = document.getElementById('mobileNav');
-    const mobileClose = document.getElementById('mobileClose');
-    const overlay = document.getElementById('overlay');
+    <!-- SECTION INFOS -->
+    <section class="info-section">
+        <h2 class="page-title">INFORMATIONS SUR LE JEU</h2>
+        <div class="info-grid">
+            <div class="info-item">
+                <div class="info-label">Genre</div>
+                <div class="info-value">Simulation, Gestion</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Développeur</div>
+                <div class="info-value">UNWARE STUDIO</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Moteur</div>
+                <div class="info-value">Unity 6</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Plateforme</div>
+                <div class="info-value">PC – Windows</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Sortie prévisionnelle</div>
+                <div class="info-value">Mi-janvier 2027</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Prix envisagé</div>
+                <div class="info-value">Gratuit</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Distribution</div>
+                <div class="info-value">itch.io</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Statut</div>
+                <div class="info-value">En développement</div>
+            </div>
+        </div>
+    </section>
 
-    function openMenu() { mobileNav.classList.add('active'); overlay.classList.add('active'); document.body.classList.add('no-scroll'); }
-    function closeMenu() { mobileNav.classList.remove('active'); overlay.classList.remove('active'); document.body.classList.remove('no-scroll'); }
-
-    mobileMenu?.addEventListener('click', openMenu);
-    mobileClose?.addEventListener('click', closeMenu);
-    overlay?.addEventListener('click', closeMenu);
-    document.querySelectorAll('.mobile-nav-link').forEach(l => l.addEventListener('click', closeMenu));
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
-})();
-</script>
-
-<!-- ============================================================
-     COOKIE BANNER — à coller ici (ton script existant)
-     ============================================================ -->
+</div>
 
 </body>
 </html>
