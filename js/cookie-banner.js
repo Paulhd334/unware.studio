@@ -32,7 +32,7 @@
     }
 
     // ================================================================
-    // RENOUVELLEMENT DU CONSENTEMENT POUR LES NOUVEAUX SERVICES
+    // RENOUVELLEMENT DU CONSENTEMENT
     // ================================================================
     if (getCookie('cookieConsentVersion') !== '2' &&
         getCookie('cookieConsent') &&
@@ -57,6 +57,11 @@
         var script = document.createElement('script');
         script.src = src;
         script.defer = true;
+
+        // Identification des routes Speed Insights
+        if (name === 'si') {
+            script.setAttribute('data-route', window.location.pathname);
+        }
 
         script.onerror = function() {
             script.remove();
@@ -110,7 +115,7 @@
     }
 
     // ================================================================
-    // CSS — injecté une seule fois dans le <head>
+    // CSS — injecté une seule fois dans le head
     // ================================================================
     function injectCSS() {
         if (document.getElementById('unware-cookie-css')) return;
@@ -158,6 +163,7 @@
             .ucb-text p  { margin: 0; font-size: 14px; color: #cccccc; line-height: 1.5; }
 
             .ucb-actions { display: flex; gap: 10px; justify-content: flex-end; }
+
             .ucb-btn {
                 padding: 10px 20px;
                 border: 1px solid #444444;
@@ -173,11 +179,11 @@
             }
 
             .ucb-btn:hover { transform: translateY(-1px); }
-            .ucb-btn.ucb-reject   { background: rgba(255,255,255,0.05); }
+            .ucb-btn.ucb-reject { background: rgba(255,255,255,0.05); }
             .ucb-btn.ucb-reject:hover { background: rgba(255,255,255,0.1); }
             .ucb-btn.ucb-settings { background: rgba(255,255,255,0.08); }
             .ucb-btn.ucb-settings:hover { background: rgba(255,255,255,0.15); }
-            .ucb-btn.ucb-accept   { background: #ffffff; color: #000000; font-weight: 600; }
+            .ucb-btn.ucb-accept { background: #ffffff; color: #000000; font-weight: 600; }
             .ucb-btn.ucb-accept:hover { background: #e0e0e0; }
 
             /* ===== MODAL ===== */
@@ -219,7 +225,12 @@
                 border-bottom: 1px solid #333333;
             }
 
-            .ucb-modal-header h3 { margin: 0; font-size: 18px; font-weight: 600; color: #ffffff; }
+            .ucb-modal-header h3 {
+                margin: 0;
+                font-size: 18px;
+                font-weight: 600;
+                color: #ffffff;
+            }
 
             .ucb-close-modal {
                 background: rgba(255,255,255,0.1);
@@ -238,6 +249,7 @@
             .ucb-close-modal:hover { background: rgba(255,255,255,0.2); transform: rotate(90deg); }
 
             .ucb-options { display: flex; flex-direction: column; gap: 16px; margin-bottom: 20px; }
+
             .ucb-option {
                 display: flex;
                 align-items: center;
@@ -252,11 +264,12 @@
             .ucb-option:hover { background: rgba(255,255,255,0.08); border-color: #444444; }
             .ucb-option-info { flex: 1; margin-right: 20px; }
             .ucb-option-title { display: block; color: #ffffff; font-weight: 600; font-size: 15px; margin-bottom: 6px; }
-            .ucb-option-desc  { font-size: 13px; color: #999999; line-height: 1.4; }
+            .ucb-option-desc { font-size: 13px; color: #999999; line-height: 1.4; }
 
             /* Toggle switch */
             .ucb-toggle-wrap { position: relative; display: inline-block; width: 54px; height: 28px; flex-shrink: 0; }
             .ucb-toggle-input { opacity: 0; width: 0; height: 0; position: absolute; }
+
             .ucb-toggle-label {
                 position: relative; display: block; width: 100%; height: 100%;
                 background: #333333; border-radius: 20px; cursor: pointer;
@@ -297,8 +310,8 @@
                 font-family: inherit;
             }
 
-            .ucb-modal-btn.ucb-save   { background: #ffffff; color: #000000; font-weight: 600; border-color: #ffffff; }
-            .ucb-modal-btn.ucb-save:hover   { background: #e0e0e0; transform: translateY(-1px); }
+            .ucb-modal-btn.ucb-save { background: #ffffff; color: #000000; font-weight: 600; border-color: #ffffff; }
+            .ucb-modal-btn.ucb-save:hover { background: #e0e0e0; transform: translateY(-1px); }
             .ucb-modal-btn.ucb-cancel { background: rgba(255,255,255,0.05); }
             .ucb-modal-btn.ucb-cancel:hover { background: rgba(255,255,255,0.1); transform: translateY(-1px); }
 
@@ -318,7 +331,7 @@
 
                 @keyframes ucbSlideUp {
                     from { opacity: 0; transform: translateY(100%); }
-                    to   { opacity: 1; transform: translateY(0); }
+                    to { opacity: 1; transform: translateY(0); }
                 }
 
                 @keyframes ucbSlideDown {
@@ -327,7 +340,7 @@
 
                 .ucb-content { gap: 16px; }
                 .ucb-text h3 { font-size: 16px; }
-                .ucb-text p  { font-size: 13px; }
+                .ucb-text p { font-size: 13px; }
                 .ucb-actions { flex-direction: column; gap: 8px; }
                 .ucb-btn { width: 100%; min-width: auto; padding: 12px 16px; font-size: 14px; }
 
@@ -345,11 +358,12 @@
                 .ucb-modal-content { padding: 20px 16px; }
             }
         `;
+
         document.head.appendChild(style);
     }
 
     // ================================================================
-    // HTML — bannière + modal injectés dans le <body>
+    // HTML — bannière + modal injectés dans le body
     // ================================================================
     function injectHTML() {
         var wrapper = document.createElement('div');
@@ -362,9 +376,9 @@
                         <p>Avec votre accord, nous utilisons des cookies et des technologies de mesure d'audience et de performances pour améliorer votre expérience. Vous pouvez personnaliser vos préférences.</p>
                     </div>
                     <div class="ucb-actions">
-                        <button class="ucb-btn ucb-reject"   id="ucb-reject">Refuser</button>
+                        <button class="ucb-btn ucb-reject" id="ucb-reject">Refuser</button>
                         <button class="ucb-btn ucb-settings" id="ucb-settings">Personnaliser</button>
-                        <button class="ucb-btn ucb-accept"   id="ucb-accept">Accepter</button>
+                        <button class="ucb-btn ucb-accept" id="ucb-accept">Accepter</button>
                     </div>
                 </div>
             </div>
@@ -376,8 +390,9 @@
                         <h3>Gestion des cookies</h3>
                         <button class="ucb-close-modal" id="ucb-close-modal">&times;</button>
                     </div>
+
                     <div class="ucb-options">
-                        <!-- Essentiels (toujours actifs) -->
+                        <!-- Essentiels -->
                         <div class="ucb-option">
                             <div class="ucb-option-info">
                                 <span class="ucb-option-title">Cookies essentiels</span>
@@ -388,6 +403,7 @@
                                 <label class="ucb-toggle-label" for="ucb-essential"></label>
                             </div>
                         </div>
+
                         <!-- Analytics -->
                         <div class="ucb-option">
                             <div class="ucb-option-info">
@@ -399,6 +415,7 @@
                                 <label class="ucb-toggle-label" for="ucb-analytics"></label>
                             </div>
                         </div>
+
                         <!-- Performance -->
                         <div class="ucb-option">
                             <div class="ucb-option-info">
@@ -411,15 +428,15 @@
                             </div>
                         </div>
                     </div>
+
                     <div class="ucb-modal-actions">
                         <button class="ucb-modal-btn ucb-cancel" id="ucb-cancel">Annuler</button>
-                        <button class="ucb-modal-btn ucb-save"   id="ucb-save">Enregistrer mes choix</button>
+                        <button class="ucb-modal-btn ucb-save" id="ucb-save">Enregistrer mes choix</button>
                     </div>
                 </div>
             </div>
         `;
 
-        // Insertion au début du body pour z-index correct
         document.body.insertBefore(wrapper.firstElementChild, document.body.firstChild);
         document.body.insertBefore(wrapper.firstElementChild, document.body.firstChild);
     }
@@ -430,8 +447,9 @@
     function showBanner() {
         var banner = document.getElementById('unware-cookie-banner');
         if (!banner) return;
-        // Ne pas afficher si un choix a déjà été fait
+
         if (getCookie('cookieConsent')) return;
+
         banner.classList.remove('ucb-hiding');
         banner.classList.add('ucb-show');
         console.log('🍪 Bannière cookies affichée');
@@ -440,7 +458,9 @@
     function hideBanner() {
         var banner = document.getElementById('unware-cookie-banner');
         if (!banner) return;
+
         banner.classList.add('ucb-hiding');
+
         setTimeout(function() {
             banner.classList.remove('ucb-show');
             banner.classList.remove('ucb-hiding');
@@ -454,11 +474,12 @@
         var modal = document.getElementById('unware-cookie-modal');
         if (!modal) return;
 
-        // Pré-remplir les toggles avec les valeurs existantes
-        var analytics    = getCookie('analyticsCookies');
-        var performance  = getCookie('performanceCookies');
+        var analytics = getCookie('analyticsCookies');
+        var performance = getCookie('performanceCookies');
+
         var aEl = document.getElementById('ucb-analytics');
         var pEl = document.getElementById('ucb-performance');
+
         if (aEl) aEl.checked = analytics === 'true';
         if (pEl) pEl.checked = performance === 'true';
 
@@ -469,8 +490,9 @@
     function hideModal() {
         var modal = document.getElementById('unware-cookie-modal');
         if (!modal) return;
+
         modal.classList.remove('ucb-show');
-        // Réafficher la bannière si aucun choix fait
+
         if (!getCookie('cookieConsent')) {
             setTimeout(showBanner, 300);
         }
@@ -481,36 +503,42 @@
     // ================================================================
     function acceptAll() {
         setCookie('cookieConsentVersion', '2', 365);
-        setCookie('cookieConsent',      'all',  365);
-        setCookie('analyticsCookies',   'true', 365);
+        setCookie('cookieConsent', 'all', 365);
+        setCookie('analyticsCookies', 'true', 365);
         setCookie('performanceCookies', 'true', 365);
+
         hideBanner();
         dispatchConsent('all', 'true');
+
         console.log('✅ Cookies acceptés');
     }
 
     function rejectAll() {
         setCookie('cookieConsentVersion', '2', 365);
-        setCookie('cookieConsent',      'rejected', 365);
-        setCookie('analyticsCookies',   'false',    365);
-        setCookie('performanceCookies', 'false',    365);
+        setCookie('cookieConsent', 'rejected', 365);
+        setCookie('analyticsCookies', 'false', 365);
+        setCookie('performanceCookies', 'false', 365);
+
         hideBanner();
         dispatchConsent('rejected', 'false');
+
         console.log('❌ Cookies refusés');
     }
 
     function savePreferences() {
-        var analyticsChecked    = document.getElementById('ucb-analytics')?.checked    || false;
-        var performanceChecked  = document.getElementById('ucb-performance')?.checked  || false;
+        var analyticsChecked = document.getElementById('ucb-analytics')?.checked || false;
+        var performanceChecked = document.getElementById('ucb-performance')?.checked || false;
 
         setCookie('cookieConsentVersion', '2', 365);
-        setCookie('cookieConsent',      'custom',                      365);
-        setCookie('analyticsCookies',   analyticsChecked  ? 'true' : 'false', 365);
+        setCookie('cookieConsent', 'custom', 365);
+        setCookie('analyticsCookies', analyticsChecked ? 'true' : 'false', 365);
         setCookie('performanceCookies', performanceChecked ? 'true' : 'false', 365);
 
         hideModal();
         hideBanner();
+
         dispatchConsent('custom', analyticsChecked ? 'true' : 'false');
+
         console.log('💾 Préférences sauvegardées — analytics:', analyticsChecked);
     }
 
@@ -518,12 +546,12 @@
     // LIAISON DES ÉVÉNEMENTS
     // ================================================================
     function bindEvents() {
-        document.getElementById('ucb-accept')      ?.addEventListener('click', acceptAll);
-        document.getElementById('ucb-reject')      ?.addEventListener('click', rejectAll);
-        document.getElementById('ucb-settings')    ?.addEventListener('click', showModal);
-        document.getElementById('ucb-close-modal') ?.addEventListener('click', hideModal);
-        document.getElementById('ucb-cancel')      ?.addEventListener('click', hideModal);
-        document.getElementById('ucb-save')        ?.addEventListener('click', savePreferences);
+        document.getElementById('ucb-accept')?.addEventListener('click', acceptAll);
+        document.getElementById('ucb-reject')?.addEventListener('click', rejectAll);
+        document.getElementById('ucb-settings')?.addEventListener('click', showModal);
+        document.getElementById('ucb-close-modal')?.addEventListener('click', hideModal);
+        document.getElementById('ucb-cancel')?.addEventListener('click', hideModal);
+        document.getElementById('ucb-save')?.addEventListener('click', savePreferences);
 
         // Fermer la modal en cliquant en dehors
         document.getElementById('unware-cookie-modal')?.addEventListener('click', function(e) {
@@ -537,13 +565,14 @@
     }
 
     // ================================================================
-    // DEBUG console
+    // DEBUG CONSOLE
     // ================================================================
     function logStatus() {
-        var consent  = getCookie('cookieConsent');
+        var consent = getCookie('cookieConsent');
         var analytics = getCookie('analyticsCookies');
 
         console.groupCollapsed('🍪 Cookie Banner — État');
+
         if (!consent) {
             console.log('%c⏳ En attente de consentement', 'color: orange; font-weight: bold;');
         } else if (consent === 'rejected') {
@@ -557,6 +586,7 @@
         console.log('   Vercel Web Analytics:', vercelAnalyticsLoaded);
         console.log('   Vercel Speed Insights:', vercelSpeedLoaded);
         console.log('   Page:', window.location.pathname);
+
         console.groupEnd();
     }
 
@@ -574,8 +604,8 @@
         logStatus();
 
         var consent = getCookie('cookieConsent');
+
         if (!consent) {
-            // Aucun choix → afficher la bannière après 1.5s
             setTimeout(showBanner, 1500);
         }
 
@@ -585,30 +615,37 @@
     // ================================================================
     // API PUBLIQUE — compatibilité index.html
     // ================================================================
-    window.ucbShowBanner   = showBanner;
-    window.ucbHideBanner   = hideBanner;
-    window.ucbShowModal    = showModal;
-    window.ucbHideModal    = hideModal;
-    window.ucbAccept       = acceptAll;
-    window.ucbReject       = rejectAll;
-    window.ucbSave         = savePreferences;
+    window.ucbShowBanner = showBanner;
+    window.ucbHideBanner = hideBanner;
+    window.ucbShowModal = showModal;
+    window.ucbHideModal = hideModal;
+    window.ucbAccept = acceptAll;
+    window.ucbReject = rejectAll;
+    window.ucbSave = savePreferences;
 
     // Aliases de compatibilité avec l'ancien système
-    window.acceptCookies         = acceptAll;
-    window.rejectCookies         = rejectAll;
+    window.acceptCookies = acceptAll;
+    window.rejectCookies = rejectAll;
     window.saveCookiePreferences = savePreferences;
-    window.showCookieSettings    = showModal;
-    window.hideCookieSettings    = hideModal;
+    window.showCookieSettings = showModal;
+    window.hideCookieSettings = hideModal;
 
     window.debugCookieBanner = {
-        show:   showBanner,
-        hide:   hideBanner,
-        modal:  showModal,
+        show: showBanner,
+        hide: hideBanner,
+        modal: showModal,
         status: logStatus,
+
         reset: function() {
-            ['cookieConsent','analyticsCookies','performanceCookies','cookieConsentVersion'].forEach(function(name) {
+            [
+                'cookieConsent',
+                'analyticsCookies',
+                'performanceCookies',
+                'cookieConsentVersion'
+            ].forEach(function(name) {
                 document.cookie = name + "=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
             });
+
             console.log('🔄 Cookies réinitialisés — rechargement...');
             location.reload();
         }
