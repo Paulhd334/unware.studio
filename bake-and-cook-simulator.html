@@ -31,12 +31,11 @@
 <link rel="apple-touch-icon" href="/images/favicons/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 
-<!-- Cookies / Analytics (à conserver selon ton site) -->
-<!-- <script src="/js/cookie-banner.js"></script> -->
-</head>
-
-<body>
-
+<!-- Cookies / Analytics -->
+<script src="/js/cookie-banner.js"></script>
+<script src="/js/analytics.js"></script>
+<script src="/js/analytics-clarify.js"></script>
+<script src="/js/live-tracker.js" defer></script>
 <style>
 /* ==========================================================
    1. VARIABLES (issues de The Void Protocol)
@@ -126,25 +125,16 @@ header { position: fixed;
 
 .logo { display: flex;
             align-items: center;
-            gap: 12px;
-            flex-shrink: 0; }
+            gap: 12px; }
 
 .logo-icon { color: var(--accent);
             font-size: 24px; }
 
-.logo-text { display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 300px;  
-    height: 100px;  
-    overflow: hidden; }
-
-.studio-logo { width: 100%;  
-    max-width: 150px;  
-    height: auto;
-    object-fit: contain;
-    filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.0003));
-    transition: transform 0.3s ease, filter 0.3s ease; }
+.logo-text { font-family: 'Bebas Neue', sans-serif;
+            font-weight: 700;
+            font-size: 24px;
+            letter-spacing: 1.5px;
+            color: var(--accent); }
 
 .nav-links { display: flex;
             list-style: none;
@@ -164,6 +154,59 @@ header { position: fixed;
             align-items: center; }
 
 .mobile-menu { display: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: var(--accent); }
+
+@media (max-width: 768px) {
+.nav-links, .nav-actions .btn-login { display: none; }
+
+.mobile-menu { display: block; }
+}
+
+.logo-text { display: flex;
+    align-items: center;
+    justify-content: center; }
+
+.studio-logo { width: 100px; 
+    height: auto; 
+    object-fit: contain;
+    filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.0003)); 
+    transition: transform 0.3s ease, filter 0.3s ease; }
+
+.logo-text { display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 200px; }
+
+.studio-logo { width: 100px; 
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.0003));
+    transition: transform 0.3s ease, filter 0.3s ease; }
+
+.logo { display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0; }
+
+.logo-text { display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 300px;  
+    height: 100px;  
+    overflow: hidden; }
+
+.studio-logo { width: 100%;  
+    max-width: 100px;  
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.0003));
+    transition: transform 0.3s ease, filter 0.3s ease; }
+
+.studio-logo { max-width: 150px; }
+
+.mobile-menu { display: none;
         font-size: 24px;
         cursor: pointer;
         color: var(--accent);
@@ -181,7 +224,8 @@ header { position: fixed;
 
 .mobile-menu:hover { background: rgba(255,255,255,0.1); transform: scale(1.05); }
 
-/* Menu Mobile */
+body.no-scroll { overflow: hidden; }
+
 .mobile-nav { position: fixed; top: 0; right: -100%; width: 320px; height: 100vh;
         background: var(--primary); z-index: 1000;
         transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
@@ -234,16 +278,27 @@ header { position: fixed;
         border-top: 1px solid var(--border);
         position: relative; top: 0; }
 
+.mobile-nav-actions .btn { text-align: center; width: 100%; padding: 14px 20px; border-radius: 8px; font-weight: 600; height: auto; }
+
 @media (max-width: 768px) {
 .nav-links, .nav-actions .btn-login, .nav-actions .btn-primary { display: none; }
+
 .mobile-menu { display: flex; }
+
 .studio-logo { display: none !important; visibility: hidden !important; position: absolute !important; width: 0 !important; height: 0 !important; opacity: 0 !important; pointer-events: none !important; }
 }
 
 @media (max-height: 600px) {
 .mobile-nav { padding: 70px 20px 20px; }
+
 .mobile-close { top: 20px; right: 20px; }
+
+.mobile-nav-actions { gap: 10px; margin-bottom: 20px; }
+
+.mobile-nav-actions .btn { padding: 12px 15px; }
+
 .mobile-nav-links li { margin-bottom: 6px; }
+
 .mobile-nav-links a { padding: 12px 16px; font-size: 16px; }
 }
 
@@ -388,71 +443,6 @@ header { position: fixed;
 }
 
 .card-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: auto;
-    padding-top: 16px;
-    border-top: 1px solid var(--border);
-}
-
-.card-price {
-    font: 400 16px 'Bebas Neue', sans-serif;
-    color: #fff;
-    letter-spacing: 1px;
-}
-
-/* Section Infos */
-.info-section {
-    margin-bottom: 80px;
-}
-.info-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 20px;
-}
-.info-item {
-    padding: 20px;
-    background: var(--secondary);
-    border: 1px solid var(--border);
-}
-.info-label {
-    font: 400 11px 'Space Mono', monospace;
-    color: var(--text-secondary);
-    text-transform: uppercase;
-    margin-bottom: 8px;
-}
-.info-value {
-    font: 400 20px 'Bebas Neue', sans-serif;
-    color: #fff;
-    letter-spacing: 0.5px;
-}
-
-/* Boutons */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  min-height: 46px;
-  padding: 12px 24px;
-  font: 500 14px / 1.2 'Inter', sans-serif;
-  color: var(--text);
-  text-decoration: none;
-  background: transparent;
-  border: 1px solid var(--border);
-  border-radius: 6px; /* Comme sur The Void */
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-.btn:not(.btn-w):hover { background: rgba(255, 255, 255, 0.05); transform: translateY(-2px); }
-.btn-w { color: var(--primary); background: var(--accent); border-color: var(--accent); }
-.btn-w:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); }
-
-/* ==========================================================
-   5. FOOTER EXACT (The Void Protocol)
-   ========================================================== */
-footer {
   padding: 80px 0 40px;
   background: var(--secondary);
   border-top: 1px solid var(--border);
@@ -465,7 +455,9 @@ footer {
   margin-bottom: 60px;
 }
 
-.footer-brand { max-width: 300px; }
+.footer-brand {
+  max-width: 300px;
+}
 
 .footer-logo {
   display: flex;
@@ -489,7 +481,10 @@ footer {
   color: var(--text-secondary);
 }
 
-.social-links { display: flex; gap: 12px; }
+.social-links {
+  display: flex;
+  gap: 12px;
+}
 
 .social-link {
   display: flex;
@@ -505,7 +500,10 @@ footer {
   transition: var(--transition);
 }
 
-.social-link:hover { color: var(--primary); background: var(--accent); }
+.social-link:hover {
+  color: var(--primary);
+  background: var(--accent);
+}
 
 .footer-column h3 {
   margin-bottom: 20px;
@@ -514,15 +512,24 @@ footer {
   color: var(--accent);
 }
 
-.footer-links { list-style: none; }
-.footer-links li { margin-bottom: 12px; }
+.footer-links {
+  list-style: none;
+}
+
+.footer-links li {
+  margin-bottom: 12px;
+}
+
 .footer-links a {
   font-size: 14px;
   color: var(--text-secondary);
   text-decoration: none;
   transition: var(--transition);
 }
-.footer-links a:hover { color: var(--accent); }
+
+.footer-links a:hover {
+  color: var(--accent);
+}
 
 .copyright {
   padding-top: 40px;
@@ -532,7 +539,10 @@ footer {
   border-top: 1px solid var(--border);
 }
 
-.studio-credit { font-weight: 600; color: var(--accent); }
+.studio-credit {
+  font-weight: 600;
+  color: var(--accent);
+}
 
 .scroll-to-top {
   position: fixed;
@@ -553,15 +563,36 @@ footer {
   z-index: 100;
   transition: var(--transition);
 }
-.scroll-to-top.active { opacity: 1; visibility: visible; }
+
+.scroll-to-top.active {
+  opacity: 1;
+  visibility: visible;
+}
 
 @media (max-width: 768px) {
-    .footer-content { grid-template-columns: 1fr; gap: 30px; }
-    .page-wrapper { padding-top: 110px; }
+    .page-wrapper { padding-top: 140px; }
     .hero-title { font-size: 42px; }
     .page-title { font-size: 28px; }
 }
+@media (max-width: 560px) {
+  .footer-content { grid-template-columns: 1fr; }
+  .scroll-to-top {
+    width: 44px;
+    height: 44px;
+    right: 20px;
+    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  }
+  .cards-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
 </style>
+</head>
+<body>
 
 <!-- ═══ HEADER EXACT ═══ -->
 <header>
@@ -579,7 +610,7 @@ footer {
             <li><a href="/bake-and-cook-simulator.html" aria-current="page" data-track-name="nav_bake_and_cook">Bake and Cook Simulator</a></li>
         </ul>
         <div class="nav-actions">
-            <div class="mobile-menu" id="mobileMenu" aria-label="Ouvrir le menu" role="button" tabindex="0">
+            <div class="mobile-menu" id="mobileMenu" aria-expanded="false" aria-controls="mobileNav" aria-label="Ouvrir le menu" role="button" tabindex="0">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
                 </svg>
@@ -615,7 +646,7 @@ footer {
             <div class="hero-subtitle">CONSTRUISEZ • CUISINEZ • GÉREZ</div>
             <h1 class="hero-title">Bake and Cook<br>Simulator</h1>
             <p class="hero-desc">Le jeu indépendant de simulation et de gestion de restaurant où chaque détail compte. Façonnez votre propre aventure gastronomique.</p>
-            <a href="https://unware-studio.itch.io/bake-and-cook-simulator" class="btn btn-w" target="_blank"><i class="fas fa-download"></i> DÉCOUVRIR SUR ITCH.IO</a>
+            <a href="https://unware-studio.itch.io/bake-and-cook-simulator" class="btn btn-w" target="_blank" rel="noopener noreferrer"><i class="fas fa-download"></i> DÉCOUVRIR SUR ITCH.IO</a>
         </div>
     </section>
 
