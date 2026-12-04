@@ -1,624 +1,1399 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Images | UNWARE STUDIO</title>
-    <meta name="description" content="Découvrez la galerie d'images officielle de The void protocol, le jeu développé par UNWARE STUDIO sous Unreal Engine 5.">
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://unware.studio/nexa/galerie.html">
-    <meta property="og:title" content="Galerie d'Images | The void protocol">
-    <meta property="og:description" content="Explorez les images officielles de The void protocol.">
-    <meta property="og:image" content="https://unware.studio/images/unware-studio-logo.png">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://unware.studio/nexa/galerie.html">
-    <meta property="og:site_name" content="The void protocol">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Galerie d'Images | UNWARE STUDIO">
-    <meta name="twitter:description" content="Découvrez la galerie d'images officielle du jeu The void protocol.">
-    <meta name="twitter:image" content="https://unware.studio/images/unware-studio-logo.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="format-detection" content="telephone=no">
+<title>The Void Protocol | UNWARE STUDIO</title>
+<meta name="description" content="The Void Protocol : planète inconnue, base scientifique abandonnée, robots de sécurité et orbe étrange. Jeu PC sous Unreal Engine 5.6, prévu en 2027.">
+<meta name="keywords" content="The Void Protocol, jeu vidéo 2027, Unreal Engine 5, sortie 2027, jeu PC">
+<meta name="author" content="UNWARE STUDIO">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://unware.studio/nexa/the_void_protocol.html">
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/styles.css">
-    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+<meta property="og:url" content="https://unware.studio/nexa/the_void_protocol.html">
+<meta property="og:title" content="The Void Protocol - Disponible en 2027 sur PC | UNWARE STUDIO">
+<meta property="og:description" content="The Void Protocol : planète inconnue, base scientifique abandonnée, robots de sécurité et orbe étrange. Jeu PC sous Unreal Engine 5.6, prévu en 2027.">
+<meta property="og:image" content="https://unware.studio/images/nexa-screen.webp">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UNWARE STUDIO">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Void Protocol - Disponible en 2027 sur PC">
+<meta name="twitter:description" content="The Void Protocol arrive en 2027 sur PC ! Jeu développé avec Unreal Engine 5.6.">
 
-    <!-- Cookies / Analytics -->
-    <script src="../js/cookie-banner.js"></script>
-    <script src="../js/analytics.js"></script>
-    <script src="../js/analytics-clarify.js"></script>
-    <script src="../js/live-tracker.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <style>
-        .btn {
-            padding: 12px 24px;
-            border-radius: 6px;
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="../images/favicons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../images/favicons/favicon-16x16.png">
+<link rel="apple-touch-icon" href="../images/favicons/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+
+<!-- Cookies / Analytics -->
+<script src="../js/cookie-banner.js"></script>
+<script src="../js/analytics.js"></script>
+<script src="../js/analytics-clarify.js"></script>
+<script src="../js/live-tracker.js" defer></script>
+
+<style>
+/* ==========================================================
+   1. VARIABLES
+   ========================================================== */
+:root {
+  --primary: #0a0a0a;
+  --secondary: #111;
+  --accent: #fff;
+  --signal: #8fe3d4;               /* accent froid : orbe, états, détails */
+  --text: #e0e0e0;
+  --text-secondary: #888;
+  --card-bg: rgba(255, 255, 255, 0.03);
+  --border: rgba(255, 255, 255, 0.08);
+  --transition: all 0.3s ease;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ==========================================================
+   2. BASE
+   ========================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 90px;
+}
+
+body {
+  background: var(--primary);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.no-scroll {
+  overflow: hidden;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+section {
+  padding: clamp(80px, 11vw, 150px) 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+}
+
+
+header, .mobile-nav {
+    --primary: #0a0a0a;
+    --text: #e0e0e0;
+    --accent: #fff;
+    --border: rgba(255,255,255,.08);
+    --transition: all .3s ease;
+    line-height: 1.6;
+}
+header .container { width: 90%; max-width: 1200px; margin: 0 auto; }
+header { position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 0;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            transition: var(--transition); }
+
+.nav-container { display: flex;
+            justify-content: space-between;
+            align-items: center; }
+
+.logo { display: flex;
+            align-items: center;
+            gap: 12px; }
+
+.logo-icon { color: var(--accent);
+            font-size: 24px; }
+
+.logo-text { font-family: 'Bebas Neue', sans-serif;
+            font-weight: 700;
+            font-size: 24px;
+            letter-spacing: 1.5px;
+            color: var(--accent); }
+
+.nav-links { display: flex;
+            list-style: none;
+            gap: 40px; }
+
+.nav-links a { color: var(--text);
             text-decoration: none;
             font-weight: 500;
-            transition: all 0.3s ease;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
             font-size: 14px;
-            line-height: 1;
-        }
-        .btn-login {
-            color: var(--text);
-            background: transparent;
-            border: 1px solid var(--border);
-            height: 42px;
-        }
-        .btn-login:hover { background: rgba(255,255,255,0.05); transform: translateY(-2px); }
+            letter-spacing: 0.5px;
+            transition: var(--transition); }
 
-        .mobile-menu {
-            display: none;
-            font-size: 24px;
+.nav-links a:hover { color: var(--accent); }
+
+.nav-actions { display: flex;
+            gap: 15px;
+            align-items: center; }
+
+.mobile-menu { display: none;
+            font-size: 20px;
             cursor: pointer;
-            color: var(--accent);
-            z-index: 1001;
-            transition: var(--transition);
-            padding: 8px;
-            border-radius: 4px;
-            background: rgba(255,255,255,0.05);
-            height: 42px;
-            width: 42px;
-            align-items: center;
-            justify-content: center;
-            border: none;
-            outline: none;
-        }
-        .mobile-menu:hover { background: rgba(255,255,255,0.1); transform: scale(1.05); }
-        body.no-scroll { overflow: hidden; }
+            color: var(--accent); }
 
-        .mobile-nav {
-            position: fixed; top: 0; right: -100%;
-            width: 320px; height: 100vh;
-            background: var(--primary);
-            z-index: 1000;
-            transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
-            border-left: 1px solid var(--border);
-            display: flex; flex-direction: column;
-            padding: 80px 25px 25px;
-            overflow-y: auto;
-            box-shadow: -5px 0 30px rgba(0,0,0,0.3);
-            box-sizing: border-box;
-        }
-        .mobile-nav.active { right: 0; transform: translateZ(0); }
-        .overlay {
-            position: fixed; top: 0; left: 0;
-            width: 100%; height: 100%;
-            background: rgba(0,0,0,0.7);
-            z-index: 999; opacity: 0; visibility: hidden;
-            transition: all 0.4s ease;
-            backdrop-filter: blur(5px);
-            pointer-events: none;
-        }
-        .overlay.active { opacity: 1; visibility: visible; pointer-events: all; }
-        .mobile-close {
-            position: absolute; top: 25px; right: 25px;
-            font-size: 22px; cursor: pointer; color: var(--text);
-            transition: var(--transition); padding: 8px; border-radius: 4px;
-            background: rgba(255,255,255,0.05); z-index: 1001;
-            width: 40px; height: 40px;
-            display: flex; align-items: center; justify-content: center;
-            border: none; outline: none;
-        }
-        .mobile-close:hover { color: var(--accent); background: rgba(255,255,255,0.1); transform: rotate(90deg); }
-        .mobile-nav-links { list-style: none; order: 1; margin-bottom: 20px; flex: 1; overflow-y: auto; }
-        .mobile-nav-links li { margin-bottom: 8px; opacity: 0; transform: translateX(20px); transition: all 0.3s ease; }
-        .mobile-nav.active .mobile-nav-links li { opacity: 1; transform: translateX(0); }
-        .mobile-nav.active .mobile-nav-links li:nth-child(1) { transition-delay: 0.1s; }
-        .mobile-nav.active .mobile-nav-links li:nth-child(2) { transition-delay: 0.15s; }
-        .mobile-nav.active .mobile-nav-links li:nth-child(3) { transition-delay: 0.2s; }
-        .mobile-nav.active .mobile-nav-links li:nth-child(4) { transition-delay: 0.25s; }
-        .mobile-nav-links a {
-            color: var(--text); text-decoration: none;
-            font-size: 18px; font-weight: 500;
-            display: block; padding: 14px 16px;
-            border-radius: 8px; transition: all 0.3s ease;
-        }
-        .mobile-nav-links a:hover { color: var(--accent); background: rgba(255,255,255,0.05); padding-left: 20px; }
-        .mobile-nav-actions {
-            display: flex; flex-direction: column; gap: 12px;
-            order: 2; margin-bottom: 150px; padding-top: 20px;
-            border-top: 1px solid var(--border);
-            opacity: 0; transform: translateX(20px);
-            transition: all 0.3s ease 0.3s;
-        }
-        .mobile-nav.active .mobile-nav-actions { opacity: 1; transform: translateX(0); }
+@media (max-width: 768px) {
+.nav-links, .nav-actions .btn-login { display: none; }
 
-        @media (max-width: 768px) {
-            .nav-links, .nav-actions .btn-login, .nav-actions .btn-primary { display: none; }
-            .mobile-menu { display: flex; }
-            .studio-logo { display: none; }
-            header { padding: 12px 0; }
-            .nav-container { padding: 0 15px; }
-            .logo { gap: 8px; }
-            .logo-icon { font-size: 20px; }
-            .nav-actions { height: auto; }
-        }
+.mobile-menu { display: block; }
+}
 
-        /* ===== HERO ===== */
-        .gallery-hero {
-            min-height: 60vh;
-            display: flex;
-            align-items: flex-end;
-            position: relative;
-            overflow: hidden;
-            padding-top: 80px;
-        }
-        .gallery-hero-bg {
-            position: absolute; inset: 0;
-            background-size: cover;
-            background-position: center;
-            transform: scale(1.06);
-            transition: transform 1.2s cubic-bezier(0.25,0.46,0.45,0.94);
-        }
-        .gallery-hero-bg.loaded { transform: scale(1); }
-        .gallery-hero-overlay {
-            position: absolute; inset: 0;
-            background: linear-gradient(to top, var(--primary) 0%, rgba(0,0,0,0.55) 45%, rgba(0,0,0,0.15) 100%);
-        }
-        .gallery-hero-content {
-            position: relative; z-index: 2;
-            padding: 60px 5%;
-            width: 100%; max-width: 1400px; margin: 0 auto;
-        }
-        .gallery-hero-title {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: clamp(56px, 9vw, 110px);
-            line-height: 0.9; letter-spacing: 3px;
-            color: var(--text); margin-bottom: 14px;
-            opacity: 0; animation: fadeUp 0.7s ease 0.35s forwards;
-        }
-        .gallery-hero-sub {
-            font-size: 14px; color: rgba(255,255,255,0.45);
-            font-weight: 400; letter-spacing: 1px; text-transform: uppercase;
-            opacity: 0; animation: fadeUp 0.7s ease 0.5s forwards;
-        }
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(24px); }
-            to   { opacity: 1; transform: translateY(0); }
-        }
+.logo-text { display: flex;
+    align-items: center;
+    justify-content: center; }
 
-        /* ===== GRILLE ===== */
-        .gallery-section { padding: 50px 5% 100px; max-width: 1400px; margin: 0 auto; }
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(12, 1fr);
-            grid-auto-rows: 60px;
-            grid-auto-flow: dense;
-            gap: 10px;
-        }
-        .gallery-card {
-            position: relative; overflow: hidden;
-            border-radius: 6px; cursor: pointer;
-            background: var(--secondary);
-            opacity: 0; transform: translateY(28px);
-            transition: opacity 0.55s ease, transform 0.55s ease;
-        }
-        .gallery-card.visible { opacity: 1; transform: translateY(0); }
+.studio-logo { width: 100px; 
+    height: auto; 
+    object-fit: contain;
+    filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.0003)); 
+    transition: transform 0.3s ease, filter 0.3s ease; }
 
-        /* Tailles variées : grande image large, puis petites à côté, etc. */
-        .gallery-card:nth-child(1) { grid-column: span 8; grid-row: span 7; transition-delay: 0.05s; }
-        .gallery-card:nth-child(2) { grid-column: span 4; grid-row: span 4; transition-delay: 0.12s; }
-        .gallery-card:nth-child(3) { grid-column: span 4; grid-row: span 3; transition-delay: 0.18s; }
-        .gallery-card:nth-child(4) { grid-column: span 5; grid-row: span 4; transition-delay: 0.24s; }
-        .gallery-card:nth-child(5) { grid-column: span 7; grid-row: span 7; transition-delay: 0.30s; }
-        .gallery-card:nth-child(6) { grid-column: span 5; grid-row: span 3; transition-delay: 0.36s; }
+.logo-text { display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 200px; }
 
-        .gallery-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94); }
-        .gallery-card:hover img { transform: scale(1.07); }
-        .card-overlay {
-            position: absolute; inset: 0;
-            background: linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.1) 55%, transparent 100%);
-            opacity: 0; transition: opacity 0.4s ease;
-            display: flex; flex-direction: column;
-            justify-content: flex-end; padding: 22px 24px;
-        }
-        .gallery-card:hover .card-overlay { opacity: 1; }
-        .card-tag { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 5px; }
-        .card-title { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 2px; color: #fff; line-height: 1; }
-        .card-zoom {
-            position: absolute; top: 14px; right: 14px;
-            width: 36px; height: 36px; border-radius: 50%;
-            background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
-            backdrop-filter: blur(6px);
-            display: flex; align-items: center; justify-content: center;
-            color: #fff; font-size: 12px; opacity: 0;
-            transform: scale(0.5);
-            transition: all 0.35s cubic-bezier(0.34,1.56,0.64,1);
-        }
-        .gallery-card:hover .card-zoom { opacity: 1; transform: scale(1); }
-        .gallery-card::after {
-            content: ''; position: absolute; inset: 0;
-            border-radius: 6px; border: 1px solid transparent;
-            transition: border-color 0.4s ease; pointer-events: none;
-        }
-        .gallery-card:hover::after { border-color: rgba(255,255,255,0.12); }
+.studio-logo { width: 100px; 
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.0003));
+    transition: transform 0.3s ease, filter 0.3s ease; }
 
-        /* ===== LIGHTBOX ===== */
-        .lightbox {
-            position: fixed; inset: 0; background: rgba(0,0,0,0.93);
-            z-index: 9000; display: flex; align-items: center; justify-content: center;
-            opacity: 0; pointer-events: none;
-            transition: opacity 0.35s ease; backdrop-filter: blur(14px);
-        }
-        .lightbox.active { opacity: 1; pointer-events: all; }
-        .lightbox-img-wrap {
-            position: relative; max-width: 92vw; max-height: 88vh;
-            border-radius: 8px; overflow: hidden;
-            border: 1px solid rgba(255,255,255,0.08);
-            transform: scale(0.9);
-            transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
-            box-shadow: 0 40px 100px rgba(0,0,0,0.9);
-        }
-        .lightbox.active .lightbox-img-wrap { transform: scale(1); }
-        .lightbox-img-wrap img { display: block; max-width: 92vw; max-height: 88vh; object-fit: contain; }
-        .lightbox-close-btn {
-            position: absolute; top: 14px; right: 14px;
-            width: 40px; height: 40px; border-radius: 50%;
-            background: rgba(0,0,0,0.6); border: 1px solid rgba(255,255,255,0.2);
-            color: #fff; font-size: 16px;
-            display: flex; align-items: center; justify-content: center;
-            cursor: pointer; transition: all 0.25s ease; z-index: 2;
-        }
-        .lightbox-close-btn:hover { background: rgba(255,255,255,0.15); transform: rotate(90deg); }
-        .lightbox-caption {
-            position: absolute; bottom: 0; left: 0; right: 0;
-            padding: 20px 24px;
-            background: linear-gradient(to top, rgba(0,0,0,0.85), transparent); z-index: 1;
-        }
+.logo { display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0; }
 
-        /* ===== RESPONSIVE ===== */
-        @media (max-width: 900px) {
-            .gallery-grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 200px; }
-            .gallery-card:nth-child(n) { grid-column: span 1; grid-row: span 1; }
-            .gallery-card:nth-child(1) { grid-column: span 2; grid-row: span 2; }
-            .gallery-card:nth-child(5) { grid-column: span 2; grid-row: span 2; }
-            .gallery-card:nth-child(4) { grid-row: span 2; }
-        }
-        @media (max-width: 540px) {
-            .gallery-grid { grid-template-columns: 1fr; grid-auto-rows: 240px; }
-            .gallery-card:nth-child(n) { grid-column: span 1; grid-row: span 1; }
-        }
+.logo-text { display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 300px;  
+    height: 100px;  
+    overflow: hidden; }
 
-        /* ===== FOOTER ===== */
-        footer { background: var(--secondary); padding: 80px 0 40px; border-top: 1px solid var(--border); }
-        .footer-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 60px; }
-        .footer-brand { max-width: 300px; }
-        .footer-logo { display: flex; align-items: center; margin-bottom: 20px; gap: 10px; }
-        .footer-logo-text { font-family: 'Bebas Neue', sans-serif; font-weight: 700; font-size: 24px; color: var(--accent); letter-spacing: 1.5px; }
-        .footer-desc { color: var(--text-secondary); margin-bottom: 24px; font-weight: 400; line-height: 1.6; }
-        .social-links { display: flex; gap: 12px; }
-        .social-link { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: var(--card-bg); border-radius: 4px; color: var(--text); transition: var(--transition); border: 1px solid var(--border); text-decoration: none; }
-        .social-link:hover { background: var(--accent); color: var(--primary); }
-        .footer-column h3 { font-size: 18px; margin-bottom: 20px; color: var(--accent); font-weight: 600; }
-        .footer-links { list-style: none; }
-        .footer-links li { margin-bottom: 12px; }
-        .footer-links a { color: var(--text-secondary); text-decoration: none; transition: var(--transition); font-weight: 400; font-size: 14px; }
-        .footer-links a:hover { color: var(--accent); }
-        .copyright { text-align: center; padding-top: 40px; border-top: 1px solid var(--border); color: var(--text-secondary); font-size: 14px; font-weight: 400; }
-        .studio-credit { color: var(--accent); font-weight: 600; }
-    
-        /* Sélection du jeu — galerie uniquement */
-        .gallery-game-nav { display:flex; gap:36px; border-bottom:1px solid rgba(255,255,255,.13); margin-bottom:24px; }
-        .gallery-game-tab { position:relative; background:none; border:0; color:rgba(255,255,255,.5); font:600 14px 'Inter',sans-serif; letter-spacing:1px; text-transform:uppercase; padding:0 0 18px; cursor:pointer; text-align:left; }
-        .gallery-game-tab::after { content:''; position:absolute; bottom:-1px; left:0; right:0; height:2px; background:var(--text); transform:scaleX(0); transform-origin:left; transition:transform .3s ease; }
-        .gallery-game-tab:hover,.gallery-game-tab[aria-pressed="true"] { color:var(--text); }
-        .gallery-game-tab[aria-pressed="true"]::after { transform:scaleX(1); }
-        .gallery-game-tab:focus-visible { outline:2px solid var(--text); outline-offset:4px; }
-        .gallery-grid[hidden] { display:none; }
-        @media(min-width:901px) { #galleryCook .gallery-card:nth-child(4) { grid-column:span 12; grid-row:span 6; } }
-        .gallery-hero-bg { transition:transform 1.2s cubic-bezier(.25,.46,.45,.94),opacity .22s ease; }
-        @media(max-width:600px) { .gallery-game-nav { gap:20px; } .gallery-game-tab { font-size:11px; flex:1; } }
-    </style>
+.studio-logo { width: 100%;  
+    max-width: 100px;  
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.0003));
+    transition: transform 0.3s ease, filter 0.3s ease; }
+
+.studio-logo { max-width: 150px; }
+
+.mobile-menu { display: none;
+        font-size: 24px;
+        cursor: pointer;
+        color: var(--accent);
+        z-index: 1001;
+        transition: var(--transition);
+        padding: 8px;
+        border-radius: 4px;
+        background: rgba(255,255,255,0.05);
+        height: 42px;
+        width: 42px;
+        align-items: center;
+        justify-content: center;
+        border: none;
+        outline: none; }
+
+.mobile-menu:hover { background: rgba(255,255,255,0.1); transform: scale(1.05); }
+
+body.no-scroll { overflow: hidden; }
+
+.mobile-nav { position: fixed; top: 0; right: -100%; width: 320px; height: 100vh;
+        background: var(--primary); z-index: 1000;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        border-left: 1px solid var(--border);
+        display: flex; flex-direction: column;
+        padding: 80px 25px 25px;
+        overflow-y: auto;
+        box-shadow: -5px 0 30px rgba(0,0,0,0.3);
+        box-sizing: border-box; }
+
+.mobile-nav.active { right: 0; transform: translateZ(0); }
+
+.overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+        background: rgba(0,0,0,0.7); z-index: 999;
+        opacity: 0; visibility: hidden;
+        transition: all 0.4s ease;
+        backdrop-filter: blur(5px);
+        pointer-events: none; }
+
+.overlay.active { opacity: 1; visibility: visible; pointer-events: all; }
+
+.mobile-close { position: absolute; top: 25px; right: 25px;
+        font-size: 22px; cursor: pointer; color: var(--text);
+        transition: var(--transition);
+        padding: 8px; border-radius: 4px;
+        background: rgba(255,255,255,0.05); z-index: 1001;
+        width: 40px; height: 40px;
+        display: flex; align-items: center; justify-content: center;
+        border: none; outline: none; }
+
+.mobile-close:hover { color: var(--accent); background: rgba(255,255,255,0.1); transform: rotate(90deg); }
+
+.mobile-nav-links { list-style: none; order: 1; margin-bottom: 20px; flex: 1; overflow-y: auto; }
+
+.mobile-nav-links li { margin-bottom: 8px; }
+
+.mobile-nav-links a { color: var(--text); text-decoration: none; font-size: 18px; font-weight: 500;
+        display: block; padding: 14px 16px; border-radius: 8px;
+        transition: all 0.3s ease; position: relative; overflow: hidden; }
+
+.mobile-nav-links a:before { content: ''; position: absolute; left: 0; top: 0; height: 100%; width: 4px;
+        background: var(--accent); transform: scaleY(0); transition: transform 0.3s ease; }
+
+.mobile-nav-links a:hover { color: var(--accent); background: rgba(255,255,255,0.05); padding-left: 20px; }
+
+.mobile-nav-links a:hover:before { transform: scaleY(1); }
+
+.mobile-nav-actions { display: flex; flex-direction: column; gap: 12px; order: 2;
+        margin-bottom: 150px; padding-top: 20px;
+        border-top: 1px solid var(--border);
+        position: relative; top: 0; }
+
+.mobile-nav-actions .btn { text-align: center; width: 100%; padding: 14px 20px; border-radius: 8px; font-weight: 600; height: auto; }
+
+@media (max-width: 768px) {
+.nav-links, .nav-actions .btn-login, .nav-actions .btn-primary { display: none; }
+
+.mobile-menu { display: flex; }
+
+.studio-logo { display: none !important; visibility: hidden !important; position: absolute !important; width: 0 !important; height: 0 !important; opacity: 0 !important; pointer-events: none !important; }
+}
+
+@media (max-height: 600px) {
+.mobile-nav { padding: 70px 20px 20px; }
+
+.mobile-close { top: 20px; right: 20px; }
+
+.mobile-nav-actions { gap: 10px; margin-bottom: 20px; }
+
+.mobile-nav-actions .btn { padding: 12px 15px; }
+
+.mobile-nav-links li { margin-bottom: 6px; }
+
+.mobile-nav-links a { padding: 12px 16px; font-size: 16px; }
+}
+
+/* ==========================================================
+   4. ÉLÉMENTS COMMUNS
+   ========================================================== */
+.mono {
+  font: 400 11px 'Space Mono', monospace;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.lbl {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  color: var(--text-secondary);
+}
+
+.lbl::before {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.t2 {
+  font: 400 clamp(46px, 7vw, 104px) / 0.92 'Bebas Neue', sans-serif;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.t2 span {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/* Apparition au scroll */
+[data-r] {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+}
+
+[data-r].in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Boutons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 12px 24px;
+  font: 500 14px / 1.2 'Inter', sans-serif;
+  color: var(--text);
+  text-decoration: none;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn:not(.btn-w):hover {
+  background: rgba(255, 255, 255, 0.05);
+  transform: translateY(-2px);
+}
+
+.btn-w {
+  color: var(--primary);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.btn-w:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* ==========================================================
+   5. HERO
+   ========================================================== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0;
+  background: #000;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: url('../images/The_Void_Protocol_In_Game/image_website_6.png') center / cover;
+  filter: brightness(0.5) contrast(1.1) saturate(0.8);
+  transform: scale(1.05);
+  animation: zoom 24s ease-in-out infinite alternate;
+}
+
+@keyframes zoom {
+  to { transform: scale(1.12); }
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(90deg, rgba(10, 10, 10, 0.92) 0%, rgba(10, 10, 10, 0.5) 50%, rgba(10, 10, 10, 0.1) 100%),
+    linear-gradient(to top, var(--primary) 0%, transparent 40%);
+}
+
+.hero-in {
+  position: relative;
+  z-index: 2;
+  padding: 120px 0 90px;
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin-bottom: 20px;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.hero-meta span + span::before {
+  content: '/';
+  margin-right: 22px;
+  opacity: 0.4;
+}
+
+/* Petit voyant d'état devant la première info */
+.hero-meta span:first-child::after {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-left: 10px;
+  border-radius: 50%;
+  background: var(--signal);
+  box-shadow: 0 0 10px var(--signal);
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% { opacity: 0.25; }
+}
+
+.hero h1 {
+  margin-bottom: 30px;
+  font: 400 clamp(44px, 7.5vw, 112px) / 0.9 'Bebas Neue', sans-serif;
+  letter-spacing: 0.005em;
+  text-align: left;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 4px 50px rgba(0, 0, 0, 0.6);
+}
+
+.hero h1 span {
+  display: block;
+}
+
+.hero h1 span:nth-child(2) {
+  color: rgba(255, 255, 255, 0.38);
+}
+
+.hero-subtitle {
+  max-width: 540px;
+  margin-bottom: 34px;
+  font-size: clamp(16px, 1.5vw, 19px);
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+/* Parcours : liens vers les sections */
+.path {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: clamp(44px, 8vh, 90px);
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.path a {
+  display: block;
+  padding: 22px 24px 28px;
+  color: inherit;
+  text-decoration: none;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.path a:first-child {
+  padding-left: 0;
+}
+
+.path a:last-child {
+  border-right: 0;
+}
+
+.path small {
+  display: block;
+  margin-bottom: 6px;
+  color: rgba(255, 255, 255, 0.4);
+  transition: color 0.3s;
+}
+
+.path strong {
+  font: 400 clamp(20px, 2vw, 28px) / 1.05 'Bebas Neue', sans-serif;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.path a:hover small {
+  color: var(--signal);
+}
+
+.path a:hover strong::after {
+  content: ' \2193';
+}
+
+/* ==========================================================
+   6. LE JEU
+   ========================================================== */
+.about {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: clamp(30px, 6vw, 100px);
+}
+
+.about-l {
+  position: sticky;
+  top: 120px;
+  align-self: start;
+}
+
+.about-l .t2 {
+  font-size: clamp(44px, 5vw, 76px);
+}
+
+.about-txt {
+  font: 400 clamp(20px, 2.3vw, 30px) / 1.5 'Inter', sans-serif;
+  letter-spacing: -0.015em;
+  color: rgba(255, 255, 255, 0.42);
+}
+
+.about-txt b {
+  font-weight: 500;
+  color: #fff;
+}
+
+.about-txt p + p {
+  margin-top: 1.2em;
+}
+
+/* Bande de chiffres clés */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  margin-top: 50px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.facts div {
+  padding: 24px 22px;
+  background: var(--primary);
+}
+
+.facts strong {
+  display: block;
+  font: 400 clamp(30px, 3.5vw, 46px) / 1 'Bebas Neue', sans-serif;
+  letter-spacing: 0.03em;
+  color: #fff;
+}
+
+.facts span {
+  display: block;
+  margin-top: 8px;
+  font: 400 10px 'Space Mono', monospace;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================
+   7. HISTOIRE
+   ========================================================== */
+.story-head {
+  margin-bottom: clamp(40px, 6vw, 70px);
+}
+
+.chap {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: clamp(30px, 6vw, 100px);
+  padding: clamp(40px, 6vw, 80px) 0;
+  border-top: 1px solid var(--border);
+}
+
+.chap:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+.chap .mono {
+  display: block;
+  margin-bottom: 14px;
+  color: var(--text-secondary);
+}
+
+.chap h3 {
+  font: 400 clamp(42px, 5vw, 76px) / 0.95 'Bebas Neue', sans-serif;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.chap p {
+  max-width: 680px;
+  font: 300 clamp(18px, 2vw, 24px) / 1.65 'Inter', sans-serif;
+  color: rgba(255, 255, 255, 0.58);
+}
+
+.chap p b {
+  font-weight: 500;
+  color: #fff;
+}
+
+.chap p + p {
+  margin-top: 1.1em;
+}
+
+/* ==========================================================
+   8. CARACTÉRISTIQUES
+   ========================================================== */
+.feats {
+  background: var(--secondary);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.feats .t2 {
+  margin-bottom: 60px;
+}
+
+.frow {
+  display: grid;
+  grid-template-columns: 80px 1fr 1.1fr;
+  gap: 30px;
+  align-items: baseline;
+  padding: 44px 0;
+  border-top: 1px solid var(--border);
+  transition: padding 0.4s ease, background 0.4s ease;
+}
+
+.frow:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+.frow .mono {
+  color: var(--text-secondary);
+}
+
+.frow h3 {
+  font: 400 clamp(32px, 3.8vw, 52px) / 1 'Bebas Neue', sans-serif;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.frow p {
+  max-width: 460px;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+@media (hover: hover) {
+  .frow:hover {
+    padding-left: 22px;
+    background: rgba(255, 255, 255, 0.025);
+  }
+}
+
+/* ==========================================================
+   10. NEWSLETTER
+   ========================================================== */
+.nl {
+  background: #000;
+  border-top: 1px solid var(--border);
+}
+
+.nl-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(30px, 6vw, 100px);
+  align-items: end;
+}
+
+.nl .t2 {
+  font-size: clamp(52px, 8vw, 120px);
+}
+
+.nl p.d {
+  max-width: 420px;
+  margin-bottom: 34px;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.nl-row {
+  display: flex;
+  align-items: center;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.35);
+  transition: border-color 0.3s;
+}
+
+.nl-row:focus-within {
+  border-color: var(--signal);
+}
+
+.nl-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 18px 0;
+  font: 300 clamp(18px, 2.2vw, 26px) 'Inter', sans-serif;
+  color: #fff;
+  background: transparent;
+  border: 0;
+  outline: 0;
+}
+
+.nl-row input::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.nl-row button {
+  padding: 18px 0 18px 20px;
+  font: 600 13px 'Inter', sans-serif;
+  white-space: nowrap;
+  color: #fff;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: opacity 0.3s;
+}
+
+.nl-row button:hover {
+  opacity: 0.55;
+}
+
+.nl-row button:disabled {
+  opacity: 0.4;
+}
+
+.nl .note {
+  margin-top: 18px;
+  color: rgba(255, 255, 255, 0.28);
+}
+
+#formMessage {
+  display: none;
+  margin-top: 16px;
+  padding: 12px 16px;
+  font-size: 13px;
+  border: 1px solid;
+  border-radius: 6px;
+}
+
+#formMessage.ok {
+  display: block;
+  color: #66bb6a;
+  border-color: rgba(76, 175, 80, 0.3);
+  background: rgba(76, 175, 80, 0.08);
+}
+
+#formMessage.err {
+  display: block;
+  color: #ef5350;
+  border-color: rgba(244, 67, 54, 0.3);
+  background: rgba(244, 67, 54, 0.08);
+}
+
+/* ==========================================================
+   11. FOOTER
+   ========================================================== */
+footer {
+  padding: 80px 0 40px;
+  background: var(--secondary);
+  border-top: 1px solid var(--border);
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 40px;
+  margin-bottom: 60px;
+}
+
+.footer-brand {
+  max-width: 300px;
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.footer-logo-text {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--accent);
+}
+
+.footer-desc {
+  margin-bottom: 24px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.social-links {
+  display: flex;
+  gap: 12px;
+}
+
+.social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  color: var(--text);
+  text-decoration: none;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  transition: var(--transition);
+}
+
+.social-link:hover {
+  color: var(--primary);
+  background: var(--accent);
+}
+
+.footer-column h3 {
+  margin-bottom: 20px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.footer-links {
+  list-style: none;
+}
+
+.footer-links li {
+  margin-bottom: 12px;
+}
+
+.footer-links a {
+  font-size: 14px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.footer-links a:hover {
+  color: var(--accent);
+}
+
+.copyright {
+  padding-top: 40px;
+  font-size: 14px;
+  text-align: center;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border);
+}
+
+.studio-credit {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.scroll-to-top {
+  position: fixed;
+  right: 30px;
+  bottom: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 50px;
+  height: 50px;
+  color: var(--primary);
+  background: var(--accent);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  z-index: 100;
+  transition: var(--transition);
+}
+
+.scroll-to-top.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ==========================================================
+   12. RESPONSIVE
+   ========================================================== */
+@media (max-width: 900px) {
+  .about,
+  .nl-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-l {
+    position: static;
+  }
+
+  .chap {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .frow {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 34px 0;
+  }
+
+  .path {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .path a,
+  .path a:first-child {
+    padding: 18px 16px;
+    border-right: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .path a:nth-child(odd) {
+    padding-left: 0;
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .path a:nth-child(n+3) {
+    border-bottom: 0;
+  }
+
+}
+
+
+
+@media (max-width: 560px) {
+  .hero-in {
+    padding-top: 110px;
+  }
+
+  .hero-actions {
+    width: 100%;
+  }
+
+  .btn {
+    flex: 1 1 auto;
+  }
+
+  .facts {
+    grid-template-columns: 1fr;
+  }
+
+
+  .footer-content {
+    grid-template-columns: 1fr;
+  }
+
+  .scroll-to-top {
+    width: 44px;
+    height: 44px;
+    right: 20px;
+    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  [data-r] {
+    opacity: 1;
+    transform: none;
+  }
+}
+</style>
 </head>
 
 <body>
 
-    <div class="lightbox" id="lightbox">
-        <div class="lightbox-img-wrap" id="lightboxWrap">
-            <img src="" alt="" id="lightboxImg">
-            <div class="lightbox-caption">
-                <div class="card-tag" id="lightboxTag"></div>
-                <div class="card-title" id="lightboxTitle"></div>
+<!-- ═══ HEADER ═══ -->
+<header>
+    <div class="container nav-container">
+        <div class="logo">
+            <div class="logo-icon"><i class="fas fa-temple"></i></div>
+            <div class="logo-text">
+                <img src="/images/unware-studio-logo.png" alt="Logo UNWARE STUDIO" class="studio-logo">
             </div>
-            <div class="lightbox-close-btn" id="lightboxClose"><i class="fas fa-times"></i></div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="/#accueil" data-track-name="nav_accueil">Accueil</a></li>
+            <li><a href="/nexa/galerie.html" data-track-name="nav_galeries">Galeries</a></li>
+            <li><a href="/nexa/the_void_protocol.html" aria-current="page" data-track-name="nav_void_protocol">The void protocol</a></li>
+            <li><a href="/bake-and-cook-simulator.html" data-track-name="nav_bake_and_cook">Bake and Cook Simulator</a></li>
+        </ul>
+        <div class="nav-actions">
+            <div class="mobile-menu" id="mobileMenu" aria-label="Ouvrir le menu" role="button" tabindex="0">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+                </svg>
+            </div>
         </div>
     </div>
+</header>
 
-    <header>
-        <div class="container nav-container">
-            <div class="logo">
-                <div class="logo-icon"><i class="fas fa-temple"></i></div>
-                <div class="logo-text">
-                    <img src="../images/unware-studio-logo.png" alt="Logo UNWARE STUDIO" class="studio-logo">
-                </div>
-            </div>
-            <ul class="nav-links">
-                <li><a href="../index.html#accueil">Accueil</a></li>
-                <li><a href="../nexa/galerie.html">Galeries</a></li>
-                <li><a href="../nexa/the_void_protocol.html" data-track-name="nav_void_protocol">The void protocol</a></li>
-            
-            <li><a href="/bake-and-cook-simulator.html" data-track-name="nav_bake_and_cook">Bake and Cook Simulator</a></li></ul>
-            <div class="nav-actions">
-                <div class="mobile-menu" id="mobileMenu"><i class="fas fa-bars"></i></div>
-            </div>
+<!-- Menu Mobile -->
+<div class="overlay" id="overlay"></div>
+<nav class="mobile-nav" id="mobileNav" aria-label="Menu mobile">
+    <div class="mobile-close" id="mobileClose" aria-label="Fermer le menu" role="button" tabindex="0">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+        </svg>
+    </div>
+    <ul class="mobile-nav-links">
+        <li><a href="/#accueil" class="mobile-nav-link" data-track-name="mobile_nav_accueil">Accueil</a></li>
+        <li><a href="/nexa/galerie.html" class="mobile-nav-link" data-track-name="mobile_nav_galeries">Galeries</a></li>
+        <li><a href="/nexa/the_void_protocol.html" aria-current="page" class="mobile-nav-link" data-track-name="mobile_nav_void_protocol">The void protocol</a></li>
+        <li><a href="/bake-and-cook-simulator.html" class="mobile-nav-link" data-track-name="mobile_nav_bake_and_cook">Bake and Cook Simulator</a></li>
+    </ul>
+    <div class="mobile-nav-actions"></div>
+</nav>
+
+<main>
+
+   <br><br>
+  <!-- ═══ HERO ═══ -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="container hero-in">
+      <div class="hero-meta mono">
+        <span>En développement</span>
+        <span>PC</span>
+        <span>Unreal Engine 5.6</span>
+        <span>2027</span>
+      </div>
+      <br> <br> <br> <br>
+      <h1><span>The Void</span><span>Protocol</span></h1>
+
+      <p class="hero-subtitle">Une base scientifique abandonnée sur une planète inconnue. Des robots de sécurité qui patrouillent encore...</p>
+
+      <div class="hero-actions">
+        <a href="#newsletter" class="btn btn-w"><i class="fas fa-bell"></i> Être alerté</a>
+        <a href="https://discord.gg/PE7MS4Sazk" class="btn" target="_blank" rel="noopener noreferrer">Rejoindre le Discord</a>
+      </div>
+
+      <nav class="path" aria-label="Parcourir la page">
+        <a href="#jeu"><small class="mono">01</small><strong>Le jeu</strong></a>
+        <a href="#about"><small class="mono">02</small><strong>L'histoire</strong></a>
+        <a href="#features"><small class="mono">03</small><strong>Ce qui vous attend</strong></a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ═══ LE JEU ═══ -->
+  <section id="jeu">
+    <div class="container about">
+      <div class="about-l" data-r>
+        <div class="mono lbl">Le jeu</div>
+        <h2 class="t2">Seul face <span>au silence</span></h2>
+      </div>
+      <div data-r>
+        <div class="about-txt">
+          <p><b>The Void Protocol</b> est un jeu PC d'exploration et de survie, dans une base scientifique abandonnée sur une planète inconnue.</p>
+          <p>Pas de réponses données d'avance : vous <b>observez</b>, vous <b>écoutez</b> et vous avancez, en évitant les robots de sécurité qui patrouillent encore.</p>
         </div>
-    </header>
+        <div class="facts">
+          <div><strong>PC</strong><span>Plateforme</span></div>
+          <div><strong>2027</strong><span>Sortie prévue</span></div>
+          <div><strong>UE 5.6</strong><span>Moteur</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <div class="overlay" id="overlay"></div>
-    <nav class="mobile-nav" id="mobileNav">
-        <div class="mobile-close" id="mobileClose"><i class="fas fa-times"></i></div>
-        <ul class="mobile-nav-links">
-            <li><a href="../index.html#accueil" class="mobile-nav-link">Accueil</a></li>
-            <li><a href="../nexa/galerie.html" class="mobile-nav-link">Galeries</a></li>
-            <li><a href="../nexa/the_void_protocol.html" data-track-name="nav_void_protocol">The void protocol</a></li>
-        
-        <li><a href="/bake-and-cook-simulator.html" class="mobile-nav-link" data-track-name="mobile_nav_bake_and_cook">Bake and Cook Simulator</a></li></ul>
-        <div class="mobile-nav-actions"></div>
-    </nav>
+  <!-- ═══ HISTOIRE ═══ -->
+  <section id="about" class="story">
+    <div class="container">
+      <div class="story-head" data-r>
+        <div class="mono lbl">L'histoire</div>
+        <h2 class="t2">Une descente <span>sans retour</span></h2>
+      </div>
 
-    <main>
-        <section class="gallery-hero">
-            <div class="gallery-hero-bg" id="heroBg"></div>
-            <div class="gallery-hero-overlay"></div>
-            <div class="gallery-hero-content">
-                <br><br><br>
-                <h1 class="gallery-hero-title">GALERIE</h1>
-                <p class="gallery-hero-sub" id="gallerySubtitle">Captures in-engine · Unreal Engine 5</p>
-            </div>
-        </section>
+      <article class="chap" id="ch1" data-r>
+        <div><span class="mono">Chapitre 01</span><h3>Une planète inconnue</h3></div>
+        <div>
+          <p>Vous vous retrouvez sur une <b>planète inconnue</b>, absente de toutes les cartes. Aucun signal, aucune réponse, aucun moyen de savoir où vous êtes. Le silence est total.</p>
+          <p>Une seule structure se détache dans ce décor étranger : une base scientifique.</p>
+        </div>
+      </article>
 
-        <section class="gallery-section">
-            <nav class="gallery-game-nav" aria-label="Choisir un jeu">
-                <button type="button" class="gallery-game-tab" data-game="void" aria-pressed="true" aria-controls="galleryVoid">The Void Protocol</button>
-                <button type="button" class="gallery-game-tab" data-game="cook" aria-pressed="false" aria-controls="galleryCook">Bake and Cook Simulator</button>
-            </nav>
-            <div class="gallery-grid" id="galleryVoid">
+      <article class="chap" id="ch2" data-r>
+        <div><span class="mono">Chapitre 02</span><h3>La base abandonnée</h3></div>
+        <div>
+          <p>Les lumières vacillent, les portes sont restées ouvertes. Les laboratoires ont été <b>désertés</b>, les postes de travail abandonnés en plein travail. Personne ne répond.</p>
+          <p>Chaque couloir, chaque salle garde les traces de ce qui s'est passé ici. À vous de les lire.</p>
+        </div>
+      </article>
 
-                <div class="gallery-card" data-src="../images/The_Void_Protocol_In_Game/image_website_1.jpg" data-tag="Environnement" data-title="Vue porte">
-                    <img src="../images/The_Void_Protocol_In_Game/image_website_1.jpg" alt="Vue porte — The void protocol" loading="lazy">
-                    <div class="card-overlay">
-                        <div class="card-tag">Environnement</div>
-                        <div class="card-title">Vue porte</div>
-                    </div>
-                    <div class="card-zoom"><i class="fas fa-expand-alt"></i></div>
-                </div>
+      <article class="chap" id="ch3" data-r>
+        <div><span class="mono">Chapitre 03</span><h3>Les robots de sécurité</h3></div>
+        <div>
+          <p>Les humains ont disparu, mais la sécurité n'a jamais cessé son service. Des <b>robots de sécurité</b> patrouillent encore dans la base, fidèles à un protocole que plus personne ne contrôle.</p>
+          <p>Ils ne dorment pas, ils n'oublient pas. La menace se fait entendre avant de se voir : votre seule arme est votre attention.</p>
+        </div>
+      </article>
 
-                <div class="gallery-card" data-src="../images/The_Void_Protocol_In_Game/image_website_2.jpg" data-tag="Environnement" data-title="Vue couloir 13">
-                    <img src="../images/The_Void_Protocol_In_Game/image_website_2.jpg" alt="Vue couloir 13 — The void protocol" loading="lazy">
-                    <div class="card-overlay">
-                        <div class="card-tag">Environnement</div>
-                        <div class="card-title">Vue couloir 13</div>
-                    </div>
-                    <div class="card-zoom"><i class="fas fa-expand-alt"></i></div>
-                </div>
+      <article class="chap" id="ch4" data-r>
+        <div><span class="mono">Chapitre 04</span><h3>L'orbe étrange</h3></div>
+        <div>
+          <p>Au cœur de la base, un <b>orbe étrange</b> attire le regard. Rien n'explique sa présence. Est-il la cause de l'abandon ? La raison pour laquelle les robots ne s'arrêtent jamais ?</p>
+          <p>Plus vous vous approchez, plus les questions se multiplient. Percer son secret est peut-être la seule façon de comprendre, et d'en sortir.</p>
+        </div>
+      </article>
+    </div>
+  </section>
 
-                <div class="gallery-card" data-src="../images/The_Void_Protocol_In_Game/image_website_3.jpg" data-tag="Environnement" data-title="Vue couloir 16">
-                    <img src="../images/The_Void_Protocol_In_Game/image_website_3.jpg" alt="Vue couloir 16 — The void protocol" loading="lazy">
-                    <div class="card-overlay">
-                        <div class="card-tag">Environnement</div>
-                        <div class="card-title">Vue couloir 16</div>
-                    </div>
-                    <div class="card-zoom"><i class="fas fa-expand-alt"></i></div>
-                </div>
+  <!-- ═══ CE QUI VOUS ATTEND ═══ -->
+  <section id="features" class="feats">
+    <div class="container">
+      <h2 class="t2" data-r>Ce qui <span>vous attend</span></h2>
 
-                <div class="gallery-card" data-src="../images/The_Void_Protocol_In_Game/image_website_4.png" data-tag="Environnement" data-title="Malika">
-                    <img src="../images/The_Void_Protocol_In_Game/image_website_4.png" alt="Malika — The void protocol" loading="lazy">
-                    <div class="card-overlay">
-                        <div class="card-tag">Environnement</div>
-                        <div class="card-title">Malika</div>
-                    </div>
-                    <div class="card-zoom"><i class="fas fa-expand-alt"></i></div>
-                </div>
+      <div class="frow" data-r>
+        <span class="mono">Exploration</span>
+        <h3>Une base à explorer</h3>
+        <p>Laboratoires, couloirs, salles de contrôle : parcourez la base à votre rythme et reconstituez ce qui s'est passé.</p>
+      </div>
 
-                <div class="gallery-card" data-src="../images/The_Void_Protocol_In_Game/image_website_5.png" data-tag="Environnement" data-title="L'ascenseur">
-                    <img src="../images/The_Void_Protocol_In_Game/image_website_5.png" alt="L'ascenseur — The void protocol" loading="lazy">
-                    <div class="card-overlay">
-                        <div class="card-tag">Environnement</div>
-                        <div class="card-title">L'ascenseur</div>
-                    </div>
-                    <div class="card-zoom"><i class="fas fa-expand-alt"></i></div>
-                </div>
+      <div class="frow" data-r>
+        <span class="mono">Menace</span>
+        <h3>Des robots qui patrouillent</h3>
+        <p>Écoutez, observez, restez discret. Les robots de sécurité suivent toujours leur protocole.</p>
+      </div>
 
-                <div class="gallery-card" data-src="../images/The_Void_Protocol_In_Game/image_website_6.png" data-tag="Environnement" data-title="Extérieur de la base">
-                    <img src="../images/The_Void_Protocol_In_Game/image_website_6.png" alt="Extérieur de la base — The void protocol" loading="lazy">
-                    <div class="card-overlay">
-                        <div class="card-tag">Environnement</div>
-                        <div class="card-title">Extérieur de la base</div>
-                    </div>
-                    <div class="card-zoom"><i class="fas fa-expand-alt"></i></div>
-                </div>
+      <div class="frow" data-r>
+        <span class="mono">Mystère</span>
+        <h3>Un orbe à comprendre</h3>
+        <p>Au centre de la base, un objet inexpliqué. Chaque indice vous rapproche de la vérité.</p>
+      </div>
 
-            </div>
-            <div class="gallery-grid" id="galleryCook" hidden>
-                <div class="gallery-card" data-src="/images/Bake_And_Cook_Simulator/Bake_And_Cook_Simulator_1.webp" data-tag="Gameplay" data-title="Vue de la cuisine">
-                    <img src="/images/Bake_And_Cook_Simulator/Bake_And_Cook_Simulator_1.webp" alt="Vue de la cuisine — Bake and Cook Simulator" loading="lazy">
-                    <div class="card-overlay"><div class="card-tag">Gameplay</div><div class="card-title">Vue de la cuisine</div></div>
-                    <div class="card-zoom"><i class="fas fa-expand-alt"></i></div>
-                </div>
-                <div class="gallery-card" data-src="/images/Bake_And_Cook_Simulator/Bake_And_Cook_Simulator_2.webp" data-tag="Cuisine" data-title="Cuisine professionnelle">
-                    <img src="/images/Bake_And_Cook_Simulator/Bake_And_Cook_Simulator_2.webp" alt="Cuisine professionnelle — Bake and Cook Simulator" loading="lazy">
-                    <div class="card-overlay"><div class="card-tag">Cuisine</div><div class="card-title">Cuisine professionnelle</div></div>
-                    <div class="card-zoom"><i class="fas fa-expand-alt"></i></div>
-                </div>
-                <div class="gallery-card" data-src="/images/Bake_And_Cook_Simulator/Bake_And_Cook_Simulator_3.webp" data-tag="Logistique" data-title="Logistique et réserves">
-                    <img src="/images/Bake_And_Cook_Simulator/Bake_And_Cook_Simulator_3.webp" alt="Logistique et réserves — Bake and Cook Simulator" loading="lazy">
-                    <div class="card-overlay"><div class="card-tag">Logistique</div><div class="card-title">Logistique et réserves</div></div>
-                    <div class="card-zoom"><i class="fas fa-expand-alt"></i></div>
-                </div>
-                <div class="gallery-card" data-src="/images/Bake_And_Cook_Simulator/Bake_And_Cook_Simulator_4.webp" data-tag="Construction" data-title="Construction du restaurant">
-                    <img src="/images/Bake_And_Cook_Simulator/Bake_And_Cook_Simulator_4.webp" alt="Construction du restaurant — Bake and Cook Simulator" loading="lazy">
-                    <div class="card-overlay"><div class="card-tag">Construction</div><div class="card-title">Construction du restaurant</div></div>
-                    <div class="card-zoom"><i class="fas fa-expand-alt"></i></div>
-                </div>
-            </div>
-        </section>
-    </main>
+      <div class="frow" data-r>
+        <span class="mono">Technique</span>
+        <h3>Unreal Engine 5.6</h3>
+        <p>Une ambiance sombre et immersive, développée sur PC avec Unreal Engine 5.6.</p>
+      </div>
+    </div>
+  </section>
 
-  
-<!-- Footer -->
+  <!-- ═══ NEWSLETTER ═══ -->
+  <section class="nl" id="newsletter">
+    <div class="container nl-grid">
+      <div data-r>
+        <div class="mono lbl">Ne manquez pas</div>
+        <h2 class="t2">Soyez alerté <span>au lancement</span></h2>
+      </div>
+      <div data-r>
+        <p class="d">Recevez une notification dès que The Void Protocol sera disponible sur PC. Aucun spam, juste l'essentiel.</p>
+        <form id="notificationForm" novalidate>
+          <div class="nl-row">
+            <input type="email" name="email" placeholder="votre@email.com" aria-label="Votre email" required>
+            <button type="submit">M'informer →</button>
+          </div>
+          <p class="note mono">Désinscription à tout moment</p>
+          <div id="formMessage" role="status"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ═══ FOOTER ═══ -->
 <footer>
   <div class="container">
     <div class="footer-content">
-      <!-- Brand / Studio -->
+
       <div class="footer-brand">
-        <div class="footer-logo">
-          <span class="footer-logo-text">The void protocol</span>
-        </div>
-        <p class="footer-desc">Un jeu développé par UNWARE STUDIO.</p>
+        <div class="footer-logo"><span class="footer-logo-text">The void protocol</span></div>
+        <p class="footer-desc">Un jeu PC développé par UNWARE STUDIO.</p>
         <div class="social-links">
-          <!-- Twitch (remplace Twitter) -->
-          <a href="https://www.twitch.tv/unware_studio" class="social-link" aria-label="Twitch" target="_blank" rel="noopener noreferrer">
-            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M11.571 4.714h1.715v5.143H11.57V4.714zm4.715 0H18v5.143h-1.714V4.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0H6zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714v9.429z"/>
-            </svg>
-          </a>
-
-          <!-- Discord -->
-          <a href="https://discord.gg/PE7MS4Sazk" class="social-link" aria-label="Discord" target="_blank" rel="noopener noreferrer">
-            <svg width="21" height="21" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M19.27 5.33C17.94 4.71 16.5 4.26 15 4a.09.09 0 0 0-.07.03c-.18.33-.39.76-.53 1.09a16.09 16.09 0 0 0-4.8 0c-.14-.34-.35-.76-.54-1.09c-.01-.02-.04-.03-.07-.03c-1.5.26-2.93.71-4.27 1.33c-.01 0-.02.01-.03.02c-2.72 4.07-3.47 8.03-3.1 11.95c0 .02.01.04.03.05c1.8 1.32 3.53 2.12 5.24 2.65c.03.01.06 0 .07-.02c.4-.55.76-1.13 1.07-1.74c.02-.04 0-.08-.04-.09c-.57-.22-1.11-.48-1.64-.78c-.04-.02-.04-.08-.01-.11c.11-.08.22-.17.33-.25c.02-.02.05-.02.07-.01c3.44 1.57 7.15 1.57 10.55 0c.02-.01.05-.01.07.01c.11.09.22.18.33.25c.04.03.04.09-.01.11c-.52.31-1.07.56-1.64.78c-.04.01-.05.06-.04.09c.32.61.68 1.19 1.07 1.74c.03.01.06.02.09.01c1.72-.53 3.45-1.33 5.25-2.65c.02-.01.03-.03.03-.05c.44-4.53-.73-8.46-3.1-11.95c-.01-.01-.02-.02-.04-.02zM8.52 14.91c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12c0 1.17-.84 2.12-1.89 2.12zm6.97 0c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12c0 1.17-.83 2.12-1.89 2.12z"/>
-            </svg>
-          </a>
-
-          <!-- YouTube -->
-          <a href="https://www.youtube.com/@unware.studio" class="social-link" aria-label="YouTube" target="_blank" rel="noopener noreferrer">
-            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-            </svg>
-          </a>
-
-          <!-- Instagram -->
-          <a href="https://www.instagram.com/unware.studio?igsh=bXcyaWVlMG96cXhl" class="social-link" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
-            <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-            </svg>
-          </a>
+          <a href="https://www.twitch.tv/unware_studio" class="social-link" aria-label="Twitch" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.571 4.714h1.715v5.143H11.57V4.714zm4.715 0H18v5.143h-1.714V4.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0H6zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714v9.429z"/></svg></a>
+          <a href="https://discord.gg/PE7MS4Sazk" class="social-link" aria-label="Discord" target="_blank" rel="noopener noreferrer"><svg width="21" height="21" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.27 5.33C17.94 4.71 16.5 4.26 15 4a.09.09 0 0 0-.07.03c-.18.33-.39.76-.53 1.09a16.09 16.09 0 0 0-4.8 0c-.14-.34-.35-.76-.54-1.09c-.01-.02-.04-.03-.07-.03c-1.5.26-2.93.71-4.27 1.33c-.01 0-.02.01-.03.02c-2.72 4.07-3.47 8.03-3.1 11.95c0 .02.01.04.03.05c1.8 1.32 3.53 2.12 5.24 2.65c.03.01.06 0 .07-.02c.4-.55.76-1.13 1.07-1.74c.02-.04 0-.08-.04-.09c-.57-.22-1.11-.48-1.64-.78c-.04-.02-.04-.08-.01-.11c.11-.08.22-.17.33-.25c.02-.02.05-.02.07-.01c3.44 1.57 7.15 1.57 10.55 0c.02-.01.05-.01.07.01c.11.09.22.18.33.25c.04.03.04.09-.01.11c-.52.31-1.07.56-1.64.78c-.04.01-.05.06-.04.09c.32.61.68 1.19 1.07 1.74c.03.01.06.02.09.01c1.72-.53 3.45-1.33 5.25-2.65c.02-.01.03-.03.03-.05c.44-4.53-.73-8.46-3.1-11.95c-.01-.01-.02-.02-.04-.02zM8.52 14.91c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12c0 1.17-.84 2.12-1.89 2.12zm6.97 0c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12c0 1.17-.83 2.12-1.89 2.12z"/></svg></a>
+          <a href="https://www.youtube.com/@unware.studio" class="social-link" aria-label="YouTube" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+          <a href="https://www.instagram.com/unware.studio?igsh=bXcyaWVlMG96cXhl" class="social-link" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0 5.838a4.162 4.162 0 1 0 0 8.324 4.162 4.162 0 0 0 0-8.324zm0 6.862a2.7 2.7 0 1 1 0-5.4 2.7 2.7 0 0 1 0 5.4zm5.338-7.04a.97.97 0 1 1-1.94 0 .97.97 0 0 1 1.94 0z"/></svg></a>
         </div>
       </div>
 
-      <!-- Navigation -->
       <div class="footer-column">
         <h3>Navigation</h3>
         <ul class="footer-links">
-          <li><a href="/#accueil" target="_blank" rel="noopener noreferrer">Accueil</a></li>
-          <li><a href="/nexa/galerie.html" target="_blank" rel="noopener noreferrer">Galeries</a></li>
-          <li><a href="../nexa/the_void_protocol.html" data-track-name="nav_void_protocol">The void protocol</a></li>
+          <li><a href="/#accueil">Accueil</a></li>
+          <li><a href="/nexa/galerie.html">Galeries</a></li>
+          <li><a href="/nexa/the_void_protocol.html">The Void Protocol</a></li>
         </ul>
       </div>
 
-      <!-- Support -->
       <div class="footer-column">
         <h3>Support</h3>
         <ul class="footer-links">
-          <li><a href="/Support/centre-aide.html" target="_blank" rel="noopener noreferrer">Centre d'aide</a></li>
-          <li><a href="/Support/FAQ.html" target="_blank" rel="noopener noreferrer">FAQ</a></li>
-          <li><a href="/Support/contact.html" target="_blank" rel="noopener noreferrer">Contact</a></li>
-          <li><a href="/Support/statut.html" target="_blank" rel="noopener noreferrer">Statut des services</a></li>
+          <li><a href="/Support/centre-aide.html">Centre d'aide</a></li>
+          <li><a href="/Support/FAQ.html">FAQ</a></li>
+          <li><a href="/Support/contact.html">Contact</a></li>
+          <li><a href="/Support/statut.html">Statut des services</a></li>
         </ul>
       </div>
 
-      <!-- Légal -->
       <div class="footer-column">
         <h3>Légal</h3>
         <ul class="footer-links">
-          <li><a href="/legals/conditions-utilisation.html" target="_blank" rel="noopener noreferrer">Conditions d'utilisation</a></li>
-          <li><a href="/legals/politique-confidentialite.html" target="_blank" rel="noopener noreferrer">Politique de confidentialité</a></li>
-          <li><a href="/legals/mentions-legales.html" target="_blank" rel="noopener noreferrer">Mentions légales</a></li>
-          <li><a href="/legals/politique-cookies.html" target="_blank" rel="noopener noreferrer">Politique de cookies</a></li>
+          <li><a href="/legals/conditions-utilisation.html">Conditions d'utilisation</a></li>
+          <li><a href="/legals/politique-confidentialite.html">Politique de confidentialité</a></li>
+          <li><a href="/legals/mentions-legales.html">Mentions légales</a></li>
+          <li><a href="/legals/politique-cookies.html">Politique de cookies</a></li>
         </ul>
       </div>
+
     </div>
 
-    <!-- Copyright -->
     <div class="copyright">
       <p>&copy; 2026 <span class="studio-credit">UNWARE STUDIO</span>. Tous droits réservés.</p>
     </div>
   </div>
 </footer>
-    
 
+<button class="scroll-to-top" id="scrollToTop" aria-label="Retour en haut"><i class="fas fa-arrow-up"></i></button>
 
-    <script>
-        const mobileMenu  = document.getElementById('mobileMenu');
-        const mobileNav   = document.getElementById('mobileNav');
-        const overlay     = document.getElementById('overlay');
-        const mobileClose = document.getElementById('mobileClose');
-        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
-        const body = document.body;
+<script>
+/* ---------- Menu mobile ---------- */
+document.addEventListener('DOMContentLoaded', function () {
+  var menuBtn = document.getElementById('mobileMenu');
+  var nav = document.getElementById('mobileNav');
+  var overlay = document.getElementById('overlay');
+  var closeBtn = document.getElementById('mobileClose');
+  var body = document.body;
 
-        function openMobileMenu()  { mobileNav.classList.add('active'); overlay.classList.add('active'); mobileMenu.classList.add('active'); body.classList.add('no-scroll'); void mobileNav.offsetWidth; }
-        function closeMobileMenu() { mobileNav.classList.remove('active'); overlay.classList.remove('active'); mobileMenu.classList.remove('active'); body.classList.remove('no-scroll'); }
+  function openMenu() {
+    nav.classList.add('active');
+    overlay.classList.add('active');
+    body.classList.add('no-scroll');
+    menuBtn.setAttribute('aria-expanded', 'true');
+  }
 
-        mobileMenu.addEventListener('click', () => mobileNav.classList.contains('active') ? closeMobileMenu() : openMobileMenu());
-        overlay.addEventListener('click', closeMobileMenu);
-        mobileClose.addEventListener('click', closeMobileMenu);
-        mobileNavLinks.forEach(l => l.addEventListener('click', closeMobileMenu));
-        document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeMobileMenu(); closeLightbox(); } });
+  function closeMenu() {
+    nav.classList.remove('active');
+    overlay.classList.remove('active');
+    body.classList.remove('no-scroll');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  }
 
-        window.addEventListener('load', () => {
-            document.getElementById('heroBg').classList.add('loaded');
-        });
+  function toggleMenu() {
+    nav.classList.contains('active') ? closeMenu() : openMenu();
+  }
 
-        const revealObs = new IntersectionObserver((entries) => {
-            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-        }, { threshold: 0.08 });
-        document.querySelectorAll('.gallery-card').forEach(c => revealObs.observe(c));
+  function onKey(callback) {
+    return function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        callback();
+      }
+    };
+  }
 
+  menuBtn.addEventListener('click', toggleMenu);
+  menuBtn.addEventListener('keydown', onKey(toggleMenu));
+  overlay.addEventListener('click', closeMenu);
+  closeBtn.addEventListener('click', closeMenu);
+  closeBtn.addEventListener('keydown', onKey(closeMenu));
 
-        const galleryTabs = document.querySelectorAll('.gallery-game-tab');
-        const galleryHero = document.getElementById('heroBg');
-        const galleryGames = {
-            void: { grid: document.getElementById('galleryVoid'), subtitle: 'Captures in-engine · Unreal Engine 5', image: '../images/The_Void_Protocol_In_Game/image_website_6.png' },
-            cook: { grid: document.getElementById('galleryCook'), subtitle: 'Captures in-engine · Unity 6', image: '/images/Bake_And_Cook_Simulator/Bake_And_Cook_Simulator_1.webp' }
-        };
-        let galleryTimer;
-        galleryHero.style.backgroundImage = `url("${galleryGames.void.image}")`;
-        galleryTabs.forEach(tab => tab.addEventListener('click', () => {
-            const selected = galleryGames[tab.dataset.game];
-            galleryTabs.forEach(t => t.setAttribute('aria-pressed', String(t === tab)));
-            Object.values(galleryGames).forEach(g => { g.grid.hidden = g !== selected; });
-            document.getElementById('gallerySubtitle').textContent = selected.subtitle;
-            clearTimeout(galleryTimer);
-            galleryHero.style.opacity = '0';
-            galleryTimer = setTimeout(() => {
-                galleryHero.style.backgroundImage = `url("${selected.image}")`;
-                galleryHero.style.opacity = '1';
-            }, 220);
-        }));
+  document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+    link.addEventListener('click', closeMenu);
+  });
 
-        const lightbox      = document.getElementById('lightbox');
-        const lightboxImg   = document.getElementById('lightboxImg');
-        const lightboxTag   = document.getElementById('lightboxTag');
-        const lightboxTitle = document.getElementById('lightboxTitle');
-        const lightboxClose = document.getElementById('lightboxClose');
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && nav.classList.contains('active')) closeMenu();
+  });
+});
 
-        function openLightbox(src, tag, title) {
-            lightboxImg.src = src;
-            lightboxImg.alt = title;
-            lightboxTag.textContent = tag;
-            lightboxTitle.textContent = title;
-            lightbox.classList.add('active');
-            body.classList.add('no-scroll');
-        }
-        function closeLightbox() {
-            lightbox.classList.remove('active');
-            body.classList.remove('no-scroll');
-        }
+/* ---------- Apparition au scroll ---------- */
+var observer = new IntersectionObserver(function (entries) {
+  entries.forEach(function (entry) {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('in');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
 
-        document.querySelectorAll('.gallery-card').forEach(card => {
-            card.addEventListener('click', () => openLightbox(card.dataset.src, card.dataset.tag, card.dataset.title));
-        });
-        lightboxClose.addEventListener('click', closeLightbox);
-        lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+document.querySelectorAll('[data-r]').forEach(function (el) {
+  observer.observe(el);
+});
 
-        window.addEventListener('load', () => {
-            if (window.location.hash) history.replaceState(null, null, window.location.pathname + window.location.search);
-        });
-    </script>
+/* ---------- Retour en haut ---------- */
+var scrollTopBtn = document.getElementById('scrollToTop');
 
+window.addEventListener('scroll', function () {
+  scrollTopBtn.classList.toggle('active', window.scrollY > 600);
+}, { passive: true });
+
+scrollTopBtn.addEventListener('click', function () {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+/* ---------- Formulaire newsletter ---------- */
+document.getElementById('notificationForm').addEventListener('submit', async function (e) {
+  e.preventDefault();
+
+  var email = this.email.value.trim();
+  var btn = this.querySelector('button');
+  var msg = document.getElementById('formMessage');
+
+  function say(text, cls) {
+    msg.textContent = text;
+    msg.className = cls;
+    setTimeout(function () { msg.className = ''; }, 6000);
+  }
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    say('Veuillez entrer une adresse email valide.', 'err');
+    return;
+  }
+
+  btn.textContent = 'Inscription...';
+  btn.disabled = true;
+
+  try {
+    var res = await fetch('/api/subscribe', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email })
+    });
+
+    if (res.status === 409) {
+      say('Vous êtes déjà inscrit !', 'err');
+    } else if (res.ok) {
+      say('Merci ! Vous serez informé dès le lancement en 2027 sur PC.', 'ok');
+      this.reset();
+    } else {
+      throw new Error();
+    }
+  } catch (err) {
+    say('Une erreur est survenue. Veuillez réessayer.', 'err');
+  } finally {
+    btn.textContent = "M'informer →";
+    btn.disabled = false;
+  }
+});
+</script>
 </body>
 </html>
