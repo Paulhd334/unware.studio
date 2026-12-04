@@ -1193,9 +1193,29 @@
         window.addEventListener('pageshow', function (event) {
             if (!event.persisted) return;
 
-            // Une page restaurée peut contenir d'anciens trackers.
-            // Recharger pour appliquer les préférences actuelles.
-            location.reload();
+            // Consentement valide : on ne recharge PAS la page.
+            // On réapplique simplement l'état (bannière masquée,
+            // trackers en cohérence avec les préférences).
+            if (hasValidConsent()) {
+                const consent = getCookie('cookieConsent');
+                const analytics = getCookie('analyticsCookies');
+
+                hideBanner();
+                hideModal();
+                dispatchConsent(consent, analytics);
+                return;
+            }
+
+            // Pas de consentement valide : on recharge une seule
+            // fois pour purger d'éventuels trackers résiduels du
+            // bfcache, puis on évite la boucle de rechargement.
+            if (!sessionStorage.getItem('ucb_pageshow_reloaded')) {
+                sessionStorage.setItem(
+                    'ucb_pageshow_reloaded',
+                    '1'
+                );
+                location.reload();
+            }
         });
     }
 
@@ -1257,10 +1277,19 @@
         injectHTML();
         bindEvents();
 
+        // Le rechargement lié au bfcache (pageshow) a bien eu
+        // lieu : on nettoie le flag pour les prochaines visites.
+        sessionStorage.removeItem('ucb_pageshow_reloaded');
+
         if (hasValidConsent()) {
 
             const consent = getCookie('cookieConsent');
             const analytics = getCookie('analyticsCookies');
+
+            // Sécurité : bannière et modal masquées si le
+            // consentement est valide (retour arrière, bfcache…).
+            hideBanner();
+            hideModal();
 
             dispatchConsent(consent, analytics);
 
