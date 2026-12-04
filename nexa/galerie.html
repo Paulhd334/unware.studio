@@ -312,10 +312,35 @@
         @media(min-width:901px) { #galleryCook .gallery-card:nth-child(4) { grid-column:span 12; grid-row:span 6; } }
         .gallery-hero-bg { transition:transform 1.2s cubic-bezier(.25,.46,.45,.94),opacity .22s ease; }
         @media(max-width:600px) { .gallery-game-nav { gap:20px; } .gallery-game-tab { font-size:11px; flex:1; } }
+    
+        /* Galerie uniquement : fond cinématique derrière la navigation. */
+        body.gallery-page > header {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,.42), transparent);
+            border-bottom: 0;
+            box-shadow: none;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+            transition: background .3s ease, box-shadow .3s ease;
+        }
+        body.gallery-page > header.gallery-scrolled {
+            background: var(--primary, #0b0b0b);
+            box-shadow: 0 1px 0 rgba(255,255,255,.07);
+        }
+        body.gallery-page > main { margin-top: 0; padding-top: 0; }
+        body.gallery-page { padding-top: 0; }
+        body.gallery-page .gallery-hero {
+            min-height: calc(60vh + var(--gallery-header-height, 140px));
+            padding-top: calc(80px + var(--gallery-header-height, 140px));
+        }
+        body.gallery-page .gallery-hero-content {
+            padding-bottom: calc(60px + clamp(35px, 8vh, 80px));
+        }
     </style>
 </head>
 
-<body>
+<body class="gallery-page">
 
     <div class="lightbox" id="lightbox">
         <div class="lightbox-img-wrap" id="lightboxWrap">
@@ -549,6 +574,21 @@
         const mobileClose = document.getElementById('mobileClose');
         const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
         const body = document.body;
+
+        const galleryHeader = document.querySelector('body > header');
+        function syncGalleryHeader() {
+            galleryHeader.classList.toggle('gallery-scrolled', window.scrollY > 24);
+        }
+        function measureGalleryHeader() {
+            body.style.setProperty('--gallery-header-height', `${galleryHeader.offsetHeight}px`);
+        }
+        measureGalleryHeader();
+        syncGalleryHeader();
+        window.addEventListener('scroll', syncGalleryHeader, { passive: true });
+        window.addEventListener('resize', measureGalleryHeader);
+        window.addEventListener('load', measureGalleryHeader);
+        if ('ResizeObserver' in window) new ResizeObserver(measureGalleryHeader).observe(galleryHeader);
+
 
         function openMobileMenu()  { mobileNav.classList.add('active'); overlay.classList.add('active'); mobileMenu.classList.add('active'); body.classList.add('no-scroll'); void mobileNav.offsetWidth; }
         function closeMobileMenu() { mobileNav.classList.remove('active'); overlay.classList.remove('active'); mobileMenu.classList.remove('active'); body.classList.remove('no-scroll'); }
