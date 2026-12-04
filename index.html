@@ -1040,6 +1040,7 @@ max-width: 150px;
     <div class="mobile-nav-actions"></div>
 </nav>
 
+<div class="projects-background">
 <!-- Hero Section -->
 <section class="hero" id="accueil">
     <div class="container hero-content">
@@ -1065,15 +1066,36 @@ max-width: 150px;
     </div>
 </section>
 
-<section class="bake-teaser" style="padding:70px 0;background:linear-gradient(110deg,#17130e,#0e0e0e);border-block:1px solid rgba(229,164,94,.18);">
-  <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap;">
-    <div><div style="display:flex;align-items:center;gap:14px;margin-bottom:22px;flex-wrap:wrap;">
-      <img src="/images/Bake_And_Cook_Simulator/Bake_And_Cook_Simulator.png" alt="Logo Bake and Cook Simulator" width="100" height="65" loading="lazy" decoding="async" style="width:100px;height:65px;object-fit:contain;">
-      <span style="font:700 1.5rem 'Bebas Neue',sans-serif;letter-spacing:1px;color:#fff;">Bake and Cook Simulator</span>
-    </div><span style="font:700 .7rem 'Space Mono',monospace;letter-spacing:.14em;color:#e5a45e;text-transform:uppercase;">Un deuxième jeu en développement</span><h2 style="font:clamp(2.4rem,5vw,4rem)/.95 'Bebas Neue',sans-serif;margin:12px 0;">Créez votre propre restaurant.</h2><p style="color:#aaa093;max-width:620px;">Découvrez Bake and Cook Simulator, un jeu indépendant de construction et de gestion de restaurant.</p></div>
-    <a href="/bake-and-cook-simulator.html" class="btn btn-primary" data-track-name="home_bake_and_cook">Découvrir Bake and Cook <i class="fas fa-arrow-right" style="margin-left:9px"></i></a>
+<style>
+.projects-background{display:flow-root;background:linear-gradient(135deg,var(--primary) 0%,var(--secondary) 100%)}
+.projects-background > .hero{background:transparent}
+.bake-teaser{padding:80px 0;background:radial-gradient(ellipse 65% 48% at 85% 55%,rgba(255,255,255,.035),rgba(255,255,255,0) 100%);border-block-end:1px solid rgba(255,255,255,.08)}
+.bake-teaser .bake-grid{display:grid;grid-template-columns:minmax(0, .9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,70px);align-items:center}
+.bake-teaser .bake-kicker{display:block;color:#999;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px}
+.bake-teaser h2{font:clamp(2.6rem,4.2vw,4rem)/1 'Bebas Neue',sans-serif;color:#f3f3f3;margin:0 0 20px;letter-spacing:.02em}
+.bake-teaser h2 span{color:#777}
+.bake-teaser p{color:#aaa;font-size:16px;line-height:1.75;max-width:480px;margin-bottom:22px}
+.bake-teaser .bake-link{display:inline-flex;align-items:center;justify-content:center;gap:14px;padding:13px 20px;background:#fff;color:#111;text-decoration:none;border-radius:4px;font-size:14px;font-weight:600;transition:transform .25s,background .25s}
+.bake-teaser .bake-link:hover{transform:translateY(-3px);background:#e8e8e8}
+.bake-teaser .bake-shot{position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.12);border-radius:8px;box-shadow:0 20px 50px #0006;aspect-ratio:16/10;background:#151515}
+.bake-teaser .bake-shot img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.bake-teaser .bake-shot:hover img{transform:scale(1.035)}
+@media(max-width:800px){.bake-teaser{padding:48px 0}.bake-teaser .bake-grid{grid-template-columns:1fr}.bake-teaser .bake-shot{aspect-ratio:16/9}}
+@media(prefers-reduced-motion:reduce){.bake-teaser *{transition:none!important}}
+</style>
+<section class="bake-teaser" aria-labelledby="bake-title">
+  <div class="container bake-grid">
+    <div>
+      <span class="bake-kicker">En développement &nbsp; / &nbsp; PC &nbsp; / &nbsp; Unity 6 &nbsp; / &nbsp; 2027</span>
+      <h2 id="bake-title">Bake and Cook<br><span>Simulator</span></h2>
+      <p>Construisez votre restaurant, gérez votre cuisine et développez votre établissement.</p>
+      <a href="/bake-and-cook-simulator.html" class="bake-link" data-track-name="home_bake_and_cook">Découvrir le jeu <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="bake-shot"><img src="/images/Bake_And_Cook_Simulator/Bake_And_Cook_Simulator_1.webp" alt="Cuisine dans Bake and Cook Simulator" loading="lazy" decoding="async"></div>
   </div>
 </section>
+
+</div>
 
 <!-- CTA Section -->
 <section class="cta" id="telecharger">
