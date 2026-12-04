@@ -300,6 +300,18 @@
         .footer-links a:hover { color: var(--accent); }
         .copyright { text-align: center; padding-top: 40px; border-top: 1px solid var(--border); color: var(--text-secondary); font-size: 14px; font-weight: 400; }
         .studio-credit { color: var(--accent); font-weight: 600; }
+    
+        /* Sélection du jeu — galerie uniquement */
+        .gallery-game-nav { display:flex; gap:36px; border-bottom:1px solid rgba(255,255,255,.13); margin-bottom:24px; }
+        .gallery-game-tab { position:relative; background:none; border:0; color:rgba(255,255,255,.5); font:600 14px 'Inter',sans-serif; letter-spacing:1px; text-transform:uppercase; padding:0 0 18px; cursor:pointer; text-align:left; }
+        .gallery-game-tab::after { content:''; position:absolute; bottom:-1px; left:0; right:0; height:2px; background:var(--text); transform:scaleX(0); transform-origin:left; transition:transform .3s ease; }
+        .gallery-game-tab:hover,.gallery-game-tab[aria-pressed="true"] { color:var(--text); }
+        .gallery-game-tab[aria-pressed="true"]::after { transform:scaleX(1); }
+        .gallery-game-tab:focus-visible { outline:2px solid var(--text); outline-offset:4px; }
+        .gallery-grid[hidden] { display:none; }
+        @media(min-width:901px) { #galleryCook .gallery-card:nth-child(4) { grid-column:span 12; grid-row:span 6; } }
+        .gallery-hero-bg { transition:transform 1.2s cubic-bezier(.25,.46,.45,.94),opacity .22s ease; }
+        @media(max-width:600px) { .gallery-game-nav { gap:20px; } .gallery-game-tab { font-size:11px; flex:1; } }
     </style>
 </head>
 
@@ -354,13 +366,17 @@
             <div class="gallery-hero-overlay"></div>
             <div class="gallery-hero-content">
                 <br><br><br>
-                <h1 class="gallery-hero-title">IMAGES DU JEU</h1>
-                <p class="gallery-hero-sub">Captures in-engine · Unreal Engine 5</p>
+                <h1 class="gallery-hero-title">GALERIE</h1>
+                <p class="gallery-hero-sub" id="gallerySubtitle">Captures in-engine · Unreal Engine 5</p>
             </div>
         </section>
 
         <section class="gallery-section">
-            <div class="gallery-grid">
+            <nav class="gallery-game-nav" aria-label="Choisir un jeu">
+                <button type="button" class="gallery-game-tab" data-game="void" aria-pressed="true" aria-controls="galleryVoid">The Void Protocol</button>
+                <button type="button" class="gallery-game-tab" data-game="cook" aria-pressed="false" aria-controls="galleryCook">Bake and Cook Simulator</button>
+            </nav>
+            <div class="gallery-grid" id="galleryVoid">
 
                 <div class="gallery-card" data-src="../images/The_Void_Protocol_In_Game/image_website_1.jpg" data-tag="Environnement" data-title="Vue porte">
                     <img src="../images/The_Void_Protocol_In_Game/image_website_1.jpg" alt="Vue porte — The void protocol" loading="lazy">
@@ -416,6 +432,28 @@
                     <div class="card-zoom"><i class="fas fa-expand-alt"></i></div>
                 </div>
 
+            </div>
+            <div class="gallery-grid" id="galleryCook" hidden>
+                <div class="gallery-card" data-src="/images/Bake_And_Cook_Simulator/Bake_And_Cook_Simulator_1.webp" data-tag="Gameplay" data-title="Vue de la cuisine">
+                    <img src="/images/Bake_And_Cook_Simulator/Bake_And_Cook_Simulator_1.webp" alt="Vue de la cuisine — Bake and Cook Simulator" loading="lazy">
+                    <div class="card-overlay"><div class="card-tag">Gameplay</div><div class="card-title">Vue de la cuisine</div></div>
+                    <div class="card-zoom"><i class="fas fa-expand-alt"></i></div>
+                </div>
+                <div class="gallery-card" data-src="/images/Bake_And_Cook_Simulator/Bake_And_Cook_Simulator_2.webp" data-tag="Cuisine" data-title="Cuisine professionnelle">
+                    <img src="/images/Bake_And_Cook_Simulator/Bake_And_Cook_Simulator_2.webp" alt="Cuisine professionnelle — Bake and Cook Simulator" loading="lazy">
+                    <div class="card-overlay"><div class="card-tag">Cuisine</div><div class="card-title">Cuisine professionnelle</div></div>
+                    <div class="card-zoom"><i class="fas fa-expand-alt"></i></div>
+                </div>
+                <div class="gallery-card" data-src="/images/Bake_And_Cook_Simulator/Bake_And_Cook_Simulator_3.webp" data-tag="Logistique" data-title="Logistique et réserves">
+                    <img src="/images/Bake_And_Cook_Simulator/Bake_And_Cook_Simulator_3.webp" alt="Logistique et réserves — Bake and Cook Simulator" loading="lazy">
+                    <div class="card-overlay"><div class="card-tag">Logistique</div><div class="card-title">Logistique et réserves</div></div>
+                    <div class="card-zoom"><i class="fas fa-expand-alt"></i></div>
+                </div>
+                <div class="gallery-card" data-src="/images/Bake_And_Cook_Simulator/Bake_And_Cook_Simulator_4.webp" data-tag="Construction" data-title="Construction du restaurant">
+                    <img src="/images/Bake_And_Cook_Simulator/Bake_And_Cook_Simulator_4.webp" alt="Construction du restaurant — Bake and Cook Simulator" loading="lazy">
+                    <div class="card-overlay"><div class="card-tag">Construction</div><div class="card-title">Construction du restaurant</div></div>
+                    <div class="card-zoom"><i class="fas fa-expand-alt"></i></div>
+                </div>
             </div>
         </section>
     </main>
@@ -529,6 +567,28 @@
             entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
         }, { threshold: 0.08 });
         document.querySelectorAll('.gallery-card').forEach(c => revealObs.observe(c));
+
+
+        const galleryTabs = document.querySelectorAll('.gallery-game-tab');
+        const galleryHero = document.getElementById('heroBg');
+        const galleryGames = {
+            void: { grid: document.getElementById('galleryVoid'), subtitle: 'Captures in-engine · Unreal Engine 5', image: '../images/The_Void_Protocol_In_Game/image_website_6.png' },
+            cook: { grid: document.getElementById('galleryCook'), subtitle: 'Captures in-engine · Unity 6', image: '/images/Bake_And_Cook_Simulator/Bake_And_Cook_Simulator_1.webp' }
+        };
+        let galleryTimer;
+        galleryHero.style.backgroundImage = `url("${galleryGames.void.image}")`;
+        galleryTabs.forEach(tab => tab.addEventListener('click', () => {
+            const selected = galleryGames[tab.dataset.game];
+            galleryTabs.forEach(t => t.setAttribute('aria-pressed', String(t === tab)));
+            Object.values(galleryGames).forEach(g => { g.grid.hidden = g !== selected; });
+            document.getElementById('gallerySubtitle').textContent = selected.subtitle;
+            clearTimeout(galleryTimer);
+            galleryHero.style.opacity = '0';
+            galleryTimer = setTimeout(() => {
+                galleryHero.style.backgroundImage = `url("${selected.image}")`;
+                galleryHero.style.opacity = '1';
+            }, 220);
+        }));
 
         const lightbox      = document.getElementById('lightbox');
         const lightboxImg   = document.getElementById('lightboxImg');
