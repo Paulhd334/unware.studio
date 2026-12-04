@@ -2,383 +2,610 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Bake and Cook Simulator — UNWARE STUDIO</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="format-detection" content="telephone=no">
+<title>Bake and Cook Simulator | UNWARE STUDIO</title>
 <meta name="description" content="Bake and Cook Simulator : un jeu indépendant de simulation et de gestion de restaurant. Construisez, cuisinez, gérez. Sortie prévue mi-janvier 2027 sur itch.io.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://unware.studio/bake-and-cook-simulator.html">
 
-<!-- Google Fonts : Inter pour le texte, Bebas pour les grands titres si besoin -->
+<!-- Open Graph -->
+<meta property="og:url" content="https://unware.studio/bake-and-cook-simulator.html">
+<meta property="og:title" content="Bake and Cook Simulator | UNWARE STUDIO">
+<meta property="og:description" content="Un jeu indépendant de simulation et de gestion de restaurant. Sortie prévue mi-janvier 2027 sur itch.io.">
+<meta property="og:image" content="https://unware.studio/images/Bake_And_Cook_Simulator/Bake_And_Cook_Simulator_1.webp">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UNWARE STUDIO">
+<meta name="twitter:card" content="summary_large_image">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-<style>
-    /* === RESET & BASE === */
-    :root {
-        --primary: #0a0a0a;
-        --bg-body: #f9f9f9; /* Gris très clair pour faire ressortir les cartes blanches */
-        --text-main: #1a1a1a;
-        --text-light: #666666;
-        --border: #e5e5e5;
-        --accent: #000000;
-        --font-main: 'Inter', sans-serif;
-        --font-title: 'Oswald', sans-serif; /* Style condensé proche de ton image */
-    }
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicons/favicon-16x16.png">
+<link rel="apple-touch-icon" href="/images/favicons/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-        background-color: var(--bg-body);
-        color: var(--text-main);
-        font-family: var(--font-main);
-        line-height: 1.6;
-        overflow-x: hidden;
-    }
-    
-    a { text-decoration: none; color: inherit; }
-    ul { list-style: none; }
-
-    /* === HEADER (Exactement comme ton image) === */
-    header {
-        background: #ffffff;
-        border-bottom: 1px solid var(--border);
-        position: sticky;
-        top: 0;
-        z-index: 1000;
-    }
-    .nav-container {
-        width: 90%;
-        max-width: 1400px;
-        margin: 0 auto;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        height: 90px;
-    }
-    .logo {
-        display: flex;
-        flex-direction: column;
-        line-height: 1.1;
-    }
-    .logo-main {
-        font-family: var(--font-title);
-        font-size: 24px;
-        font-weight: 600;
-        letter-spacing: 1px;
-        color: var(--primary);
-        text-transform: uppercase;
-    }
-    .logo-sub {
-        font-size: 12px;
-        color: var(--text-light);
-        letter-spacing: 2px;
-        text-transform: uppercase;
-    }
-
-    .nav-links {
-        display: flex;
-        gap: 40px;
-        align-items: center;
-    }
-    .nav-links a {
-        font-size: 13px;
-        font-weight: 500;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        color: var(--text-light);
-        transition: color 0.3s ease;
-        position: relative;
-        padding-bottom: 8px;
-    }
-    .nav-links a:hover, .nav-links a.active {
-        color: var(--primary);
-    }
-    .nav-links a.active::after {
-        content: '';
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        width: 100%;
-        height: 2px;
-        background: var(--primary);
-    }
-
-    .nav-actions {
-        display: flex;
-        gap: 12px;
-        align-items: center;
-    }
-    .btn {
-        padding: 10px 24px;
-        font-size: 12px;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        border-radius: 0; /* BOUTONS CARRÉS */
-        cursor: pointer;
-        transition: all 0.3s ease;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-    }
-    .btn-outline {
-        background: transparent;
-        color: var(--primary);
-        border: 1px solid var(--border);
-    }
-    .btn-outline:hover {
-        border-color: var(--primary);
-    }
-    .btn-solid {
-        background: var(--primary);
-        color: #ffffff;
-        border: 1px solid var(--primary);
-    }
-    .btn-solid:hover {
-        background: #333333;
-    }
-
-    /* === PAGE CONTENT === */
-    .page-wrapper {
-        width: 90%;
-        max-width: 1400px;
-        margin: 0 auto;
-        padding: 60px 0 100px;
-    }
-
-    .page-title {
-        font-family: var(--font-title);
-        font-size: 42px;
-        font-weight: 500;
-        margin-bottom: 30px;
-        padding-bottom: 20px;
-        border-bottom: 1px solid var(--border);
-        text-transform: uppercase;
-        letter-spacing: 1px;
-    }
-
-    /* === GRILLE DE CARTES (Style de ton image) === */
-    .cards-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-        gap: 30px;
-    }
-
-    .card {
-        background: #ffffff;
-        border: 1px solid var(--border);
-        display: flex;
-        flex-direction: column;
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-    .card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 15px 30px rgba(0,0,0,0.05);
-    }
-
-    .card-img {
-        width: 100%;
-        height: 220px;
-        object-fit: cover;
-        border-bottom: 1px solid var(--border);
-    }
-
-    .card-content {
-        padding: 30px;
-        display: flex;
-        flex-direction: column;
-        flex: 1;
-    }
-
-    .card-title {
-        font-family: var(--font-title);
-        font-size: 22px;
-        font-weight: 600;
-        margin-bottom: 8px;
-        color: var(--primary);
-        text-transform: uppercase;
-    }
-
-    .card-meta {
-        font-size: 13px;
-        color: var(--text-light);
-        margin-bottom: 20px;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-    }
-    .card-meta span::after {
-        content: '•';
-        margin-left: 8px;
-    }
-    .card-meta span:last-child::after {
-        content: none;
-    }
-
-    .card-tag {
-        display: inline-block;
-        background: #f0f0f0;
-        color: var(--text-light);
-        font-size: 11px;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        padding: 6px 12px;
-        margin-bottom: 20px;
-        align-self: flex-start;
-    }
-
-    .card-desc {
-        font-size: 14px;
-        color: var(--text-light);
-        line-height: 1.6;
-        margin-bottom: 30px;
-        flex: 1;
-    }
-
-    .card-footer {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-top: auto;
-    }
-
-    .card-price {
-        font-family: var(--font-title);
-        font-size: 18px;
-        font-weight: 600;
-        color: var(--primary);
-    }
-    
-    /* === HERO SECTION === */
-    .hero-section {
-        position: relative;
-        height: 70vh;
-        min-height: 500px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        color: #fff;
-        margin-bottom: 80px;
-        background: #000;
-    }
-    .hero-bg {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        opacity: 0.5;
-    }
-    .hero-content {
-        position: relative;
-        z-index: 1;
-        max-width: 800px;
-        padding: 0 20px;
-    }
-    .hero-subtitle {
-        font-size: 12px;
-        letter-spacing: 3px;
-        text-transform: uppercase;
-        margin-bottom: 20px;
-        font-weight: 600;
-    }
-    .hero-title {
-        font-family: var(--font-title);
-        font-size: clamp(48px, 8vw, 86px);
-        line-height: 1;
-        margin-bottom: 30px;
-        text-transform: uppercase;
-    }
-    .hero-desc {
-        font-size: 18px;
-        color: #ddd;
-        margin-bottom: 40px;
-        max-width: 600px;
-        margin-left: auto;
-        margin-right: auto;
-    }
-    .hero-content .btn-solid {
-        background: #fff;
-        color: #000;
-        border-color: #fff;
-        padding: 16px 40px;
-        font-size: 14px;
-    }
-    .hero-content .btn-solid:hover {
-        background: #e0e0e0;
-        color: #000;
-    }
-
-    /* === SECTION INFOS === */
-    .info-section {
-        margin-top: 80px;
-        border-top: 1px solid var(--border);
-        padding-top: 60px;
-    }
-    .info-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-        gap: 30px;
-    }
-    .info-item {
-        padding: 20px;
-        background: #fff;
-        border: 1px solid var(--border);
-    }
-    .info-label {
-        font-size: 12px;
-        color: var(--text-light);
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        margin-bottom: 8px;
-    }
-    .info-value {
-        font-family: var(--font-title);
-        font-size: 18px;
-        font-weight: 600;
-        color: var(--primary);
-    }
-
-    /* === RESPONSIVE === */
-    @media (max-width: 1024px) {
-        .nav-links { display: none; }
-    }
-    @media (max-width: 768px) {
-        .nav-container { flex-wrap: wrap; height: auto; padding: 15px 0; gap: 15px; justify-content: center; }
-        .nav-actions { width: 100%; justify-content: center; }
-        .page-title { font-size: 32px; }
-        .card-content { padding: 20px; }
-    }
-</style>
+<!-- Cookies / Analytics (à conserver selon ton site) -->
+<!-- <script src="/js/cookie-banner.js"></script> -->
 </head>
+
 <body>
 
-<!-- HEADER EXACT DE L'IMAGE -->
+<style>
+/* ==========================================================
+   1. VARIABLES (issues de The Void Protocol)
+   ========================================================== */
+:root {
+  --primary: #0a0a0a;
+  --secondary: #111;
+  --accent: #fff;
+  --signal: #8fe3d4;
+  --text: #e0e0e0;
+  --text-secondary: #888;
+  --card-bg: rgba(255, 255, 255, 0.03);
+  --border: rgba(255, 255, 255, 0.08);
+  --transition: all 0.3s ease;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ==========================================================
+   2. BASE
+   ========================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 90px;
+}
+
+body {
+  background: var(--primary);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.no-scroll {
+  overflow: hidden;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+section {
+  padding: clamp(80px, 11vw, 150px) 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+}
+
+/* ==========================================================
+   3. HEADER EXACT (The Void Protocol)
+   ========================================================== */
+header, .mobile-nav {
+    --primary: #0a0a0a;
+    --text: #e0e0e0;
+    --accent: #fff;
+    --border: rgba(255,255,255,.08);
+    --transition: all .3s ease;
+    line-height: 1.6;
+}
+header .container { width: 90%; max-width: 1200px; margin: 0 auto; }
+header { position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 0;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            transition: var(--transition); }
+
+.nav-container { display: flex;
+            justify-content: space-between;
+            align-items: center; }
+
+.logo { display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0; }
+
+.logo-icon { color: var(--accent);
+            font-size: 24px; }
+
+.logo-text { display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 300px;  
+    height: 100px;  
+    overflow: hidden; }
+
+.studio-logo { width: 100%;  
+    max-width: 150px;  
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.0003));
+    transition: transform 0.3s ease, filter 0.3s ease; }
+
+.nav-links { display: flex;
+            list-style: none;
+            gap: 40px; }
+
+.nav-links a { color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            transition: var(--transition); }
+
+.nav-links a:hover { color: var(--accent); }
+
+.nav-actions { display: flex;
+            gap: 15px;
+            align-items: center; }
+
+.mobile-menu { display: none;
+        font-size: 24px;
+        cursor: pointer;
+        color: var(--accent);
+        z-index: 1001;
+        transition: var(--transition);
+        padding: 8px;
+        border-radius: 4px;
+        background: rgba(255,255,255,0.05);
+        height: 42px;
+        width: 42px;
+        align-items: center;
+        justify-content: center;
+        border: none;
+        outline: none; }
+
+.mobile-menu:hover { background: rgba(255,255,255,0.1); transform: scale(1.05); }
+
+/* Menu Mobile */
+.mobile-nav { position: fixed; top: 0; right: -100%; width: 320px; height: 100vh;
+        background: var(--primary); z-index: 1000;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        border-left: 1px solid var(--border);
+        display: flex; flex-direction: column;
+        padding: 80px 25px 25px;
+        overflow-y: auto;
+        box-shadow: -5px 0 30px rgba(0,0,0,0.3);
+        box-sizing: border-box; }
+
+.mobile-nav.active { right: 0; transform: translateZ(0); }
+
+.overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+        background: rgba(0,0,0,0.7); z-index: 999;
+        opacity: 0; visibility: hidden;
+        transition: all 0.4s ease;
+        backdrop-filter: blur(5px);
+        pointer-events: none; }
+
+.overlay.active { opacity: 1; visibility: visible; pointer-events: all; }
+
+.mobile-close { position: absolute; top: 25px; right: 25px;
+        font-size: 22px; cursor: pointer; color: var(--text);
+        transition: var(--transition);
+        padding: 8px; border-radius: 4px;
+        background: rgba(255,255,255,0.05); z-index: 1001;
+        width: 40px; height: 40px;
+        display: flex; align-items: center; justify-content: center;
+        border: none; outline: none; }
+
+.mobile-close:hover { color: var(--accent); background: rgba(255,255,255,0.1); transform: rotate(90deg); }
+
+.mobile-nav-links { list-style: none; order: 1; margin-bottom: 20px; flex: 1; overflow-y: auto; }
+
+.mobile-nav-links li { margin-bottom: 8px; }
+
+.mobile-nav-links a { color: var(--text); text-decoration: none; font-size: 18px; font-weight: 500;
+        display: block; padding: 14px 16px; border-radius: 8px;
+        transition: all 0.3s ease; position: relative; overflow: hidden; }
+
+.mobile-nav-links a:before { content: ''; position: absolute; left: 0; top: 0; height: 100%; width: 4px;
+        background: var(--accent); transform: scaleY(0); transition: transform 0.3s ease; }
+
+.mobile-nav-links a:hover { color: var(--accent); background: rgba(255,255,255,0.05); padding-left: 20px; }
+
+.mobile-nav-links a:hover:before { transform: scaleY(1); }
+
+.mobile-nav-actions { display: flex; flex-direction: column; gap: 12px; order: 2;
+        margin-bottom: 150px; padding-top: 20px;
+        border-top: 1px solid var(--border);
+        position: relative; top: 0; }
+
+@media (max-width: 768px) {
+.nav-links, .nav-actions .btn-login, .nav-actions .btn-primary { display: none; }
+.mobile-menu { display: flex; }
+.studio-logo { display: none !important; visibility: hidden !important; position: absolute !important; width: 0 !important; height: 0 !important; opacity: 0 !important; pointer-events: none !important; }
+}
+
+@media (max-height: 600px) {
+.mobile-nav { padding: 70px 20px 20px; }
+.mobile-close { top: 20px; right: 20px; }
+.mobile-nav-links li { margin-bottom: 6px; }
+.mobile-nav-links a { padding: 12px 16px; font-size: 16px; }
+}
+
+/* ==========================================================
+   4. STYLE DE LA PAGE BAKE AND COOK (Cartes)
+   ========================================================== */
+.page-wrapper {
+    width: 90%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 140px 0 100px; /* Padding top pour compenser le header fixe */
+}
+
+.hero-section {
+    position: relative;
+    height: 60vh;
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin-bottom: 60px;
+    background: #000;
+    border: 1px solid var(--border);
+}
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.4;
+}
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+    padding: 0 20px;
+}
+.hero-subtitle {
+    font: 400 11px 'Space Mono', monospace;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    color: var(--signal);
+}
+.hero-title {
+    font: 400 clamp(48px, 8vw, 86px) / 1 'Bebas Neue', sans-serif;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    color: #fff;
+    letter-spacing: 0.01em;
+}
+.hero-desc {
+    font-size: 18px;
+    color: #ccc;
+    margin-bottom: 30px;
+}
+
+/* Titre de section */
+.page-title {
+    font: 400 36px 'Bebas Neue', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+    color: #fff;
+}
+
+/* Grille de cartes */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+    margin-bottom: 80px;
+}
+
+.card {
+    background: var(--secondary);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+.card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255,255,255,0.2);
+}
+
+.card-img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-bottom: 1px solid var(--border);
+}
+
+.card-content {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.card-title {
+    font: 400 24px 'Bebas Neue', sans-serif;
+    margin-bottom: 8px;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.card-meta {
+    font: 400 11px 'Space Mono', monospace;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+}
+
+.card-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.05);
+    color: #fff;
+    font: 400 10px 'Space Mono', monospace;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    margin-bottom: 16px;
+    align-self: flex-start;
+    border: 1px solid var(--border);
+}
+.card-tag.wip {
+    color: var(--text-secondary);
+    background: transparent;
+    border-color: rgba(255,255,255,0.1);
+}
+
+.card-desc {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 24px;
+    flex: 1;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+
+.card-price {
+    font: 400 16px 'Bebas Neue', sans-serif;
+    color: #fff;
+    letter-spacing: 1px;
+}
+
+/* Section Infos */
+.info-section {
+    margin-bottom: 80px;
+}
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+.info-item {
+    padding: 20px;
+    background: var(--secondary);
+    border: 1px solid var(--border);
+}
+.info-label {
+    font: 400 11px 'Space Mono', monospace;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+.info-value {
+    font: 400 20px 'Bebas Neue', sans-serif;
+    color: #fff;
+    letter-spacing: 0.5px;
+}
+
+/* Boutons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 12px 24px;
+  font: 500 14px / 1.2 'Inter', sans-serif;
+  color: var(--text);
+  text-decoration: none;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 6px; /* Comme sur The Void */
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.btn:not(.btn-w):hover { background: rgba(255, 255, 255, 0.05); transform: translateY(-2px); }
+.btn-w { color: var(--primary); background: var(--accent); border-color: var(--accent); }
+.btn-w:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); }
+
+/* ==========================================================
+   5. FOOTER EXACT (The Void Protocol)
+   ========================================================== */
+footer {
+  padding: 80px 0 40px;
+  background: var(--secondary);
+  border-top: 1px solid var(--border);
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 40px;
+  margin-bottom: 60px;
+}
+
+.footer-brand { max-width: 300px; }
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.footer-logo-text {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--accent);
+}
+
+.footer-desc {
+  margin-bottom: 24px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.social-links { display: flex; gap: 12px; }
+
+.social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  color: var(--text);
+  text-decoration: none;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  transition: var(--transition);
+}
+
+.social-link:hover { color: var(--primary); background: var(--accent); }
+
+.footer-column h3 {
+  margin-bottom: 20px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.footer-links { list-style: none; }
+.footer-links li { margin-bottom: 12px; }
+.footer-links a {
+  font-size: 14px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: var(--transition);
+}
+.footer-links a:hover { color: var(--accent); }
+
+.copyright {
+  padding-top: 40px;
+  font-size: 14px;
+  text-align: center;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border);
+}
+
+.studio-credit { font-weight: 600; color: var(--accent); }
+
+.scroll-to-top {
+  position: fixed;
+  right: 30px;
+  bottom: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 50px;
+  height: 50px;
+  color: var(--primary);
+  background: var(--accent);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  z-index: 100;
+  transition: var(--transition);
+}
+.scroll-to-top.active { opacity: 1; visibility: visible; }
+
+@media (max-width: 768px) {
+    .footer-content { grid-template-columns: 1fr; gap: 30px; }
+    .page-wrapper { padding-top: 110px; }
+    .hero-title { font-size: 42px; }
+    .page-title { font-size: 28px; }
+}
+</style>
+
+<!-- ═══ HEADER EXACT ═══ -->
 <header>
-    <div class="nav-container">
-        <a href="/" class="logo">
-            <span class="logo-main">UNWARE</span>
-            <span class="logo-sub">STUDIO</span>
-        </a>
-        
+    <div class="container nav-container">
+        <div class="logo">
+            <div class="logo-icon"><i class="fas fa-temple"></i></div>
+            <div class="logo-text">
+                <img src="/images/unware-studio-logo.png" alt="Logo UNWARE STUDIO" class="studio-logo">
+            </div>
+        </div>
         <ul class="nav-links">
-            <li><a href="/">ACCUEIL</a></li>
-            <li><a href="/bake-and-cook-simulator.html" class="active">BAKE & COOK</a></li>
-            <li><a href="/nexa/the_void_protocol.html">THE VOID PROTOCOL</a></li>
-            <li><a href="#">ARTICLES</a></li>
-            <li><a href="/Support/contact.html">CONTACT</a></li>
-            <li><a href="#">JEUX ▾</a></li>
+            <li><a href="/#accueil" data-track-name="nav_accueil">Accueil</a></li>
+            <li><a href="/nexa/galerie.html" data-track-name="nav_galeries">Galeries</a></li>
+            <li><a href="/nexa/the_void_protocol.html" data-track-name="nav_void_protocol">The void protocol</a></li>
+            <li><a href="/bake-and-cook-simulator.html" aria-current="page" data-track-name="nav_bake_and_cook">Bake and Cook Simulator</a></li>
         </ul>
-        
         <div class="nav-actions">
-            <a href="#" class="btn btn-outline">CONNEXION</a>
-            <a href="#" class="btn btn-solid">INSCRIPTION</a>
+            <div class="mobile-menu" id="mobileMenu" aria-label="Ouvrir le menu" role="button" tabindex="0">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+                </svg>
+            </div>
         </div>
     </div>
 </header>
 
-<!-- CONTENU -->
+<!-- ═══ MENU MOBILE EXACT ═══ -->
+<div class="overlay" id="overlay"></div>
+<nav class="mobile-nav" id="mobileNav" aria-label="Menu mobile">
+    <div class="mobile-close" id="mobileClose" aria-label="Fermer le menu" role="button" tabindex="0">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+        </svg>
+    </div>
+    <ul class="mobile-nav-links">
+        <li><a href="/#accueil" class="mobile-nav-link" data-track-name="mobile_nav_accueil">Accueil</a></li>
+        <li><a href="/nexa/galerie.html" class="mobile-nav-link" data-track-name="mobile_nav_galeries">Galeries</a></li>
+        <li><a href="/nexa/the_void_protocol.html" class="mobile-nav-link" data-track-name="mobile_nav_void_protocol">The void protocol</a></li>
+        <li><a href="/bake-and-cook-simulator.html" aria-current="page" class="mobile-nav-link" data-track-name="mobile_nav_bake_and_cook">Bake and Cook Simulator</a></li>
+    </ul>
+    <div class="mobile-nav-actions"></div>
+</nav>
+
+<!-- ═══ CONTENU (Design Pro Bake and Cook) ═══ -->
 <div class="page-wrapper">
 
     <!-- HERO -->
@@ -388,30 +615,24 @@
             <div class="hero-subtitle">CONSTRUISEZ • CUISINEZ • GÉREZ</div>
             <h1 class="hero-title">Bake and Cook<br>Simulator</h1>
             <p class="hero-desc">Le jeu indépendant de simulation et de gestion de restaurant où chaque détail compte. Façonnez votre propre aventure gastronomique.</p>
-            <a href="https://unware-studio.itch.io/bake-and-cook-simulator" class="btn btn-solid" target="_blank">DÉCOUVRIR SUR ITCH.IO</a>
+            <a href="https://unware-studio.itch.io/bake-and-cook-simulator" class="btn btn-w" target="_blank"><i class="fas fa-download"></i> DÉCOUVRIR SUR ITCH.IO</a>
         </div>
     </section>
 
-    <!-- TITRE DE PAGE (Comme "Escalade" sur ton image) -->
+    <!-- MÉCANIQUES DU JEU -->
     <h2 class="page-title">MÉCANIQUES DU JEU</h2>
 
-    <!-- GRILLE DE CARTES -->
     <div class="cards-grid">
-
         <!-- CARTE 1 -->
         <article class="card">
             <img src="/images/Bake_And_Cook_Simulator/Bake_And_Cook_Simulator_4.webp" alt="Construction du restaurant" class="card-img">
             <div class="card-content">
                 <h3 class="card-title">Construction du restaurant</h3>
-                <div class="card-meta">
-                    <span>Bâtiment</span>
-                    <span>Design</span>
-                    <span>Planification</span>
-                </div>
+                <div class="card-meta">Bâtiment • Design • Planification</div>
                 <span class="card-tag">DANS LE JEU</span>
                 <p class="card-desc">Montez les murs, posez les sols et délimitez les espaces de salle, de cuisine et de réserve. Dessinez votre établissement sur mesure.</p>
                 <div class="card-footer">
-                    <span class="card-price">Disponible</span>
+                    <span class="card-price">DISPONIBLE</span>
                 </div>
             </div>
         </article>
@@ -421,91 +642,73 @@
             <img src="/images/Bake_And_Cook_Simulator/Bake_And_Cook_Simulator_2.webp" alt="Cuisine équipée" class="card-img">
             <div class="card-content">
                 <h3 class="card-title">Cuisine professionnelle</h3>
-                <div class="card-meta">
-                    <span>Équipement</span>
-                    <span>Production</span>
-                    <span>Stocks</span>
-                </div>
+                <div class="card-meta">Équipement • Production • Stocks</div>
                 <span class="card-tag">DANS LE JEU</span>
                 <p class="card-desc">Installez les fours et les réfrigérateurs, gérez vos ingrédients, organisez vos postes de préparation et optimisez votre production culinaire.</p>
                 <div class="card-footer">
-                    <span class="card-price">Disponible</span>
+                    <span class="card-price">DISPONIBLE</span>
                 </div>
             </div>
         </article>
 
         <!-- CARTE 3 -->
         <article class="card">
-            <img src="/images/Bake_And_Cook_Simulator/Bake_And_Cook_Simulator_3.webp" alt="Agrandissement" class="card-img">
+            <img src="/images/Bake_And_Cook_Simulator/Bake_And_Cook_Simulator_3.webp" alt="Logistique" class="card-img">
             <div class="card-content">
                 <h3 class="card-title">Logistique & Réserves</h3>
-                <div class="card-meta">
-                    <span>Livraisons</span>
-                    <span>Réapprovisionnement</span>
-                </div>
+                <div class="card-meta">Livraisons • Réapprovisionnement</div>
                 <span class="card-tag">DANS LE JEU</span>
                 <p class="card-desc">Gérez les livraisons de marchandises et le réapprovisionnement de vos réserves pour ne jamais manquer d'ingrédients lors du service.</p>
                 <div class="card-footer">
-                    <span class="card-price">Disponible</span>
+                    <span class="card-price">DISPONIBLE</span>
                 </div>
             </div>
         </article>
 
-        <!-- CARTE 4 (Exemple d'une feature WIP) -->
+        <!-- CARTE 4 (WIP) -->
         <article class="card">
-            <img src="/images/Bake_And_Cook_Simulator/Bake_And_Cook_Simulator_1.webp" alt="Équipe" class="card-img" style="filter: grayscale(1);">
+            <img src="/images/Bake_And_Cook_Simulator/Bake_And_Cook_Simulator_1.webp" alt="Équipe" class="card-img" style="filter: grayscale(1); opacity: 0.6;">
             <div class="card-content">
                 <h3 class="card-title">Équipe autonome</h3>
-                <div class="card-meta">
-                    <span>Gestion</span>
-                    <span>Employés</span>
-                </div>
-                <span class="card-tag" style="background:#eee; color:#999;">EN DÉVELOPPEMENT</span>
+                <div class="card-meta">Gestion • Employés</div>
+                <span class="card-tag wip">EN DÉVELOPPEMENT</span>
                 <p class="card-desc">Cuisinier, stockiste, plongeur et serveur : confiez-leur les tâches pour que votre restaurant tourne sans vous.</p>
                 <div class="card-footer">
-                    <span class="card-price" style="color:#999;">À venir</span>
+                    <span class="card-price" style="color:var(--text-secondary)">À VENIR</span>
                 </div>
             </div>
         </article>
 
-        <!-- CARTE 5 (Exemple d'une feature WIP) -->
+        <!-- CARTE 5 (WIP) -->
         <article class="card">
-            <img src="/images/Bake_And_Cook_Simulator/Bake_And_Cook_Simulator_2.webp" alt="Hygiène" class="card-img" style="filter: grayscale(1);">
+            <img src="/images/Bake_And_Cook_Simulator/Bake_And_Cook_Simulator_2.webp" alt="Hygiène" class="card-img" style="filter: grayscale(1); opacity: 0.6;">
             <div class="card-content">
                 <h3 class="card-title">Hygiène dynamique</h3>
-                <div class="card-meta">
-                    <span>Entretien</span>
-                    <span>Propreté</span>
-                </div>
-                <span class="card-tag" style="background:#eee; color:#999;">EN DÉVELOPPEMENT</span>
+                <div class="card-meta">Entretien • Propreté</div>
+                <span class="card-tag wip">EN DÉVELOPPEMENT</span>
                 <p class="card-desc">Poussière, flaques d'eau, lavage des mains et nettoyage automatique : la propreté se gagne et se perd au fil du temps.</p>
                 <div class="card-footer">
-                    <span class="card-price" style="color:#999;">À venir</span>
+                    <span class="card-price" style="color:var(--text-secondary)">À VENIR</span>
                 </div>
             </div>
         </article>
 
-        <!-- CARTE 6 (Exemple d'une feature WIP) -->
+        <!-- CARTE 6 (WIP) -->
         <article class="card">
-            <img src="/images/Bake_And_Cook_Simulator/Bake_And_Cook_Simulator_3.webp" alt="Service" class="card-img" style="filter: grayscale(1);">
+            <img src="/images/Bake_And_Cook_Simulator/Bake_And_Cook_Simulator_3.webp" alt="Service" class="card-img" style="filter: grayscale(1); opacity: 0.6;">
             <div class="card-content">
                 <h3 class="card-title">Gestion du service</h3>
-                <div class="card-meta">
-                    <span>Clients</span>
-                    <span>Menu</span>
-                    <span>Prix</span>
-                </div>
-                <span class="card-tag" style="background:#eee; color:#999;">EN DÉVELOPPEMENT</span>
+                <div class="card-meta">Clients • Menu • Prix</div>
+                <span class="card-tag wip">EN DÉVELOPPEMENT</span>
                 <p class="card-desc">Commandes, menus, prix, clients et satisfaction : réglez votre offre et suivez votre salle pour maximiser vos revenus.</p>
                 <div class="card-footer">
-                    <span class="card-price" style="color:#999;">À venir</span>
+                    <span class="card-price" style="color:var(--text-secondary)">À VENIR</span>
                 </div>
             </div>
         </article>
-
     </div>
 
-    <!-- SECTION INFOS -->
+    <!-- INFORMATIONS -->
     <section class="info-section">
         <h2 class="page-title">INFORMATIONS SUR LE JEU</h2>
         <div class="info-grid">
@@ -545,6 +748,119 @@
     </section>
 
 </div>
+
+<!-- ═══ FOOTER EXACT ═══ -->
+<footer>
+  <div class="container">
+    <div class="footer-content">
+
+      <div class="footer-brand">
+        <div class="footer-logo"><span class="footer-logo-text">Bake and Cook Simulator</span></div>
+        <p class="footer-desc">Un jeu PC développé par UNWARE STUDIO.</p>
+        <div class="social-links">
+          <a href="https://www.twitch.tv/unware_studio" class="social-link" aria-label="Twitch" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.571 4.714h1.715v5.143H11.57V4.714zm4.715 0H18v5.143h-1.714V4.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0H6zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714v9.429z"/></svg></a>
+          <a href="https://discord.gg/PE7MS4Sazk" class="social-link" aria-label="Discord" target="_blank" rel="noopener noreferrer"><svg width="21" height="21" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.27 5.33C17.94 4.71 16.5 4.26 15 4a.09.09 0 0 0-.07.03c-.18.33-.39.76-.53 1.09a16.09 16.09 0 0 0-4.8 0c-.14-.34-.35-.76-.54-1.09c-.01-.02-.04-.03-.07-.03c-1.5.26-2.93.71-4.27 1.33c-.01 0-.02.01-.03.02c-2.72 4.07-3.47 8.03-3.1 11.95c0 .02.01.04.03.05c1.8 1.32 3.53 2.12 5.24 2.65c.03.01.06 0 .07-.02c.4-.55.76-1.13 1.07-1.74c.02-.04 0-.08-.04-.09c-.57-.22-1.11-.48-1.64-.78c-.04-.02-.04-.08-.01-.11c.11-.08.22-.17.33-.25c.02-.02.05-.02.07-.01c3.44 1.57 7.15 1.57 10.55 0c.02-.01.05-.01.07.01c.11.09.22.18.33.25c.04.03.04.09-.01.11c-.52.31-1.07.56-1.64.78c-.04.01-.05.06-.04.09c.32.61.68 1.19 1.07 1.74c.03.01.06.02.09.01c1.72-.53 3.45-1.33 5.25-2.65c.02-.01.03-.03.03-.05c.44-4.53-.73-8.46-3.1-11.95c-.01-.01-.02-.02-.04-.02zM8.52 14.91c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12c0 1.17-.84 2.12-1.89 2.12zm6.97 0c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12c0 1.17-.83 2.12-1.89 2.12z"/></svg></a>
+          <a href="https://www.youtube.com/@unware.studio" class="social-link" aria-label="YouTube" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+          <a href="https://www.instagram.com/unware.studio?igsh=bXcyaWVlMG96cXhl" class="social-link" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0 5.838a4.162 4.162 0 1 0 0 8.324 4.162 4.162 0 0 0 0-8.324zm0 6.862a2.7 2.7 0 1 1 0-5.4 2.7 2.7 0 0 1 0 5.4zm5.338-7.04a.97.97 0 1 1-1.94 0 .97.97 0 0 1 1.94 0z"/></svg></a>
+        </div>
+      </div>
+
+      <div class="footer-column">
+        <h3>Navigation</h3>
+        <ul class="footer-links">
+          <li><a href="/#accueil">Accueil</a></li>
+          <li><a href="/nexa/galerie.html">Galeries</a></li>
+          <li><a href="/nexa/the_void_protocol.html">The Void Protocol</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3>Support</h3>
+        <ul class="footer-links">
+          <li><a href="/Support/centre-aide.html">Centre d'aide</a></li>
+          <li><a href="/Support/FAQ.html">FAQ</a></li>
+          <li><a href="/Support/contact.html">Contact</a></li>
+          <li><a href="/Support/statut.html">Statut des services</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3>Légal</h3>
+        <ul class="footer-links">
+          <li><a href="/legals/conditions-utilisation.html">Conditions d'utilisation</a></li>
+          <li><a href="/legals/politique-confidentialite.html">Politique de confidentialité</a></li>
+          <li><a href="/legals/mentions-legales.html">Mentions légales</a></li>
+          <li><a href="/legals/politique-cookies.html">Politique de cookies</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="copyright">
+      <p>&copy; 2026 <span class="studio-credit">UNWARE STUDIO</span>. Tous droits réservés.</p>
+    </div>
+  </div>
+</footer>
+
+<button class="scroll-to-top" id="scrollToTop" aria-label="Retour en haut"><i class="fas fa-arrow-up"></i></button>
+
+<script>
+/* ---------- Menu mobile (copie exacte) ---------- */
+document.addEventListener('DOMContentLoaded', function () {
+  var menuBtn = document.getElementById('mobileMenu');
+  var nav = document.getElementById('mobileNav');
+  var overlay = document.getElementById('overlay');
+  var closeBtn = document.getElementById('mobileClose');
+  var body = document.body;
+
+  function openMenu() {
+    nav.classList.add('active');
+    overlay.classList.add('active');
+    body.classList.add('no-scroll');
+    menuBtn.setAttribute('aria-expanded', 'true');
+  }
+  function closeMenu() {
+    nav.classList.remove('active');
+    overlay.classList.remove('active');
+    body.classList.remove('no-scroll');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  }
+  function toggleMenu() {
+    nav.classList.contains('active') ? closeMenu() : openMenu();
+  }
+  function onKey(callback) {
+    return function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        callback();
+      }
+    };
+  }
+
+  menuBtn.addEventListener('click', toggleMenu);
+  menuBtn.addEventListener('keydown', onKey(toggleMenu));
+  overlay.addEventListener('click', closeMenu);
+  closeBtn.addEventListener('click', closeMenu);
+  closeBtn.addEventListener('keydown', onKey(closeMenu));
+
+  document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+    link.addEventListener('click', closeMenu);
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && nav.classList.contains('active')) closeMenu();
+  });
+});
+
+/* ---------- Retour en haut ---------- */
+var scrollTopBtn = document.getElementById('scrollToTop');
+window.addEventListener('scroll', function () {
+  scrollTopBtn.classList.toggle('active', window.scrollY > 600);
+}, { passive: true });
+scrollTopBtn.addEventListener('click', function () {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+</script>
 
 </body>
 </html>
