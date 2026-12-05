@@ -27,7 +27,7 @@ Création de jeux vidéo indépendants et d'expériences immersives.
 
 ---
 
-## Nos jeux
+## Mes jeux
 
 <table>
 <tr>
