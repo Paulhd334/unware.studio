@@ -6,6 +6,8 @@
 
 Création de jeux vidéo indépendants et d'expériences immersives.
 
+[![Security Headers](https://img.shields.io/badge/Security_Headers-A%2B-22C55E?style=for-the-badge&logo=letsencrypt&logoColor=white)](https://securityheaders.com/?q=https%3A%2F%2Funware.studio%2F&followRedirects=on)
+
 [![Website](https://img.shields.io/badge/unware.studio-111111?style=for-the-badge&logo=googlechrome&logoColor=white)](https://unware.studio/)
 [![Discord](https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/PE7MS4Sazk)
 [![YouTube](https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@unware.studio)
