@@ -481,13 +481,8 @@
             .social-row { grid-template-columns: 1fr; }
             .social-card { flex-direction: row; justify-content: center; }
         }
-        @media (max-width: 768px) {
-            .footer-content { grid-template-columns: 1fr 1fr !important; gap: 28px !important; }
-            .footer-brand { grid-column: 1 / -1; }
-        }
-        @media (max-width: 480px) {
-            .footer-content { grid-template-columns: 1fr !important; }
-        }
+
+
         @media (hover: none) {
             .video-card:hover img { transform: none; filter: brightness(0.85); }
             .social-card:hover, .lspdfr-callout:hover, .btn:hover { transform: none; }
@@ -500,11 +495,11 @@
         /* ===== APPAREILS PLIANTS, PETITS ÉCRANS, PAYSAGE, DOUBLE ÉCRAN ===== */
 
         /* Encoches / coins arrondis (iPhone, Android, pliants en paysage) */
-        header .nav-container, .product-section, footer .container {
+        .product-section {
             padding-left: max(clamp(16px, 4vw, 5%), env(safe-area-inset-left));
             padding-right: max(clamp(16px, 4vw, 5%), env(safe-area-inset-right));
         }
-        footer { padding-bottom: env(safe-area-inset-bottom); }
+
         body { overflow-x: clip; }
         .split-columns > * { min-width: 0; }
 
@@ -572,28 +567,353 @@
             .column-card > p, .feature-list li { hyphens: auto; }
         }
     </style>
+<style id="shared-header-footer-alignment">
+header, .mobile-nav {
+    --primary: #0a0a0a;
+    --text: #e0e0e0;
+    --accent: #fff;
+    --border: rgba(255,255,255,.08);
+    --transition: all .3s ease;
+    line-height: 1.6;
+}
+header .container { width: 90%; max-width: 1200px; margin: 0 auto; }
+header { position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 0;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            transition: var(--transition); }
+
+.nav-container { display: flex;
+            justify-content: space-between;
+            align-items: center; }
+
+.logo { display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0; }
+
+.logo-icon { color: var(--accent);
+            font-size: 24px; }
+
+.logo-text { display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 300px;  
+    max-width: 200px;
+    height: 100px;  
+    overflow: hidden; }
+
+.studio-logo { width: 100%;  
+    max-width: 150px;  
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.0003));
+    transition: transform 0.3s ease, filter 0.3s ease; }
+
+.nav-links { display: flex;
+            list-style: none;
+            gap: 40px; }
+
+.nav-links a { color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            transition: var(--transition); }
+
+.nav-links a:hover { color: var(--accent); }
+
+.nav-actions { display: flex;
+            gap: 15px;
+            align-items: center; }
+
+.mobile-menu { display: none;
+        font-size: 24px;
+        cursor: pointer;
+        color: var(--accent);
+        z-index: 1001;
+        transition: var(--transition);
+        padding: 8px;
+        border-radius: 4px;
+        background: rgba(255,255,255,0.05);
+        height: 42px;
+        width: 42px;
+        align-items: center;
+        justify-content: center;
+        border: none;
+        outline: none; }
+
+.mobile-menu:hover { background: rgba(255,255,255,0.1); transform: scale(1.05); }
+
+/* Menu Mobile */
+.mobile-nav { position: fixed; top: 0; right: -100%; width: 320px; height: 100vh;
+        background: var(--primary); z-index: 1000;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        border-left: 1px solid var(--border);
+        display: flex; flex-direction: column;
+        padding: 80px 25px 25px;
+        overflow-y: auto;
+        box-shadow: -5px 0 30px rgba(0,0,0,0.3);
+        box-sizing: border-box; }
+
+.mobile-nav.active { right: 0; transform: translateZ(0); }
+
+.overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+        background: rgba(0,0,0,0.7); z-index: 999;
+        opacity: 0; visibility: hidden;
+        transition: all 0.4s ease;
+        backdrop-filter: blur(5px);
+        pointer-events: none; }
+
+.overlay.active { opacity: 1; visibility: visible; pointer-events: all; }
+
+.mobile-close { position: absolute; top: 25px; right: 25px;
+        font-size: 22px; cursor: pointer; color: var(--text);
+        transition: var(--transition);
+        padding: 8px; border-radius: 4px;
+        background: rgba(255,255,255,0.05); z-index: 1001;
+        width: 40px; height: 40px;
+        display: flex; align-items: center; justify-content: center;
+        border: none; outline: none; }
+
+.mobile-close:hover { color: var(--accent); background: rgba(255,255,255,0.1); transform: rotate(90deg); }
+
+.mobile-nav-links { list-style: none; order: 1; margin-bottom: 20px; flex: 1; overflow-y: auto; }
+
+.mobile-nav-links li { margin-bottom: 8px; }
+
+.mobile-nav-links a { color: var(--text); text-decoration: none; font-size: 18px; font-weight: 500;
+        display: block; padding: 14px 16px; border-radius: 8px;
+        transition: all 0.3s ease; position: relative; overflow: hidden; }
+
+.mobile-nav-links a:before { content: ''; position: absolute; left: 0; top: 0; height: 100%; width: 4px;
+        background: var(--accent); transform: scaleY(0); transition: transform 0.3s ease; }
+
+.mobile-nav-links a:hover { color: var(--accent); background: rgba(255,255,255,0.05); padding-left: 20px; }
+
+.mobile-nav-links a:hover:before { transform: scaleY(1); }
+
+.mobile-nav-actions { display: flex; flex-direction: column; gap: 12px; order: 2;
+        margin-bottom: 150px; padding-top: 20px;
+        border-top: 1px solid var(--border);
+        position: relative; top: 0; }
+
+@media (max-width: 768px) {
+.nav-links, .nav-actions .btn-login, .nav-actions .btn-primary { display: none; }
+.mobile-menu { display: flex; }
+.studio-logo { display: none !important; visibility: hidden !important; position: absolute !important; width: 0 !important; height: 0 !important; opacity: 0 !important; pointer-events: none !important; }
+}
+
+@media (max-height: 600px) {
+.mobile-nav { padding: 70px 20px 20px; }
+.mobile-close { top: 20px; right: 20px; }
+.mobile-nav-links li { margin-bottom: 6px; }
+.mobile-nav-links a { padding: 12px 16px; font-size: 16px; }
+}
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+
+.card-price {
+    font: 400 16px 'Bebas Neue', sans-serif;
+    color: #fff;
+    letter-spacing: 1px;
+}
+
+/* Boutons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 12px 24px;
+  font: 500 14px / 1.2 'Inter', sans-serif;
+  color: var(--text);
+  text-decoration: none;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 6px; /* Comme sur The Void */
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.btn:not(.btn-w):hover { background: rgba(255, 255, 255, 0.05); transform: translateY(-2px); }
+.btn-w { color: var(--primary); background: var(--accent); border-color: var(--accent); }
+.btn-w:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); }
+
+/* ==========================================================
+   5. FOOTER EXACT (The Void Protocol)
+   ========================================================== */
+footer {
+  padding: 80px 0 40px;
+  background: var(--secondary);
+  border-top: 1px solid var(--border);
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 40px;
+  margin-bottom: 60px;
+}
+
+.footer-brand { max-width: 300px; }
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.footer-logo-text {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--accent);
+}
+
+.footer-desc {
+  margin-bottom: 24px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.social-links { display: flex; gap: 12px; }
+
+.social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  color: var(--text);
+  text-decoration: none;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  transition: var(--transition);
+}
+
+.social-link:hover { color: var(--primary); background: var(--accent); }
+
+.footer-column h3 {
+  margin-bottom: 20px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.footer-links { list-style: none; }
+.footer-links li { margin-bottom: 12px; }
+.footer-links a {
+  font-size: 14px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: var(--transition);
+}
+.footer-links a:hover { color: var(--accent); }
+
+.copyright {
+  padding-top: 40px;
+  font-size: 14px;
+  text-align: center;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border);
+}
+
+.studio-credit { font-weight: 600; color: var(--accent); }
+
+.scroll-to-top {
+  position: fixed;
+  right: 30px;
+  bottom: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 50px;
+  height: 50px;
+  color: var(--primary);
+  background: var(--accent);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  z-index: 100;
+  transition: var(--transition);
+}
+.scroll-to-top.active { opacity: 1; visibility: visible; }
+
+@media (max-width: 768px) {
+
+
+
+}
+@media (max-width: 560px) {
+    .footer-content { grid-template-columns: 1fr; }
+    .scroll-to-top {
+        width: 44px;
+        height: 44px;
+        right: 20px;
+        bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    }
+}
+
+
+header, footer { font-family: 'Inter', sans-serif; line-height: 1.6; box-sizing: border-box; }
+header *, footer * { box-sizing: border-box; }
+header { left: 0; right: 0; margin: 0; }
+header .container, footer .container { width: 90%; max-width: 1200px; margin: 0 auto; padding: 0; }
+header .nav-links, footer .footer-links { padding: 0; margin: 0; }
+header .nav-actions { height: auto; }
+header .logo { margin: 0; }
+footer { margin: 0; width: 100%; padding: 80px 0 40px; --secondary: #111; --border: rgba(255,255,255,.08); --text-secondary: #888; --accent: #fff; --card-bg: rgba(255,255,255,.03); }
+footer .footer-content { padding: 0; }
+footer .footer-brand { grid-column: auto; }
+footer .footer-links a, footer .footer-desc { font-size: 14px; }
+footer .footer-desc { font-size: 13px; }
+main { padding-top: 140px; }
+
+</style>
 </head>
 <body>
 
     <header>
-        <div class="container nav-container">
-            <div class="logo">
-                <div class="logo-icon"><i class="fas fa-temple"></i></div>
-                <div class="logo-text">
-                    <img src="../images/unware-studio-logo.png" alt="Logo UNWARE STUDIO" class="studio-logo">
-                </div>
-            </div>
-            <ul class="nav-links">
-                <li><a href="../index.html#accueil" data-track-name="nav_accueil">Accueil</a></li>
-                <li><a href="../nexa/galerie.html" data-track-name="nav_galeries">Galeries</a></li>
-                <li><a href="../nexa/the_void_protocol.html" data-track-name="nav_void_protocol">The void protocol</a></li>
-            
-            <li><a href="/bake-and-cook-simulator.html" data-track-name="nav_bake_and_cook">Bake and Cook Simulator</a></li></ul>
-            <div class="nav-actions">
-                <div class="mobile-menu" id="mobileMenu"><i class="fas fa-bars"></i></div>
+    <div class="container nav-container">
+        <div class="logo">
+            <div class="logo-icon"><i class="fas fa-temple"></i></div>
+            <div class="logo-text">
+                <img src="/images/unware-studio-logo.png" alt="Logo UNWARE STUDIO" class="studio-logo">
             </div>
         </div>
-    </header>
+        <ul class="nav-links">
+            <li><a href="/#accueil" data-track-name="nav_accueil">Accueil</a></li>
+            <li><a href="/nexa/galerie.html" data-track-name="nav_galeries">Galeries</a></li>
+            <li><a href="/nexa/the_void_protocol.html" data-track-name="nav_void_protocol">The void protocol</a></li>
+            <li><a href="/bake-and-cook-simulator.html" data-track-name="nav_bake_and_cook">Bake and Cook Simulator</a></li>
+        </ul>
+        <div class="nav-actions">
+            <div class="mobile-menu" id="mobileMenu" aria-label="Ouvrir le menu" role="button" tabindex="0">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+                </svg>
+            </div>
+        </div>
+    </div>
+</header>
 
     <div class="overlay" id="overlay"></div>
     <nav class="mobile-nav" id="mobileNav">
@@ -690,7 +1010,7 @@
                         <div class="project-stat"><strong>13</strong><span>Styles publiés</span></div>
                         <div class="project-stat"><strong>6 184</strong><span>Installations cumulées</span></div>
                     </div>
-                    <p class="stats-note">Deux styles notés 5/5. Chiffres relevés le 7 décembre 2026.</p>
+                    <p class="stats-note">Chiffres relevés le 7 décembre 2026.</p>
                     <ul class="feature-list">
                         <li><i class="fas fa-check"></i> S'installe en un clic avec une extension comme Stylus</li>
                         <li><i class="fas fa-check"></i> Se désactive ou se supprime à tout moment</li>
@@ -703,47 +1023,11 @@
                     </div>
                 </div>
                 <div class="us-list">
-                    <a href="https://userstyles.world/style/31464/youtube-hide-boost-button" class="us-row" style="--us-color:#ff3b3b" target="_blank" rel="noopener noreferrer" data-track-name="userstyle_youtube_hide_boost">
-                        <div class="us-row-icon"><i class="fab fa-youtube"></i></div>
-                        <div class="us-row-body">
-                            <div class="us-row-title">YouTube – Hide Boost Button</div>
-                            <div class="us-row-meta">18 installations</div>
-                        </div>
-                        <i class="fas fa-arrow-right us-row-arrow"></i>
-                    </a>
-
-                    <a href="https://userstyles.world/style/30854/discord-old-settings-screen" class="us-row" style="--us-color:#5865F2" target="_blank" rel="noopener noreferrer" data-track-name="userstyle_discord_settings">
-                        <div class="us-row-icon"><i class="fab fa-discord"></i></div>
-                        <div class="us-row-body">
-                            <div class="us-row-title">Discord – Old Settings Screen</div>
-                            <div class="us-row-meta">18 installations</div>
-                        </div>
-                        <i class="fas fa-arrow-right us-row-arrow"></i>
-                    </a>
-
-                    <a href="https://userstyles.world/style/30831/youtube-hide-description-extras" class="us-row" style="--us-color:#ff3b3b" target="_blank" rel="noopener noreferrer" data-track-name="userstyle_youtube_description_extras">
-                        <div class="us-row-icon"><i class="fab fa-youtube"></i></div>
-                        <div class="us-row-body">
-                            <div class="us-row-title">YouTube – Hide Description Extras</div>
-                            <div class="us-row-meta">94 installations</div>
-                        </div>
-                        <i class="fas fa-arrow-right us-row-arrow"></i>
-                    </a>
-
-                    <a href="https://userstyles.world/style/30662/youtube-old-title-font-roboto" class="us-row" style="--us-color:#ff3b3b" target="_blank" rel="noopener noreferrer" data-track-name="userstyle_youtube_title_font">
-                        <div class="us-row-icon"><i class="fab fa-youtube"></i></div>
-                        <div class="us-row-body">
-                            <div class="us-row-title">YouTube Old Title Font (Roboto)</div>
-                            <div class="us-row-meta">95 installations</div>
-                        </div>
-                        <i class="fas fa-arrow-right us-row-arrow"></i>
-                    </a>
-
                     <a href="https://userstyles.world/style/24783/youtube-2025-old-ui-player" class="us-row" style="--us-color:#ff3b3b" target="_blank" rel="noopener noreferrer" data-track-name="userstyle_youtube_old_ui">
                         <div class="us-row-icon"><i class="fab fa-youtube"></i></div>
                         <div class="us-row-body">
                             <div class="us-row-title">YouTube 2025 – Old UI Player</div>
-                            <div class="us-row-meta">3 919 installations · <span class="us-star"><i class="fas fa-star"></i></span> 5/5</div>
+                            <div class="us-row-meta">3 919 installations · 1 262 vues</div>
                         </div>
                         <i class="fas fa-arrow-right us-row-arrow"></i>
                     </a>
@@ -752,7 +1036,7 @@
                         <div class="us-row-icon"><i class="fab fa-youtube"></i></div>
                         <div class="us-row-body">
                             <div class="us-row-title">YouTube Fullscreen No Popups</div>
-                            <div class="us-row-meta">942 installations · <span class="us-star"><i class="fas fa-star"></i></span> 5/5</div>
+                            <div class="us-row-meta">942 installations · 459 vues</div>
                         </div>
                         <i class="fas fa-arrow-right us-row-arrow"></i>
                     </a>
@@ -766,6 +1050,15 @@
                         <i class="fas fa-arrow-right us-row-arrow"></i>
                     </a>
 
+                    <a href="https://userstyles.world/style/30662/youtube-old-title-font-roboto" class="us-row" style="--us-color:#ff3b3b" target="_blank" rel="noopener noreferrer" data-track-name="userstyle_youtube_title_font">
+                        <div class="us-row-icon"><i class="fab fa-youtube"></i></div>
+                        <div class="us-row-body">
+                            <div class="us-row-title">YouTube Old Title Font (Roboto)</div>
+                            <div class="us-row-meta">505 vues</div>
+                        </div>
+                        <i class="fas fa-arrow-right us-row-arrow"></i>
+                    </a>
+
                     <a href="https://userstyles.world/style/28292/gmail-hide-upgrade-button" class="us-row" style="--us-color:#ea4335" target="_blank" rel="noopener noreferrer" data-track-name="userstyle_gmail_upgrade">
                         <div class="us-row-icon"><i class="fas fa-envelope"></i></div>
                         <div class="us-row-body">
@@ -775,20 +1068,19 @@
                         <i class="fas fa-arrow-right us-row-arrow"></i>
                     </a>
 
-                    <a href="https://userstyles.world/style/28290/gmail-hide-gemini-button" class="us-row" style="--us-color:#ea4335" target="_blank" rel="noopener noreferrer" data-track-name="userstyle_gmail_gemini">
-                        <div class="us-row-icon"><i class="fas fa-envelope"></i></div>
+                    <a href="https://userstyles.world/style/30831/youtube-hide-description-extras" class="us-row" style="--us-color:#ff3b3b" target="_blank" rel="noopener noreferrer" data-track-name="userstyle_youtube_description_extras">
+                        <div class="us-row-icon"><i class="fab fa-youtube"></i></div>
                         <div class="us-row-body">
-                            <div class="us-row-title">Gmail – Hide Gemini Button</div>
-                            <div class="us-row-meta">119 installations</div>
+                            <div class="us-row-title">YouTube – Hide Description Extras</div>
+                            <div class="us-row-meta">211 vues</div>
                         </div>
                         <i class="fas fa-arrow-right us-row-arrow"></i>
                     </a>
 
-                    <a href="https://userstyles.world/style/30053/hide-return-youtube-dislike-bar" class="us-row" style="--us-color:#ff3b3b" target="_blank" rel="noopener noreferrer" data-track-name="userstyle_youtube_dislike">
-                        <div class="us-row-icon"><i class="fab fa-youtube"></i></div>
+                    <a href="https://userstyles.world/style/28290/gmail-hide-gemini-button" class="us-row" style="--us-color:#ea4335" target="_blank" rel="noopener noreferrer" data-track-name="userstyle_gmail_gemini">
+                        <div class="us-row-icon"><i class="fas fa-envelope"></i></div>
                         <div class="us-row-body">
-                            <div class="us-row-title">Hide Return YouTube Dislike</div>
-                            <div class="us-row-meta">45 installations</div>
+                            <div class="us-row-title">Gmail – Hide Gemini Button</div>
                         </div>
                         <i class="fas fa-arrow-right us-row-arrow"></i>
                     </a>
@@ -797,23 +1089,46 @@
                         <div class="us-row-icon"><i class="fas fa-film"></i></div>
                         <div class="us-row-body">
                             <div class="us-row-title">Netflix – Old Profiles Screen</div>
-                            <div class="us-row-meta">129 installations</div>
                         </div>
                         <i class="fas fa-arrow-right us-row-arrow"></i>
                     </a>
+
+                    <a href="https://userstyles.world/style/30053/hide-return-youtube-dislike-bar" class="us-row" style="--us-color:#ff3b3b" target="_blank" rel="noopener noreferrer" data-track-name="userstyle_youtube_dislike">
+                        <div class="us-row-icon"><i class="fab fa-youtube"></i></div>
+                        <div class="us-row-body">
+                            <div class="us-row-title">Hide Return YouTube Dislike</div>
+                        </div>
+                        <i class="fas fa-arrow-right us-row-arrow"></i>
+                    </a>
+
+                    <a href="https://userstyles.world/style/30854/discord-old-settings-screen" class="us-row" style="--us-color:#5865F2" target="_blank" rel="noopener noreferrer" data-track-name="userstyle_discord_settings">
+                        <div class="us-row-icon"><i class="fab fa-discord"></i></div>
+                        <div class="us-row-body">
+                            <div class="us-row-title">Discord – Old Settings Screen</div>
+                        </div>
+                        <i class="fas fa-arrow-right us-row-arrow"></i>
+                    </a>
+
                     <a href="https://userstyles.world/style/30978/discord-hide-new-profile-badges" class="us-row" style="--us-color:#5865F2" target="_blank" rel="noopener noreferrer" data-track-name="userstyle_discord_profile_badges">
                         <div class="us-row-icon"><i class="fab fa-discord"></i></div>
                         <div class="us-row-body">
                             <div class="us-row-title">Discord – Hide New Profile Badges</div>
-                            <div class="us-row-meta">10 installations</div>
                         </div>
                         <i class="fas fa-arrow-right us-row-arrow"></i>
                     </a>
+
+                    <a href="https://userstyles.world/style/31464/youtube-hide-boost-button" class="us-row" style="--us-color:#ff3b3b" target="_blank" rel="noopener noreferrer" data-track-name="userstyle_youtube_hide_boost">
+                        <div class="us-row-icon"><i class="fab fa-youtube"></i></div>
+                        <div class="us-row-body">
+                            <div class="us-row-title">YouTube – Hide Boost Button</div>
+                        </div>
+                        <i class="fas fa-arrow-right us-row-arrow"></i>
+                    </a>
+
                     <a href="https://userstyles.world/style/31262/hide-gifs-in-youtube" class="us-row" style="--us-color:#ff3b3b" target="_blank" rel="noopener noreferrer" data-track-name="userstyle_youtube_hide_gifs">
                         <div class="us-row-icon"><i class="fab fa-youtube"></i></div>
                         <div class="us-row-body">
                             <div class="us-row-title">YouTube – Hide GIFs</div>
-                            <div class="us-row-meta">24 installations</div>
                         </div>
                         <i class="fas fa-arrow-right us-row-arrow"></i>
                     </a>
