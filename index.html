@@ -120,6 +120,105 @@
 <!-- Préload LCP -->
 
 
+<style id="unified-studio-footer">
+#studio-footer { --primary:#0a0a0a; --secondary:#111; --accent:#fff; --text:#e0e0e0; --text-secondary:#888; --card-bg:rgba(255,255,255,.03); --border:rgba(255,255,255,.08); --transition:all .3s ease; font-family:Inter,sans-serif; line-height:1.6; width:100%; margin:0; text-align:left; box-sizing:border-box; }
+#studio-footer * { box-sizing:border-box; }
+#studio-footer > .container { width:90%; max-width:1200px; margin:0 auto; padding:0; }
+#studio-footer ul, #studio-footer p, #studio-footer h3 { margin:0; padding:0; }
+#studio-footer {
+background: var(--secondary);
+padding: 80px 0 40px;
+border-top: 1px solid var(--border);
+}
+#studio-footer .footer-content {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+gap: 40px;
+margin-bottom: 60px;
+}
+#studio-footer .footer-brand {
+max-width: 300px;
+}
+#studio-footer .footer-logo {
+display: flex;
+align-items: center;
+margin-bottom: 20px;
+gap: 10px;
+}
+#studio-footer .footer-logo-text {
+font-family: 'Bebas Neue', sans-serif;
+font-weight: 700;
+font-size: 24px;
+color: var(--accent);
+letter-spacing: 1.5px;
+}
+#studio-footer .footer-desc {
+font-size: 13px !important;
+color: var(--text-secondary);
+margin-bottom: 24px;
+font-weight: 400;
+line-height: 1.6;
+}
+#studio-footer .social-links {
+display: flex;
+gap: 12px;
+}
+#studio-footer .social-link {
+display: flex;
+align-items: center;
+justify-content: center;
+width: 40px;
+height: 40px;
+background: var(--card-bg);
+border-radius: 4px;
+color: var(--text);
+transition: var(--transition);
+border: 1px solid var(--border);
+text-decoration: none;
+}
+#studio-footer .social-link:hover {
+background: var(--accent);
+color: var(--primary);
+}
+#studio-footer .footer-column h3 {
+font-size: 18px;
+margin-bottom: 20px;
+color: var(--accent);
+font-weight: 600;
+}
+#studio-footer .footer-links {
+list-style: none;
+}
+#studio-footer .footer-links li {
+margin-bottom: 12px;
+}
+#studio-footer .footer-links a {
+color: var(--text-secondary);
+text-decoration: none;
+transition: var(--transition);
+font-weight: 400;
+font-size: 14px;
+}
+#studio-footer .footer-links a:hover {
+color: var(--accent);
+}
+#studio-footer .copyright {
+text-align: center;
+padding-top: 40px;
+border-top: 1px solid var(--border);
+color: var(--text-secondary);
+font-size: 14px;
+font-weight: 400;
+}
+#studio-footer .studio-credit {
+color: var(--accent);
+font-weight: 600;
+}
+#studio-footer .footer-links { padding:0; margin:0; }
+#studio-footer .copyright p { margin:0; }
+@media(max-width:1024px){#studio-footer .footer-content{grid-template-columns:1fr 1fr;gap:30px;}}
+@media(max-width:768px){#studio-footer .footer-content{grid-template-columns:1fr;gap:30px;}}
+</style>
 </head>
 <body>
 
@@ -1109,15 +1208,15 @@ max-width: 150px;
 </section>
 
 <!-- Footer -->
-<footer>
+<footer id="studio-footer">
   <div class="container">
     <div class="footer-content">
       <!-- Brand / Studio -->
       <div class="footer-brand">
         <div class="footer-logo">
-          <span class="footer-logo-text">The void protocol</span>
+          <span class="footer-logo-text">UNWARE STUDIO</span>
         </div>
-        <p class="footer-desc">Un jeu développé par UNWARE STUDIO.</p>
+        <p class="footer-desc">Développeur de jeux indépendant.</p>
         <div class="social-links">
           <!-- Twitch (remplace Twitter) -->
           <a href="https://www.twitch.tv/unware_studio" class="social-link" aria-label="Twitch" target="_blank" rel="noopener noreferrer" data-track-name="social_twitch">
