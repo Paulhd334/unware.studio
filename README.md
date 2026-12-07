@@ -40,7 +40,6 @@ Création de jeux vidéo indépendants et d'expériences immersives.
 <h3>THE VOID PROTOCOL</h3>
 <img src="https://img.shields.io/badge/Unreal_Engine_5-000000?logo=unrealengine&logoColor=white">
 <img src="https://img.shields.io/badge/PC-181717?logo=windows&logoColor=white">
-<img src="https://img.shields.io/badge/2027-B91C1C">
 <p>Horreur & Science-fiction</p>
 <p>Explorez une base scientifique abandonnée sur une planète inconnue.</p>
 <a href="https://unware.studio/nexa/the_void_protocol.html"><strong>Découvrir le jeu →</strong></a>
@@ -53,6 +52,7 @@ Création de jeux vidéo indépendants et d'expériences immersives.
 <img src="https://img.shields.io/badge/Unity-000000?logo=unity&logoColor=white">
 <img src="https://img.shields.io/badge/PC-181717?logo=windows&logoColor=white">
 <img src="https://img.shields.io/badge/In_Development-D97706">
+<img src="https://img.shields.io/badge/2027-B91C1C">
 <p>Simulation & Gestion</p>
 <p>Construisez, cuisinez et développez votre propre restaurant.</p>
 <a href="https://unware.studio/bake-and-cook-simulator.html"><strong>Découvrir le jeu →</strong></a>
