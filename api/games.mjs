@@ -2,7 +2,7 @@
 //   GET  + x-dashboard-token        -> statistiques des jeux (dashboard)
 //   POST + x-dashboard-token        -> relevé manuel { game, provider, plays }
 //   GET  + Authorization: Bearer CRON_SECRET -> relevés automatiques (Vercel Cron)
-//   POST ?ping=<id du jeu>          -> lancement envoyé par le jeu lui-même (compteur automatique)
+//   GET ou POST ?ping=<id du jeu>   -> lancement envoyé par le jeu lui-même (compteur automatique)
 import { createHash, timingSafeEqual } from 'node:crypto';
 
 /* ── Catalogue des jeux ── */
@@ -243,7 +243,7 @@ export default async function handler(req, res) {
 
   try {
     if (ping) {
-      if (req.method !== 'POST') return res.status(405).json({ error: true });
+      if (req.method !== 'POST' && req.method !== 'GET') return res.status(405).json({ error: true });
       const game = GAMES.find(x => x.id === ping && x.platforms.some(p => p.provider === 'ingame'));
       if (!game) return res.status(404).json({ error: true });
       return res.status(200).json({ ok: true, counted: await recordPing(req, game.id) });
