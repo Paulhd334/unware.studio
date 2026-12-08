@@ -62,5 +62,11 @@
       "destination": "/Support/centre-aide.html",
       "permanent": true
     }
+  ],
+  "crons": [
+    {
+      "path": "/api/games",
+      "schedule": "55 21 * * *"
+    }
   ]
 }
