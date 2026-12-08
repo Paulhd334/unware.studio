@@ -9,7 +9,7 @@ const GAMES = [
   {
     id: 'idle-culinary-empire',
     name: 'Idle Culinary Empire',
-    statusLabel: 'Publié sur Unity Play',
+    statusLabel: 'En développement · sortie prévue en 2027',
     thumbnail: 'https://play.unity.com/api/v1/files/file/d646e327-225d-4254-bbbe-26230df09ac8/content',
     platforms: [
       { provider: 'unityplay', externalId: 'bf07916c-dc74-4454-b0ad-89912e890407',
