@@ -3,7 +3,7 @@
 //   POST + x-dashboard-token        -> relevé manuel { game, provider, plays }
 //   GET  + Authorization: Bearer CRON_SECRET -> relevés automatiques (Vercel Cron)
 //   GET ou POST ?ping=<id du jeu>   -> lancement envoyé par le jeu lui-même (compteur automatique)
-import { createHash, timingSafeEqual } from 'node:crypto';
+import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 
 /* ── Catalogue des jeux ── */
 const GAMES = [
@@ -42,7 +42,7 @@ const GAMES = [
 const PROVIDERS = {
   ingame: {
     label: 'Compteur du jeu', manual: false, fetch: null,
-    note: 'Parties comptées automatiquement par le jeu à chaque lancement (une par appareil toutes les 30 min). Aucune adresse IP n’est conservée.'
+    note: 'Signaux de lancement dédupliqués par identifiant de requête. Les changements de scène peuvent générer de nouveaux signaux. Aucun joueur unique mesuré.'
   },
   unityplay: {
     label: 'Unity Play', manual: true, fetch: null,
@@ -127,19 +127,42 @@ const isDashboard = req => !!process.env.DASHBOARD_TOKEN && same(req.headers['x-
 const isCron = req => !!process.env.CRON_SECRET && same(req.headers.authorization, 'Bearer ' + process.env.CRON_SECRET);
 
 /* ── Compteur intégré au jeu ── */
-const PING_GAP = 1800; // secondes : un même appareil compte une partie au plus toutes les 30 min
 const ck = (g, k) => `games:${k}:${g}:ingame`;
 async function recordPing(req, game) {
-  const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'inconnu';
-  const who = createHash('sha256').update(ip + '|' + game + '|' + (process.env.DASHBOARD_TOKEN || '')).digest('hex').slice(0, 32);
-  const fresh = await cmd('SET', `games:ping:${game}:${who}`, '1', 'NX', 'EX', PING_GAP);
-  if (!fresh) return false;
+  const r = req.query?.r;
+  if (typeof r !== 'string' || !/^[1-9]\d{0,9}$/.test(r) || Number(r) > 1000000000) return { status: 'invalid' };
   const now = Date.now();
-  await cmd('INCR', ck(game, 'count'));
-  await cmd('HINCRBY', ck(game, 'daily'), parisDay(now), 1);
-  await cmd('SET', ck(game, 'start'), now, 'NX');
-  await cmd('SET', ck(game, 'last'), now);
-  return true;
+  const secret = process.env.PING_SECRET || process.env.DASHBOARD_TOKEN;
+  if (!secret) throw new Error('PING_SECRET non configuré');
+  const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
+  const who = createHmac('sha256', secret).update(parisDay(now) + '|' + ip).digest('hex');
+  let host = '';
+  try { host = new URL(req.headers.referer || '').hostname; } catch {}
+  const source = host === 'play.unity.com' ? 'unity-play-referrer' : 'unknown';
+  const enabled = process.env.GAME_PING_ENABLED === 'true';
+  const script = `
+    local n = redis.call('INCR', KEYS[1])
+    if n == 1 then redis.call('EXPIRE', KEYS[1], 60) end
+    local status = 'test'
+    if n > 20 then return 'limited' end
+    if ARGV[4] == 'true' then
+      if redis.call('SET', KEYS[2], '1', 'NX', 'EX', 1800) then
+        redis.call('INCR', KEYS[3])
+        redis.call('HINCRBY', KEYS[4], ARGV[1], 1)
+        redis.call('SET', KEYS[5], ARGV[2], 'NX')
+        redis.call('SET', KEYS[6], ARGV[2])
+        status = 'counted'
+      else status = 'duplicate' end
+    end
+    redis.call('LPUSH', KEYS[7], cjson.encode({t=tonumber(ARGV[2]),status=status,source=ARGV[3]}))
+    redis.call('LTRIM', KEYS[7], 0, 49)
+    redis.call('EXPIRE', KEYS[7], 604800)
+    return status`;
+  const status = await cmd('EVAL', script, 7,
+    `games:rate:${game}:${who}`, `games:request:${game}:${r}`,
+    ck(game,'count'), ck(game,'daily'), ck(game,'start'), ck(game,'last'), ck(game,'log'),
+    parisDay(now), now, source, String(enabled));
+  return { status };
 }
 function parisMidnight(now) {
   const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Paris', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' })
@@ -147,13 +170,14 @@ function parisMidnight(now) {
   return now - ((p.hour * 60 + p.minute) * 60 + p.second) * 1000 - (now % 1000);
 }
 async function ingameData(game, now) {
-  const [total, rawDaily, start, last] = await Promise.all([
-    cmd('GET', ck(game, 'count')), cmd('HGETALL', ck(game, 'daily')), cmd('GET', ck(game, 'start')), cmd('GET', ck(game, 'last'))
+  const [total, rawDaily, start, last, logs] = await Promise.all([
+    cmd('GET', ck(game, 'count')), cmd('HGETALL', ck(game, 'daily')), cmd('GET', ck(game, 'start')), cmd('GET', ck(game, 'last')), cmd('LRANGE', ck(game, 'log'), 0, 49)
   ]);
+  const journal = (logs || []).map(parse).filter(Boolean);
   const empty = { delta: null, growth: null, since: null };
   if (!start) return {
     connection: { state: 'unknown', message: 'En attente du premier lancement du jeu avec le compteur.' },
-    lastSync: null, snapshots: [],
+    lastSync: null, snapshots: [], journal,
     metrics: { total: null, today: null, todaySince: null, d7: empty, d30: empty, d90: empty }
   };
   const daily = {};
@@ -180,7 +204,7 @@ async function ingameData(game, now) {
   };
   return {
     connection: { state: 'ok', message: PROVIDERS.ingame.note + ' Actif depuis le ' + new Date(startT).toLocaleDateString('fr-FR', { timeZone: 'Europe/Paris' }) + '.', checkedAt: Number(last) || null },
-    lastSync: Number(last) || null, snapshots,
+    lastSync: Number(last) || null, snapshots, journal,
     metrics: { total: sum, today: Number(daily[todayKey]) || 0, todaySince: Math.max(startT, parisMidnight(now)), d7: span(7), d30: span(30), d90: span(90) }
   };
 }
@@ -246,7 +270,10 @@ export default async function handler(req, res) {
       if (req.method !== 'POST' && req.method !== 'GET') return res.status(405).json({ error: true });
       const game = GAMES.find(x => x.id === ping && x.platforms.some(p => p.provider === 'ingame'));
       if (!game) return res.status(404).json({ error: true });
-      return res.status(200).json({ ok: true, counted: await recordPing(req, game.id) });
+      const { status } = await recordPing(req, game.id);
+      if (status === 'invalid') return res.status(400).end();
+      if (status === 'limited') return res.status(429).end();
+      return res.status(204).end();
     }
     if (req.method === 'GET' && req.headers.authorization) {
       if (!isCron(req)) return res.status(401).json({ error: true });
