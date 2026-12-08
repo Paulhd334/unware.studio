@@ -2,6 +2,7 @@
 //   GET  + x-dashboard-token        -> statistiques des jeux (dashboard)
 //   POST + x-dashboard-token        -> relevé manuel { game, provider, plays }
 //   GET  + Authorization: Bearer CRON_SECRET -> relevés automatiques (Vercel Cron)
+//   POST ?ping=<id du jeu>          -> lancement envoyé par le jeu lui-même (compteur automatique)
 import { createHash, timingSafeEqual } from 'node:crypto';
 
 /* ── Catalogue des jeux ── */
@@ -12,6 +13,7 @@ const GAMES = [
     statusLabel: 'Publié sur Unity Play',
     thumbnail: 'https://play.unity.com/api/v1/files/file/d646e327-225d-4254-bbbe-26230df09ac8/content',
     platforms: [
+      { provider: 'ingame' },
       { provider: 'unityplay', externalId: 'bf07916c-dc74-4454-b0ad-89912e890407',
         url: 'https://play.unity.com/en/games/bf07916c-dc74-4454-b0ad-89912e890407/idle-culinary-empire' }
     ]
@@ -38,6 +40,10 @@ const GAMES = [
 
 /* ── Connecteurs : manual = saisie depuis le dashboard, fetch(platform) -> { plays } pour le Cron ── */
 const PROVIDERS = {
+  ingame: {
+    label: 'Compteur du jeu', manual: false, fetch: null,
+    note: 'Parties comptées automatiquement par le jeu à chaque lancement (une par appareil toutes les 30 min). Aucune adresse IP n’est conservée.'
+  },
   unityplay: {
     label: 'Unity Play', manual: true, fetch: null,
     note: 'Relevé automatique désactivé : Unity Play ne publie pas d’API de statistiques et les CGU Unity (section 17.2) restreignent les scrapers et bots. Saisis le total affiché sur la page du jeu.'
@@ -120,6 +126,65 @@ const same = (a, b) => timingSafeEqual(digest(a), digest(b));
 const isDashboard = req => !!process.env.DASHBOARD_TOKEN && same(req.headers['x-dashboard-token'], process.env.DASHBOARD_TOKEN);
 const isCron = req => !!process.env.CRON_SECRET && same(req.headers.authorization, 'Bearer ' + process.env.CRON_SECRET);
 
+/* ── Compteur intégré au jeu ── */
+const PING_GAP = 1800; // secondes : un même appareil compte une partie au plus toutes les 30 min
+const ck = (g, k) => `games:${k}:${g}:ingame`;
+async function recordPing(req, game) {
+  const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'inconnu';
+  const who = createHash('sha256').update(ip + '|' + game + '|' + (process.env.DASHBOARD_TOKEN || '')).digest('hex').slice(0, 32);
+  const fresh = await cmd('SET', `games:ping:${game}:${who}`, '1', 'NX', 'EX', PING_GAP);
+  if (!fresh) return false;
+  const now = Date.now();
+  await cmd('INCR', ck(game, 'count'));
+  await cmd('HINCRBY', ck(game, 'daily'), parisDay(now), 1);
+  await cmd('SET', ck(game, 'start'), now, 'NX');
+  await cmd('SET', ck(game, 'last'), now);
+  return true;
+}
+function parisMidnight(now) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Paris', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' })
+    .formatToParts(new Date(now)).map(x => [x.type, Number(x.value)]));
+  return now - ((p.hour * 60 + p.minute) * 60 + p.second) * 1000 - (now % 1000);
+}
+async function ingameData(game, now) {
+  const [total, rawDaily, start, last] = await Promise.all([
+    cmd('GET', ck(game, 'count')), cmd('HGETALL', ck(game, 'daily')), cmd('GET', ck(game, 'start')), cmd('GET', ck(game, 'last'))
+  ]);
+  const empty = { delta: null, growth: null, since: null };
+  if (!start) return {
+    connection: { state: 'unknown', message: 'En attente du premier lancement du jeu avec le compteur.' },
+    lastSync: null, snapshots: [],
+    metrics: { total: null, today: null, todaySince: null, d7: empty, d30: empty, d90: empty }
+  };
+  const daily = {};
+  if (Array.isArray(rawDaily)) for (let i = 0; i < rawDaily.length; i += 2) daily[rawDaily[i]] = Number(rawDaily[i + 1]);
+  else Object.assign(daily, rawDaily || {});
+  const startT = Number(start), sum = Number(total) || 0, todayKey = parisDay(now);
+
+  // Une valeur cumulée par jour depuis l'activation du compteur.
+  const days = [];
+  for (let t = startT; parisDay(t) < todayKey; t += DAY) if (!days.includes(parisDay(t))) days.push(parisDay(t));
+  days.push(todayKey);
+  let acc = 0;
+  const snapshots = days.map(k => {
+    acc += Number(daily[k]) || 0;
+    return { t: k === todayKey ? Number(last) || now : Date.parse(k + 'T21:59:00Z'), plays: acc, src: 'auto' };
+  }).slice(-400);
+
+  const span = n => {
+    if (startT > now - n * DAY) return empty;
+    const from = parisDay(now - n * DAY);
+    const delta = Object.keys(daily).filter(k => k > from).reduce((a, k) => a + (Number(daily[k]) || 0), 0);
+    const base = sum - delta;
+    return { delta, growth: base > 0 ? delta / base : null, since: now - n * DAY };
+  };
+  return {
+    connection: { state: 'ok', message: PROVIDERS.ingame.note + ' Actif depuis le ' + new Date(startT).toLocaleDateString('fr-FR', { timeZone: 'Europe/Paris' }) + '.', checkedAt: Number(last) || null },
+    lastSync: Number(last) || null, snapshots,
+    metrics: { total: sum, today: Number(daily[todayKey]) || 0, todaySince: Math.max(startT, parisMidnight(now)), d7: span(7), d30: span(30), d90: span(90) }
+  };
+}
+
 /* ── Rapport pour le dashboard ── */
 async function report() {
   const now = Date.now();
@@ -127,6 +192,7 @@ async function report() {
     id: g.id, name: g.name, statusLabel: g.statusLabel, thumbnail: g.thumbnail, page: g.page || null,
     platforms: await Promise.all(g.platforms.map(async pl => {
       const prov = PROVIDERS[pl.provider] || { label: pl.provider, manual: false, note: 'Connecteur inconnu.' };
+      if (pl.provider === 'ingame') return { provider: 'ingame', label: prov.label, url: null, manual: false, ...(await ingameData(g.id, now)) };
       const [snaps, status] = await Promise.all([getSnapshots(g.id, pl.provider), getStatus(g.id, pl.provider)]);
       const connection = prov.fetch
         ? (status || { state: 'unknown', message: 'Aucun relevé automatique effectué pour l’instant.' })
@@ -171,9 +237,17 @@ export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Headers', 'x-dashboard-token, content-type');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   res.setHeader('Cache-Control', 'no-store');
+  const ping = req.query?.ping;
+  if (ping) res.setHeader('Access-Control-Allow-Origin', '*');
   if (req.method === 'OPTIONS') return res.status(204).end();
 
   try {
+    if (ping) {
+      if (req.method !== 'POST') return res.status(405).json({ error: true });
+      const game = GAMES.find(x => x.id === ping && x.platforms.some(p => p.provider === 'ingame'));
+      if (!game) return res.status(404).json({ error: true });
+      return res.status(200).json({ ok: true, counted: await recordPing(req, game.id) });
+    }
     if (req.method === 'GET' && req.headers.authorization) {
       if (!isCron(req)) return res.status(401).json({ error: true });
       return res.status(200).json(await runCron());
