@@ -9,7 +9,7 @@ const GAMES = [
   {
     id: 'idle-culinary-empire',
     name: 'Idle Culinary Empire',
-    statusLabel: 'En développement · sortie prévue en 2027',
+    statusLabel: 'Publié sur Unity Play',
     thumbnail: 'https://play.unity.com/api/v1/files/file/d646e327-225d-4254-bbbe-26230df09ac8/content',
     platforms: [
       { provider: 'unityplay', externalId: 'bf07916c-dc74-4454-b0ad-89912e890407',
@@ -19,7 +19,7 @@ const GAMES = [
   {
     id: 'bake-and-cook-simulator',
     name: 'Bake and Cook Simulator',
-    statusLabel: 'Publié sur itch.io',
+    statusLabel: 'En développement',
     thumbnail: 'https://unware.studio/images/Bake_And_Cook_Simulator/Bake_And_Cook_Simulator_5.webp',
     page: 'https://unware.studio/bake-and-cook-simulator.html',
     platforms: [
