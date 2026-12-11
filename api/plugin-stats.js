@@ -22,7 +22,7 @@ function readCount(text, label) {
   return value;
 }
 
-// Récupération automatique de la version
+// Récupération de la version officielle
 async function getVersion() {
   const r = await fetch(
     'https://api-prod.lcpdfr.com/api/downloadsng/files/55465/version',
@@ -48,7 +48,7 @@ async function getVersion() {
   return data.version;
 }
 
-// Récupération automatique des statistiques
+// Récupération de l'image et des statistiques
 async function getStats() {
   const r = await fetch(URL, {
     headers: {
@@ -64,6 +64,23 @@ async function getStats() {
 
   const html = await r.text();
 
+  // Recherche automatique de l'image officielle
+  const image = [...html.matchAll(/https?:\/\/[^\s"'<>]+/gi)]
+    .map(m => m[0].replace(/&amp;/g, '&'))
+    .find(u => {
+      try {
+        const x = new globalThis.URL(u);
+
+        return (
+          x.hostname.endsWith('.lcpdfrusercontent.com') &&
+          /superpoursuitecallout/i.test(x.pathname)
+        );
+      } catch {
+        return false;
+      }
+    });
+
+  // Extraction du texte de la page
   const text = html
     .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ')
     .replace(/<[^>]+>/g, ' ')
@@ -74,21 +91,31 @@ async function getStats() {
     /File Information\b([\s\S]{0,2500}?)(?:Inside the File|File Size)/i
   );
 
-  if (!section) {
-    throw new Error('Section File Information introuvable');
+  const result = image ? { image } : {};
+
+  try {
+    if (!section) {
+      throw new Error('Section File Information introuvable');
+    }
+
+    Object.assign(result, {
+      views: readCount(section[1], 'Views'),
+      downloads: readCount(section[1], 'Downloads'),
+      updatedAt: new Date().toISOString()
+    });
+
+  } catch (e) {
+    console.error('[stats]', e.message);
+
+    if (!image) {
+      throw e;
+    }
   }
 
-  const views = readCount(section[1], 'Views');
-  const downloads = readCount(section[1], 'Downloads');
-
-  return {
-    views,
-    downloads,
-    updatedAt: new Date().toISOString()
-  };
+  return result;
 }
 
-// API unique
+// API Vercel unique
 export default async function handler(req, res) {
   const [v, s] = await Promise.allSettled([
     getVersion(),
@@ -109,9 +136,10 @@ export default async function handler(req, res) {
     console.error('[stats]', s.reason.message);
   }
 
+  // Cache de 5 minutes
   res.setHeader(
     'Cache-Control',
-    v.status === 'fulfilled' && s.status === 'fulfilled'
+    v.status === 'fulfilled' && Number.isSafeInteger(data.views)
       ? 's-maxage=300, stale-while-revalidate=600'
       : 'no-store'
   );
