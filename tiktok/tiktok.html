@@ -1056,7 +1056,7 @@ font-weight: 600;
                 <div class="column-card">
                     <div class="column-eyebrow"><i class="fas fa-shield-halved"></i> LSPDFR</div>
                     <h2>Mes callouts</h2>
-                    <p>SuperPoursuiteCallout 1.0.4 propose 8 interventions LSPDFR : poursuites à haut risque, véhicules blindés, char militaire et cinq suspects lourdement armés. Notification en jeu lorsqu’une mise à jour est disponible.</p>
+                    <p>SuperPoursuiteCallout <span id="lc-description-version">1.0.4</span> propose 8 interventions LSPDFR : poursuites à haut risque, véhicules blindés, char militaire et cinq suspects lourdement armés. Notification en jeu lorsqu’une mise à jour est disponible.</p>
 
                     <a href="https://www.lcpdfr.com/downloads/gta5mods/scripts/55465-superpoursuitecallout/" class="lspdfr-callout" target="_blank" rel="noopener" data-track-name="callout_superpoursuitecallout">
                         <div class="lspdfr-callout-icon"><img src="https://s3-screenshots.int-cdn.lcpdfrusercontent.com/resize/500/-/monthly_2026_09/SUPERPOUSSUITECALLOUT.thumb.jpg.81b3be555dcf859b29b6527680e656ce.jpg" alt="SuperPoursuiteCallout" loading="lazy"></div>
@@ -1070,10 +1070,10 @@ font-weight: 600;
                     <div class="project-stats" aria-label="Statistiques SuperPoursuiteCallout">
                         <div class="project-stat"><strong id="lc-version">1.0.4</strong><span>Dernière version publiée</span></div>
                         <div class="project-stat"><strong>8</strong><span>Interventions actives</span></div>
-                        <div class="project-stat"><strong id="lc-views">5 408</strong><span>Vues sur LCPDFR</span></div>
-                        <div class="project-stat"><strong id="lc-downloads">614</strong><span>Téléchargements LCPDFR</span></div>
+                        <div class="project-stat"><strong id="lc-views">5 931</strong><span>Vues sur LCPDFR</span></div>
+                        <div class="project-stat"><strong id="lc-downloads">674</strong><span>Téléchargements LCPDFR</span></div>
                     </div>
-                    <p class="stats-note">Vues et téléchargements relevés le 7 décembre 2026.</p>
+                    <p class="stats-note" id="lc-stats-note">Dernier relevé connu : 11 décembre 2026.</p>
                     <ul class="feature-list">
                         <li><i class="fas fa-check"></i> Nouvelle intervention : Five Heavily Armed Attackers</li>
                         <li><i class="fas fa-check"></i> Tank Rampage V2 et poursuites avec véhicules spécialisés</li>
@@ -1338,14 +1338,28 @@ font-weight: 600;
     </script>
 
     <script>
-        fetch('/api/plugin-version')
-            .then(r => r.ok ? r.json() : Promise.reject())
-            .then(d => {
-                if (!d.version) return;
-                document.getElementById('lc-version').textContent = d.version;
-                document.getElementById('lc-label').textContent = d.version;
-            })
-            .catch(() => {});
+        async function refreshCalloutStats() {
+            const note = document.getElementById('lc-stats-note');
+            try {
+                const response = await fetch('/api/plugin-stats');
+                if (!response.ok) throw new Error('HTTP ' + response.status);
+                const data = await response.json();
+                if (data.version) {
+                    for (const id of ['lc-version', 'lc-label', 'lc-description-version']) {
+                        document.getElementById(id).textContent = data.version;
+                    }
+                }
+                if (!Number.isSafeInteger(data.views) || !Number.isSafeInteger(data.downloads)) throw new Error('Statistiques indisponibles');
+                document.getElementById('lc-views').textContent = data.views.toLocaleString('fr-FR');
+                document.getElementById('lc-downloads').textContent = data.downloads.toLocaleString('fr-FR');
+                note.textContent = 'Actualisation automatique · ' + new Date(data.updatedAt).toLocaleString('fr-FR');
+            } catch (error) {
+                console.warn('[LCPDFR]', error);
+                note.textContent = 'Actualisation indisponible · dernières valeurs connues affichées.';
+            }
+        }
+        refreshCalloutStats();
+        setInterval(refreshCalloutStats, 300000);
     </script>
 </body>
 </html>
