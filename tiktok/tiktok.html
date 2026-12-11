@@ -1059,7 +1059,7 @@ font-weight: 600;
                     <p>SuperPoursuiteCallout <span id="lc-description-version">1.0.4</span> propose 8 interventions LSPDFR : poursuites à haut risque, véhicules blindés, char militaire et cinq suspects lourdement armés. Notification en jeu lorsqu’une mise à jour est disponible.</p>
 
                     <a href="https://www.lcpdfr.com/downloads/gta5mods/scripts/55465-superpoursuitecallout/" class="lspdfr-callout" target="_blank" rel="noopener" data-track-name="callout_superpoursuitecallout">
-                        <div class="lspdfr-callout-icon"><img src="https://s3-screenshots.int-cdn.lcpdfrusercontent.com/resize/500/-/monthly_2026_09/SUPERPOUSSUITECALLOUT.thumb.jpg.81b3be555dcf859b29b6527680e656ce.jpg" alt="SuperPoursuiteCallout" loading="lazy"></div>
+                        <div class="lspdfr-callout-icon"><img id="lc-image" referrerpolicy="no-referrer" src="https://s3-screenshots.int-cdn.lcpdfrusercontent.com/resize/500/-/monthly_2026_09/SUPERPOUSSUITECALLOUT.thumb.jpg.81b3be555dcf859b29b6527680e656ce.jpg" alt="SuperPoursuiteCallout" loading="lazy"></div>
                         <div class="lspdfr-callout-body">
                             <div class="lspdfr-callout-label">Callout LSPDFR · Version <span id="lc-label">1.0.4</span></div>
                             <div class="lspdfr-callout-title">SuperPoursuiteCallout</div>
@@ -1344,6 +1344,10 @@ font-weight: 600;
                 const response = await fetch('/api/plugin-stats');
                 if (!response.ok) throw new Error('HTTP ' + response.status);
                 const data = await response.json();
+                if (data.image) {
+                    const image = document.getElementById('lc-image');
+                    if (image.src !== data.image) image.src = data.image;
+                }
                 if (data.version) {
                     for (const id of ['lc-version', 'lc-label', 'lc-description-version']) {
                         document.getElementById(id).textContent = data.version;
