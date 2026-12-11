@@ -1061,19 +1061,19 @@ font-weight: 600;
                     <a href="https://www.lcpdfr.com/downloads/gta5mods/scripts/55465-superpoursuitecallout/" class="lspdfr-callout" target="_blank" rel="noopener" data-track-name="callout_superpoursuitecallout">
                         <div class="lspdfr-callout-icon"><img src="https://s3-screenshots.int-cdn.lcpdfrusercontent.com/resize/500/-/monthly_2026_09/SUPERPOUSSUITECALLOUT.thumb.jpg.81b3be555dcf859b29b6527680e656ce.jpg" alt="SuperPoursuiteCallout" loading="lazy"></div>
                         <div class="lspdfr-callout-body">
-                            <div class="lspdfr-callout-label">Callout LSPDFR · Version 1.0.4</div>
+                            <div class="lspdfr-callout-label">Callout LSPDFR · Version <span id="lc-label">1.0.4</span></div>
                             <div class="lspdfr-callout-title">SuperPoursuiteCallout</div>
                         </div>
                         <div class="lspdfr-callout-arrow"><i class="fas fa-arrow-right"></i></div>
                     </a>
 
-                    <div class="project-stats" aria-label="Statistiques SuperPoursuiteCallout au 7 décembre 2026">
-                        <div class="project-stat"><strong>1.0.4</strong><span>Dernière version publiée</span></div>
+                    <div class="project-stats" aria-label="Statistiques SuperPoursuiteCallout">
+                        <div class="project-stat"><strong id="lc-version">1.0.4</strong><span>Dernière version publiée</span></div>
                         <div class="project-stat"><strong>8</strong><span>Interventions actives</span></div>
-                        <div class="project-stat"><strong>5 408</strong><span>Vues sur LCPDFR</span></div>
-                        <div class="project-stat"><strong>614</strong><span>Téléchargements LCPDFR</span></div>
+                        <div class="project-stat"><strong id="lc-views">5 408</strong><span>Vues sur LCPDFR</span></div>
+                        <div class="project-stat"><strong id="lc-downloads">614</strong><span>Téléchargements LCPDFR</span></div>
                     </div>
-                    <p class="stats-note">Statistiques relevées le 7 décembre 2026. Mise à jour manuelle.</p>
+                    <p class="stats-note">Vues et téléchargements relevés le 7 décembre 2026.</p>
                     <ul class="feature-list">
                         <li><i class="fas fa-check"></i> Nouvelle intervention : Five Heavily Armed Attackers</li>
                         <li><i class="fas fa-check"></i> Tank Rampage V2 et poursuites avec véhicules spécialisés</li>
@@ -1337,5 +1337,15 @@ font-weight: 600;
         document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMobileMenu(); });
     </script>
 
+    <script>
+        fetch('/api/plugin-version')
+            .then(r => r.ok ? r.json() : Promise.reject())
+            .then(d => {
+                if (!d.version) return;
+                document.getElementById('lc-version').textContent = d.version;
+                document.getElementById('lc-label').textContent = d.version;
+            })
+            .catch(() => {});
+    </script>
 </body>
 </html>
