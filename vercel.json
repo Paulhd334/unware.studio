@@ -90,5 +90,20 @@
       "path": "/api/games",
       "schedule": "55 21 * * *"
     }
-  ]
+  ],
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/api/home-language?lang=fr"
+    },
+    {
+      "source": "/:lang(en|es|de|it|pt|ja|ko|zh)",
+      "destination": "/api/home-language?lang=:lang"
+    }
+  ],
+  "functions": {
+    "api/home-language.js": {
+      "includeFiles": "{index.html,translations.json}"
+    }
+  }
 }
