@@ -1,4 +1,6 @@
+
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "headers": [
     {
       "source": "/(.*)",
@@ -22,12 +24,7 @@
         {
           "key": "Strict-Transport-Security",
           "value": "max-age=31536000"
-        }
-      ]
-    },
-    {
-      "source": "/((?!api/games(?:/|$)).*)",
-      "headers": [
+        },
         {
           "key": "X-Frame-Options",
           "value": "SAMEORIGIN"
@@ -35,23 +32,10 @@
         {
           "key": "Content-Security-Policy",
           "value": "object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
-        }
-      ]
-    },
-    {
-      "source": "/api/games",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
         },
         {
-          "key": "Content-Security-Policy",
-          "value": "default-src 'none'; base-uri 'none'; frame-ancestors https://play.unity.com https://*.unity.com https://*.unity3d.com"
-        },
-        {
-          "key": "Cache-Control",
-          "value": "no-store"
+          "key": "Content-Security-Policy-Report-Only",
+          "value": "default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.clarity.ms https://static.cloudflareinsights.com https://va.vercel-scripts.com https://cdnjs.cloudflare.com https://kit.fontawesome.com https://player.vimeo.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://*.fontawesome.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com https://*.fontawesome.com; img-src 'self' data: blob: https:; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.clarity.ms https://*.bing.com https://*.vercel-insights.com https://cloudflareinsights.com https://*.fontawesome.com https://*.vimeo.com; frame-src 'self' https://player.vimeo.com https://www.youtube.com https://www.youtube-nocookie.com https://play.unity.com https://itch.io https://*.itch.io https://challenges.cloudflare.com; media-src 'self' blob: https:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self';"
         }
       ]
     }
@@ -88,12 +72,6 @@
       "source": "/Support/support.html",
       "destination": "/Support/centre-aide.html",
       "permanent": true
-    }
-  ],
-  "crons": [
-    {
-      "path": "/api/games",
-      "schedule": "55 21 * * *"
     }
   ]
 }
