@@ -58,6 +58,11 @@
   ],
   "redirects": [
     {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/nexa/fonctionnalites.html",
       "destination": "/nexa/the_void_protocol.html",
       "permanent": true
