@@ -1,5 +1,4 @@
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json",
   "headers": [
     {
       "source": "/(.*)",
@@ -30,7 +29,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "object-src 'none'; base-uri 'self'; frame-ancestors 'self';"
+          "value": "object-src 'none'; base-uri 'self'; frame-ancestors 'self'; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.clarity.ms https://static.cloudflareinsights.com https://va.vercel-scripts.com https://vercel.live https://*.vercel.live https://unpkg.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://hcaptcha.com https://*.hcaptcha.com https://challenges.cloudflare.com https://*.fontawesome.com 'sha256-3x8Fz5w53prhpl16OawqrgOAx59TffKpTNIpL+TR2B4=' 'sha256-4JG85tR2DaiAsaLW33At86mjZDo9IBq/FcSz6tg28Ow=' 'sha256-4rNuzcNjxOvF8zedjWWoe32l6swTIs0IDyauQX/QDtw=' 'sha256-5lqR3FP/PyFd2uVm0Nrm7cE6bmg1o6ES/t6Bho9BtQk=' 'sha256-6//Vy8go1A2mLkuBqwPvmetFixdi3WwdHc6b6INdA+A=' 'sha256-67eeyBafpmJdE3IgU01Vj6Q0t3O6tyw+JZGHEZvjVyA=' 'sha256-68gbIvCojfOyNv133GYpDb7niRVKnVFaXq6jqrZeFdw=' 'sha256-EbKlyTYEzsiBESceYazVv53zAihSzRoPd0uEO2itsuQ=' 'sha256-GUjGtc6cx3oZc8cwbovw2GahBEiMulpG1BZxSAhio08=' 'sha256-GeowMJaGLGZZiC8rO3mJY6MOmIKjvxwHEaVfaFh4KIY=' 'sha256-HbQjBFs39fDmy/+9XDu86eht9I9AyeFSmHHCDPoEjpM=' 'sha256-IsjmD8gMmP8EjEgx+XrE+2B1kZhfVWAkc7l7BNTOvoI=' 'sha256-M9U0zpCduTva6rr3lapG/H5JdlbrsYWiceDsoBWcg5k=' 'sha256-NZX9lLwldVBv02CJXxRTgIoWKESL3UQsns9Br8UUY3Y=' 'sha256-O8rwQzvSHWLbeE8H6KtIEy8S8vxhegLpSwKU5GIGzhU=' 'sha256-QeBddYWNjajX4f8sfM6p5MTjOzLR8JUsVutg75Ev0HQ=' 'sha256-SEe4+oIALiOtp6b9MWFD4mJnQPKYaKZAyajmmw68GLU=' 'sha256-U98AmxnIZS2qVdo4/a8n+mkCILwKXMbY5AMIutKkGg0=' 'sha256-URvK91GhRFGQTkeQFVgKq8/Iz+vwHa8QYtJrYO/qStc=' 'sha256-ZZrXT3WMcZAKWljb6MAaaberlWVX/sFmWgT5Y2FFy8g=' 'sha256-kCThSYEfwFasZT4ZhG3eUoQnbFzhnX3J95sDwHlWw4s=' 'sha256-pF8cHnqw6jZSpq20wLJonMA52beQiue6QvsUQL957wQ=' 'sha256-s/3nQqMm3XXFAPueukUXnsc7c0uVMNRvbaHf+MrWTYo=' 'sha256-seVHEFV/TMci8lWRdZmq59bPUMQ1Q+WyTnslx03An/o=' 'sha256-t+C8CANBGEnHOf/QG6OdwBemVJxlHqI5ZlPE6/VO33c=' 'sha256-zUMGyZGdPvnINDbwmQwit2vL2yHqSRm1qKD778J1OO0='; script-src-attr 'unsafe-hashes' 'sha256-1jAmyYXcRq6zFldLe/GCgIDJBiOONdXjTLgEFMDnDSM=' 'sha256-48rF1cgETYSfqNsvQTHi58iGwpKSYhw+O6uHUdcoG2Q=' 'sha256-ym9+vYD8ly96hzmHC/VhEcFH+UFbK9HZCznrdM6NHvo=';"
         },
         {
           "key": "Content-Security-Policy-Report-Only",
