@@ -54,6 +54,91 @@
       "permanent": true
     },
     {
+      "source": "/nexa/galerie.html",
+      "destination": "/galerie.html",
+      "permanent": true
+    },
+    {
+      "source": "/nexa/the_void_protocol.html",
+      "destination": "/jeux/the-void-protocol.html",
+      "permanent": true
+    },
+    {
+      "source": "/nexa/nexa.html",
+      "destination": "/jeux/the-void-protocol.html",
+      "permanent": true
+    },
+    {
+      "source": "/nexa/fonctionnalites.html",
+      "destination": "/jeux/the-void-protocol.html",
+      "permanent": true
+    },
+    {
+      "source": "/bake-and-cook-simulator.html",
+      "destination": "/jeux/bake-and-cook-simulator.html",
+      "permanent": true
+    },
+    {
+      "source": "/Support/FAQ.html",
+      "destination": "/support/faq.html",
+      "permanent": true
+    },
+    {
+      "source": "/Support/faq.html",
+      "destination": "/support/faq.html",
+      "permanent": true
+    },
+    {
+      "source": "/Support/support.html",
+      "destination": "/support/centre-aide.html",
+      "permanent": true
+    },
+    {
+      "source": "/Support/Articles/feuille.route.nexa.html",
+      "destination": "/support/articles/feuille-route-the-void-protocol.html",
+      "permanent": true
+    },
+    {
+      "source": "/Support/contact.html",
+      "destination": "/support/contact.html",
+      "permanent": true
+    },
+    {
+      "source": "/Support/statut.html",
+      "destination": "/support/statut.html",
+      "permanent": true
+    },
+    {
+      "source": "/Support/centre-aide.html",
+      "destination": "/support/centre-aide.html",
+      "permanent": true
+    },
+    {
+      "source": "/legals/conditions-utilisation.html",
+      "destination": "/legal/conditions-utilisation.html",
+      "permanent": true
+    },
+    {
+      "source": "/legals/mentions-legales.html",
+      "destination": "/legal/mentions-legales.html",
+      "permanent": true
+    },
+    {
+      "source": "/legals/politique-confidentialite.html",
+      "destination": "/legal/politique-confidentialite.html",
+      "permanent": true
+    },
+    {
+      "source": "/legals/politique-cookies.html",
+      "destination": "/legal/politique-cookies.html",
+      "permanent": true
+    },
+    {
+      "source": "/tiktok/lspdfr.html",
+      "destination": "/tiktok/tiktok.html",
+      "permanent": true
+    },
+    {
       "source": "/(.*)",
       "has": [
         {
