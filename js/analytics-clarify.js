@@ -140,10 +140,11 @@ function getClarityPageTitle() {
 function getPageSection() {
     const path = window.location.pathname;
     if (clarityBakePage(window.location.href) === 'bake') return 'Bake and Cook Simulator';
-    if (path.includes('/nexa/'))    return 'NEXA';
+    if (path === '/galerie.html' || path === '/galerie') return 'Galerie';
+    if (path === '/jeux/the-void-protocol.html' || path === '/jeux/the-void-protocol') return 'The Void Protocol';
     if (path.includes('/tiktok/'))  return 'TikTok';
-    if (path.includes('/Support/')) return 'Support';
-    if (path.includes('/legals/'))  return 'Légal';
+    if (path.includes('/support/')) return 'Support';
+    if (path.includes('/legal/'))  return 'Légal';
     if (path === '/' || path.includes('index')) return 'Accueil';
     return 'Autre';
 }
@@ -287,7 +288,7 @@ function clarityBakePage(value) {
         if (!['unware.studio', 'www.unware.studio', window.location.hostname].includes(url.hostname)) return '';
         const path = url.pathname.toLowerCase().replace(/\/+$/, '') || '/';
         if (path === '/' || path === '/index.html') return 'home';
-        if (path === '/bake-and-cook-simulator.html' || path === '/bake-and-cook-simulator') return 'bake';
+        if (path === '/jeux/bake-and-cook-simulator.html' || path === '/jeux/bake-and-cook-simulator') return 'bake';
     } catch (e) {}
     return '';
 }
@@ -303,7 +304,7 @@ function clarityBakeArrival() {
     if (clarityBakePage(window.location.href) !== 'bake') return;
     clarityEvent('vue_bake_and_cook', { source_page: document.referrer && clarityBakePage(document.referrer) === 'home' ? 'home' : 'other' });
     if (document.referrer && clarityBakePage(document.referrer) === 'home') {
-        clarityEvent('arrivee_bake_depuis_accueil', { from_page: '/', to_page: '/bake-and-cook-simulator.html' });
+        clarityEvent('arrivee_bake_depuis_accueil', { from_page: '/', to_page: '/jeux/bake-and-cook-simulator.html' });
     }
 }
 

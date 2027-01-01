@@ -90,7 +90,7 @@ function detectDeviceType() {
 }
 
 // =============== MAPPING DES PAGES ===============
-// Les chemins sont normalisés (minuscules, sans « .html », sans slash final) : /Support/FAQ.html = /support/faq
+// Les chemins sont normalisés (minuscules, sans « .html », sans slash final) : /support/faq.html = /support/faq
 function normalizePath(p) {
     p = String(p || '/').toLowerCase().replace(/\/index\.html$/, '/').replace(/\.html$/, '');
     if (p.length > 1) p = p.replace(/\/+$/, '');
@@ -100,19 +100,19 @@ function normalizePath(p) {
 const PAGE_TITLES_RAW = {
     '/': 'UNWARE STUDIO',
     '/index.html': 'UNWARE STUDIO',
-    '/bake-and-cook-simulator.html': 'Bake and Cook Simulator',
-    '/nexa/galerie.html': 'Galerie NEXA',
-    '/nexa/the_void_protocol.html': 'The Void Protocol',
-    '/Support/FAQ.html': 'FAQ Support',
-    '/Support/centre-aide.html': 'Centre aide',
-    '/Support/contact.html': 'Contact',
-    '/Support/statut.html': 'Statut services',
-    '/legals/mentions-legales.html': 'Mentions légales',
-    '/legals/conditions-utilisation.html': 'Conditions utilisation',
-    '/legals/politique-confidentialite.html': 'Politique confidentialité',
-    '/Support/Articles/article.configuration.html': 'Article de configuration',
-    '/Support/Articles/feuille.route.nexa.html': 'Feuille de Routes',
-    '/legals/politique-cookies.html': 'Politique cookies',
+    '/jeux/bake-and-cook-simulator.html': 'Bake and Cook Simulator',
+    '/galerie.html': 'Galerie UNWARE STUDIO',
+    '/jeux/the-void-protocol.html': 'The Void Protocol',
+    '/support/faq.html': 'FAQ Support',
+    '/support/centre-aide.html': 'Centre aide',
+    '/support/contact.html': 'Contact',
+    '/support/statut.html': 'Statut services',
+    '/legal/mentions-legales.html': 'Mentions légales',
+    '/legal/conditions-utilisation.html': 'Conditions utilisation',
+    '/legal/politique-confidentialite.html': 'Politique confidentialité',
+    '/support/articles/article.configuration.html': 'Article de configuration',
+    '/support/articles/feuille-route-the-void-protocol.html': 'Feuille de Routes',
+    '/legal/politique-cookies.html': 'Politique cookies',
     '/tiktok/tiktok.html': 'Pack France 2026 & Callouts LSPDFR'
 };
 const PAGE_TITLES = {};
@@ -618,7 +618,7 @@ function gaBakePage(value) {
         if (!['unware.studio', 'www.unware.studio', window.location.hostname].includes(url.hostname)) return '';
         const path = url.pathname.toLowerCase().replace(/\/+$/, '') || '/';
         if (path === '/' || path === '/index.html') return 'home';
-        if (path === '/bake-and-cook-simulator.html' || path === '/bake-and-cook-simulator') return 'bake';
+        if (path === '/jeux/bake-and-cook-simulator.html' || path === '/jeux/bake-and-cook-simulator') return 'bake';
     } catch (e) {}
     return '';
 }
@@ -634,7 +634,7 @@ function gaBakeArrival() {
     if (gaBakePage(window.location.href) !== 'bake') return;
     track('vue_bake_and_cook', { source_page: document.referrer && gaBakePage(document.referrer) === 'home' ? 'home' : 'other' });
     if (document.referrer && gaBakePage(document.referrer) === 'home') {
-        track('arrivee_bake_depuis_accueil', { from_page: '/', to_page: '/bake-and-cook-simulator.html' });
+        track('arrivee_bake_depuis_accueil', { from_page: '/', to_page: '/jeux/bake-and-cook-simulator.html' });
     }
 }
 
