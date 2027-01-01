@@ -132,6 +132,20 @@ font-weight: 600;
 @media(max-width:1024px){#studio-footer .footer-content{grid-template-columns:1fr 1fr;gap:30px;}}
 @media(max-width:768px){#studio-footer .footer-content{grid-template-columns:1fr;gap:30px;}}
 </style>
+<style id="game-lightbox-styles">
+.card-img, .hero-bg { cursor: zoom-in; }
+.hero-content { pointer-events: none; }
+.hero-content a, .hero-content button { pointer-events: auto; }
+#gameLightbox[hidden] { display: none !important; }
+#gameLightbox { position: fixed; inset: 0; z-index: 2147483647; display: flex; align-items: center; justify-content: center; padding: 60px 16px; background: rgba(0,0,0,.94); backdrop-filter: blur(8px); box-sizing: border-box; }
+#gameLightbox .game-lightbox-image { display: block; width: auto; height: auto; max-width: 100%; max-height: 82vh; max-height: calc(100dvh - 120px); object-fit: contain; }
+#gameLightbox .game-lightbox-close { position: absolute; top: 16px; right: 16px; width: 42px; height: 42px; display: grid; place-items: center; color: white; background: #222; border: 1px solid #555; border-radius: 50%; cursor: pointer; }
+#gameLightbox .game-lightbox-caption { position: absolute; bottom: 16px; left: 16px; right: 16px; text-align: center; color: #ccc; font: 12px Inter,sans-serif; }
+body.lightbox-open { overflow: hidden; }
+</style>
+<style id="bc-showcase-design">
+.bc-showcase,.bc-features{display:block;width:100%;max-width:1280px;margin:0 auto;padding:72px 0;box-sizing:border-box}.bc-eyebrow{font:500 11px 'Space Mono',monospace;letter-spacing:3px;color:#aaa;margin-bottom:12px}.bc-showcase h2,.bc-features h2{font:400 clamp(36px,5vw,68px)/1.04 'Bebas Neue',sans-serif;letter-spacing:1px;color:#fff;margin:0 0 14px}.bc-intro{color:#aaa;max-width:650px;font-size:16px;line-height:1.7;margin:0 0 32px}.bc-mosaic{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:10px;aspect-ratio:2.05}.bc-shot{min-width:0;min-height:0;overflow:hidden;border-radius:6px;background:#191919}.bc-shot:first-child{grid-row:span 2}.bc-shot:last-child{grid-column:span 2}.bc-shot .card-image-frame{width:100%;height:100%;overflow:hidden}.bc-shot img.card-img{width:100%;height:100%;display:block;object-fit:cover;aspect-ratio:auto;max-height:none;transition:transform .7s cubic-bezier(.25,.46,.45,.94)}.bc-gallery-link{display:inline-block;margin-top:22px;color:#fff;text-decoration:none;border-bottom:1px solid #666;padding-bottom:5px}.bc-features{border-top:1px solid #292929;padding-top:55px}.bc-feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 34px}.bc-feature{display:flex;gap:15px;min-width:0;border-top:1px solid #333;padding:25px 0 30px}.bc-number{font:12px 'Space Mono',monospace;color:#999;padding-top:5px}.bc-feature h3{font:400 27px/1.1 'Bebas Neue',sans-serif;color:#fff;margin:0 0 10px}.bc-feature p{color:#aaa;font-size:14px;line-height:1.7;margin:0}.bc-reveal{opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .55s ease}.bc-reveal.bc-visible{opacity:1;transform:none}@media(max-width:850px){.bc-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bc-mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto;aspect-ratio:auto}.bc-shot:first-child,.bc-shot:last-child{grid-column:span 2;grid-row:auto}.bc-shot{aspect-ratio:16/9}}@media(max-width:520px){.bc-feature-grid{grid-template-columns:1fr}.bc-showcase,.bc-features{padding:42px 0}.bc-mosaic{gap:6px}}@media(prefers-reduced-motion:reduce){.bc-reveal{opacity:1;transform:none;transition:none}}
+</style>
 </head>
 
 <body>
@@ -732,6 +746,30 @@ footer {
 }
 </style>
 
+<style id="gallery-motion">
+#gameLightbox { background:rgba(0,0,0,.93); backdrop-filter:blur(14px); opacity:0; visibility:hidden; pointer-events:none; transition:opacity .35s ease, visibility 0s linear .35s; }
+#gameLightbox.active { opacity:1; visibility:visible; pointer-events:auto; transition-delay:0s; }
+#gameLightbox .game-lightbox-wrap { position:relative; max-width:92vw; max-height:88vh; overflow:hidden; border-radius:8px; border:1px solid rgba(255,255,255,.08); transform:scale(.9); transition:transform .4s cubic-bezier(.34,1.56,.64,1); box-shadow:0 40px 100px rgba(0,0,0,.9); }
+#gameLightbox.active .game-lightbox-wrap { transform:scale(1); }
+#gameLightbox .game-lightbox-image { max-width:92vw; max-height:calc(100vh - 144px); max-height:calc(100dvh - 144px); }
+#gameLightbox .game-lightbox-close { top:14px; right:14px; width:40px; height:40px; background:rgba(15,15,15,.85); color:#fff; border:1px solid rgba(255,255,255,.55); z-index:3; box-shadow:0 2px 12px #0008; transition:background .25s ease, transform .25s ease; }
+#gameLightbox .game-lightbox-close:hover { background:#444; transform:rotate(90deg); }
+#gameLightbox .game-lightbox-caption { bottom:0; left:0; right:0; padding:20px 24px; background:linear-gradient(to top,rgba(0,0,0,.85),transparent); text-align:left; pointer-events:none; }
+.card-image-frame { overflow:hidden; flex-shrink:0; }
+.card-image-frame .card-img { display:block; transition:transform .7s cubic-bezier(.25,.46,.45,.94); }
+.card-image-frame:hover .card-img { transform:scale(1.07); }
+.card.reveal-pending { opacity:0; translate:0 28px; }
+.card { transition:opacity .55s ease, translate .55s ease, transform .3s ease, border-color .3s ease; }
+.hero-bg { animation:galleryHeroIn 1.2s cubic-bezier(.25,.46,.45,.94) both; }
+.hero-content > * { animation:galleryFadeUp .7s ease both; }
+.hero-content > :nth-child(1) { animation-delay:.2s; }
+.hero-content > :nth-child(2) { animation-delay:.35s; }
+.hero-content > :nth-child(3) { animation-delay:.5s; }
+.hero-content > :nth-child(4) { animation-delay:.65s; }
+@keyframes galleryHeroIn { from { transform:scale(1.06); } to { transform:scale(1); } }
+@keyframes galleryFadeUp { from { opacity:0; translate:0 24px; } to { opacity:1; translate:0 0; } }
+@media(prefers-reduced-motion:reduce) { #gameLightbox, #gameLightbox *, .card, .card-img, .hero-bg, .hero-content > * { animation:none!important; transition:none!important; } }
+</style>
 <!-- ═══ HEADER EXACT ═══ -->
 <header>
     <div class="container nav-container">
@@ -788,95 +826,7 @@ footer {
         </div>
     </section>
 
-    <!-- MÉCANIQUES DU JEU -->
-    <h2 class="page-title">MÉCANIQUES DU JEU</h2>
-
-    <div class="cards-grid">
-        <!-- CARTE 1 -->
-        <article class="card">
-            <img src="/images/Bake_And_Cook_Simulator/Bake_And_Cook_Simulator_4.webp" alt="Construction du restaurant" class="card-img">
-            <div class="card-content">
-                <h3 class="card-title">Construction du restaurant</h3>
-                <div class="card-meta">Bâtiment • Design • Planification</div>
-                <span class="card-tag">DANS LE JEU</span>
-                <p class="card-desc">Montez les murs, posez les sols et délimitez les espaces de salle, de cuisine et de réserve. Dessinez votre établissement sur mesure.</p>
-                <div class="card-footer">
-                    <span class="card-price">DISPONIBLE</span>
-                </div>
-            </div>
-        </article>
-
-        <!-- CARTE 2 -->
-        <article class="card">
-            <img src="/images/Bake_And_Cook_Simulator/Bake_And_Cook_Simulator_2.webp" alt="Cuisine équipée" class="card-img">
-            <div class="card-content">
-                <h3 class="card-title">Cuisine professionnelle</h3>
-                <div class="card-meta">Équipement • Production • Stocks</div>
-                <span class="card-tag">DANS LE JEU</span>
-                <p class="card-desc">Installez les fours et les réfrigérateurs, gérez vos ingrédients, organisez vos postes de préparation et optimisez votre production culinaire.</p>
-                <div class="card-footer">
-                    <span class="card-price">DISPONIBLE</span>
-                </div>
-            </div>
-        </article>
-
-        <!-- CARTE 3 -->
-        <article class="card">
-            <img src="/images/Bake_And_Cook_Simulator/Bake_And_Cook_Simulator_3.webp" alt="Logistique" class="card-img">
-            <div class="card-content">
-                <h3 class="card-title">Logistique & Réserves</h3>
-                <div class="card-meta">Livraisons • Réapprovisionnement</div>
-                <span class="card-tag">DANS LE JEU</span>
-                <p class="card-desc">Gérez les livraisons de marchandises et le réapprovisionnement de vos réserves pour ne jamais manquer d'ingrédients lors du service.</p>
-                <div class="card-footer">
-                    <span class="card-price">DISPONIBLE</span>
-                </div>
-            </div>
-        </article>
-
-        <!-- CARTE 4 (WIP) -->
-        <article class="card">
-            <img src="/images/Bake_And_Cook_Simulator/Bake_And_Cook_Simulator_1.webp" alt="Équipe" class="card-img" style="filter: grayscale(1); opacity: 0.6;">
-            <div class="card-content">
-                <h3 class="card-title">Équipe autonome</h3>
-                <div class="card-meta">Gestion • Employés</div>
-                <span class="card-tag wip">EN DÉVELOPPEMENT</span>
-                <p class="card-desc">Cuisinier, stockiste, plongeur et serveur : confiez-leur les tâches pour que votre restaurant tourne sans vous.</p>
-                <div class="card-footer">
-                    <span class="card-price" style="color:var(--text-secondary)">À VENIR</span>
-                </div>
-            </div>
-        </article>
-
-        <!-- CARTE 5 (WIP) -->
-        <article class="card">
-            <img src="/images/Bake_And_Cook_Simulator/Bake_And_Cook_Simulator_2.webp" alt="Hygiène" class="card-img" style="filter: grayscale(1); opacity: 0.6;">
-            <div class="card-content">
-                <h3 class="card-title">Hygiène dynamique</h3>
-                <div class="card-meta">Entretien • Propreté</div>
-                <span class="card-tag wip">EN DÉVELOPPEMENT</span>
-                <p class="card-desc">Poussière, flaques d'eau, lavage des mains et nettoyage automatique : la propreté se gagne et se perd au fil du temps.</p>
-                <div class="card-footer">
-                    <span class="card-price" style="color:var(--text-secondary)">À VENIR</span>
-                </div>
-            </div>
-        </article>
-
-        <!-- CARTE 6 (WIP) -->
-        <article class="card">
-            <img src="/images/Bake_And_Cook_Simulator/Bake_And_Cook_Simulator_3.webp" alt="Service" class="card-img" style="filter: grayscale(1); opacity: 0.6;">
-            <div class="card-content">
-                <h3 class="card-title">Gestion du service</h3>
-                <div class="card-meta">Clients • Menu • Prix</div>
-                <span class="card-tag wip">EN DÉVELOPPEMENT</span>
-                <p class="card-desc">Commandes, menus, prix, clients et satisfaction : réglez votre offre et suivez votre salle pour maximiser vos revenus.</p>
-                <div class="card-footer">
-                    <span class="card-price" style="color:var(--text-secondary)">À VENIR</span>
-                </div>
-            </div>
-        </article>
-    </div>
-
+<section class="bc-showcase"><div class="bc-eyebrow">APERÇU DU GAMEPLAY</div><h2>De la première pierre au premier service.</h2><p class="bc-intro">Construisez, équipez et faites vivre votre propre restaurant. Chaque décision compte.</p><div class="bc-mosaic"><div class="bc-shot"><img class="card-img" src="/images/Bake_And_Cook_Simulator/Bake_And_Cook_Simulator_6.webp" alt="Construction du restaurant" loading="lazy"></div><div class="bc-shot"><img class="card-img" src="/images/Bake_And_Cook_Simulator/Bake_And_Cook_Simulator_2.webp" alt="Cuisine professionnelle" loading="lazy"></div><div class="bc-shot"><img class="card-img" src="/images/Bake_And_Cook_Simulator/Bake_And_Cook_Simulator_3.webp" alt="Logistique et réserves" loading="lazy"></div><div class="bc-shot"><img class="card-img" src="/images/Bake_And_Cook_Simulator/Bake_And_Cook_Simulator_4.webp" alt="Aperçu du gameplay" loading="lazy"></div></div><a class="bc-gallery-link" href="/nexa/galerie.html">Découvrir la galerie &nbsp; →</a></section><section class="bc-features"><div class="bc-eyebrow">LES MÉCANIQUES DU JEU</div><h2>Tout est entre vos mains.</h2><p class="bc-intro">Six systèmes pour gérer votre établissement au quotidien.</p><div class="bc-feature-grid"><article class="bc-feature"><span class="bc-number">01</span><div><h3>Construction du restaurant</h3><p>Montez les murs, posez les sols et délimitez les espaces de salle, de cuisine et de réserve. Dessinez votre établissement sur mesure.</p></div></article><article class="bc-feature"><span class="bc-number">02</span><div><h3>Cuisine professionnelle</h3><p>Installez les fours et les réfrigérateurs, gérez vos ingrédients, organisez vos postes de préparation et optimisez votre production culinaire.</p></div></article><article class="bc-feature"><span class="bc-number">03</span><div><h3>Logistique & Réserves</h3><p>Gérez les livraisons de marchandises et le réapprovisionnement de vos réserves pour ne jamais manquer d'ingrédients lors du service.</p></div></article><article class="bc-feature"><span class="bc-number">04</span><div><h3>Équipe autonome</h3><p>Cuisinier, stockiste, plongeur et serveur : confiez-leur les tâches pour que votre restaurant tourne sans vous.</p></div></article><article class="bc-feature"><span class="bc-number">05</span><div><h3>Hygiène dynamique</h3><p>Poussière, flaques d'eau, lavage des mains et nettoyage automatique : la propreté se gagne et se perd au fil du temps.</p></div></article><article class="bc-feature"><span class="bc-number">06</span><div><h3>Gestion du service</h3><p>Commandes, menus, prix, clients et satisfaction : réglez votre offre et suivez votre salle pour maximiser vos revenus.</p></div></article></div></section>
     <!-- INFORMATIONS -->
     <section class="info-section">
         <h2 class="page-title">INFORMATIONS SUR LE JEU</h2>
@@ -1065,5 +1015,71 @@ scrollTopBtn.addEventListener('click', function () {
 <script src="/js/analytics-clarify.js" defer></script>
 <script src="/js/live-tracker.js" defer></script>
 
+<!-- Lightbox des captures du jeu -->
+<div id="gameLightbox" role="dialog" aria-modal="true" aria-label="Aperçu de l’image" aria-hidden="true" inert>
+    <div class="game-lightbox-wrap">
+    <button type="button" class="game-lightbox-close" aria-label="Fermer l’image"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg></button>
+    <img class="game-lightbox-image" alt="">
+    <p class="game-lightbox-caption"></p>
+    </div>
+</div>
+<script>
+(function () {
+    const modal = document.getElementById('gameLightbox');
+    const preview = modal.querySelector('img');
+    const caption = modal.querySelector('p');
+    const close = modal.querySelector('button');
+    let previous;
+    function open(image) {
+        previous = image;
+        preview.src = image.currentSrc || image.src;
+        preview.alt = image.alt;
+        caption.textContent = image.alt;
+        modal.inert = false;
+        modal.setAttribute('aria-hidden','false');
+        modal.classList.add('active');
+        document.body.classList.add('lightbox-open');
+        close.focus();
+    }
+    function hide() {
+        if (!modal.classList.contains('active')) return;
+        modal.classList.remove('active');
+        modal.inert = true;
+        modal.setAttribute('aria-hidden','true');
+        document.body.classList.remove('lightbox-open');
+        if (previous) previous.focus({preventScroll:true});
+    }
+    document.querySelectorAll('.card-img, .hero-bg').forEach(function(image) {
+        image.tabIndex = 0;
+        image.setAttribute('role','button');
+        image.addEventListener('click', function(){ open(image); });
+        image.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); open(image); } });
+    });
+
+    document.querySelectorAll('.card-img').forEach(image => {
+        const frame = document.createElement('div');
+        frame.className = 'card-image-frame';
+        image.before(frame); frame.append(image);
+    });
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.remove('reveal-pending');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {threshold:.08});
+        document.querySelectorAll('.cards-grid .card').forEach((card,i) => {
+            card.style.transitionDelay = `${(i % 3)*.07}s, ${(i % 3)*.07}s, 0s, 0s`;
+            card.classList.add('reveal-pending'); observer.observe(card);
+        });
+    }
+    close.addEventListener('click', hide);
+    modal.addEventListener('click', function(e){ if(e.target === modal) hide(); });
+    document.addEventListener('keydown', function(e){ if(modal.classList.contains('active') && e.key === 'Escape'){ e.preventDefault(); hide(); } if(modal.classList.contains('active') && e.key === 'Tab'){ e.preventDefault(); close.focus(); } });
+})();
+</script>
+<script>(()=>{if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('bc-visible');obs.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll('.bc-shot,.bc-feature').forEach(el=>{el.classList.add('bc-reveal');obs.observe(el)})})();</script>
 </body>
 </html>
