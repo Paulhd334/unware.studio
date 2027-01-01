@@ -23,7 +23,7 @@ const GAMES = [
     name: 'Bake and Cook Simulator',
     statusLabel: 'En développement',
     thumbnail: 'https://unware.studio/images/Bake_And_Cook_Simulator/Bake_And_Cook_Simulator_5.webp',
-    page: 'https://unware.studio/bake-and-cook-simulator.html',
+    page: 'https://unware.studio/jeux/bake-and-cook-simulator.html',
     platforms: [
       { provider: 'itchio', url: 'https://unware-studio.itch.io/bake-and-cook-simulator' }
     ]
@@ -32,8 +32,8 @@ const GAMES = [
     id: 'the-void-protocol',
     name: 'The Void Protocol',
     statusLabel: 'En développement · sortie prévue en 2027',
-    thumbnail: 'https://unware.studio/images/nexa-screen.webp',
-    page: 'https://unware.studio/nexa/the_void_protocol.html',
+    thumbnail: 'https://unware.studio/images/The_Void_Protocol_In_Game/image_website_6.png',
+    page: 'https://unware.studio/jeux/the-void-protocol.html',
     platforms: []
   }
 ];
