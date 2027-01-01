@@ -8,9 +8,10 @@ Disallow: /private/
 Disallow: /login.html
 Disallow: /create-account.html
 # Autoriser toutes les sections importantes
-Allow: /legals/
-Allow: /Support/
-Allow: /nexa/
+Allow: /legal/
+Allow: /support/
+Allow: /jeux/
+Allow: /galerie.html
 Allow: /css/
 Allow: /images/
 Allow: /js/

@@ -34,7 +34,7 @@ Création de jeux vidéo indépendants et d'expériences immersives.
 <table>
 <tr>
 <td width="50%" align="center">
-<a href="https://unware.studio/nexa/the_void_protocol.html">
+<a href="https://unware.studio/jeux/the-void-protocol.html">
 <img src="https://unware.studio/images/png/void_protocol.png" width="300" alt="THE VOID PROTOCOL">
 </a>
 <h3>THE VOID PROTOCOL</h3>
@@ -42,10 +42,10 @@ Création de jeux vidéo indépendants et d'expériences immersives.
 <img src="https://img.shields.io/badge/PC-181717?logo=windows&logoColor=white">
 <p>Horreur & Science-fiction</p>
 <p>Explorez une base scientifique abandonnée sur une planète inconnue.</p>
-<a href="https://unware.studio/nexa/the_void_protocol.html"><strong>Découvrir le jeu →</strong></a>
+<a href="https://unware.studio/jeux/the-void-protocol.html"><strong>Découvrir le jeu →</strong></a>
 </td>
 <td width="50%" align="center">
-<a href="https://unware.studio/bake-and-cook-simulator.html">
+<a href="https://unware.studio/jeux/bake-and-cook-simulator.html">
 <img src="https://unware.studio/images/Bake_And_Cook_Simulator/Bake_And_Cook_Simulator_5.webp" width="300" alt="BAKE AND COOK SIMULATOR">
 </a>
 <h3>BAKE AND COOK SIMULATOR</h3>
@@ -55,7 +55,7 @@ Création de jeux vidéo indépendants et d'expériences immersives.
 <img src="https://img.shields.io/badge/2027-B91C1C">
 <p>Simulation & Gestion</p>
 <p>Construisez, cuisinez et développez votre propre restaurant.</p>
-<a href="https://unware.studio/bake-and-cook-simulator.html"><strong>Découvrir le jeu →</strong></a>
+<a href="https://unware.studio/jeux/bake-and-cook-simulator.html"><strong>Découvrir le jeu →</strong></a>
 </td>
 </tr>
 </table>
