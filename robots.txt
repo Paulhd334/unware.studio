@@ -1,20 +1,13 @@
 User-agent: *
 Allow: /
-# Exclure les dossiers inutiles 
+
+# Dossiers privés et temporaires
 Disallow: /temp/
 Disallow: /backup/
 Disallow: /private/
-# Bloquer les pages d'authentification
-Disallow: /login.html
-Disallow: /create-account.html
+
+# URLs techniques Cloudflare
 Disallow: /cdn-cgi/
-# Autoriser toutes les sections importantes
-Allow: /legal/
-Allow: /support/
-Allow: /jeux/
-Allow: /galerie.html
-Allow: /css/
-Allow: /images/
-Allow: /js/
+
 # Sitemap principal
 Sitemap: https://unware.studio/sitemap.xml
